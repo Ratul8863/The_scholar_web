@@ -1,0 +1,51 @@
+{
+  "name": "the-scholar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Scholar project foundation",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:spikes": "vitest run --project spikes",
+    "check:boundaries": "tsx scripts/check-boundaries.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "migrate:dry-run": "tsx scripts/migrate.ts --dry-run",
+    "verify:indexes": "tsx scripts/verify-indexes.ts",
+    "audit": "pnpm audit"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "mongodb": "7.10.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.12.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
