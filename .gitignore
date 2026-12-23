@@ -13,3 +13,17 @@ test-results/
 playwright-report/
 spikes/output/
 tsconfig.tsbuildinfo
+.audit-tmp/
+
+# Large local verification evidence; keep only the written records (image sources)
+docs/evidence/**
+!docs/evidence/**/
+!docs/evidence/**/*.md
+
+# Local caches, OS and editor files
+/cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

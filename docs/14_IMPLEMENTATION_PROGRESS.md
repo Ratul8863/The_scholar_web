@@ -3,10 +3,13 @@
 **Baseline:** The Scholar Engineering Pack v2.2, approved by the project owner on 21 December 2026, including the BR-41 search pagination amendment. Update after actual verification, never infer execution.
 | Phase | Status | Evidence | Owner approval |
 |---|---|---|---|
-| 00 | COMPLETE | engineering pack v2.2; readiness report in 18; Phase 00 approval report in 19. Exit criteria recorded in 19 | Approved on 21 December 2026. D01 and D02 approved. ADR-01–ADR-15 approved subject to spikes, provider selections and remaining gates. D03–D20 pending |
+| 00 | COMPLETE | engineering pack v2.2; readiness report in 18; Phase 00 approval report in 19. Exit criteria recorded in 19 | Approved on 21 December 2026. D01 and D02 approved. ADR-01–ADR-15 approved subject to spikes, provider selections and remaining gates. D03 and D04 approved later with Phase 02. D05–D20 pending |
 | 01 | COMPLETE | Authorized on 21 December 2026. Foundation implemented in `The Scholar Project`. Evidence in [20](20_PHASE_01_IMPLEMENTATION_REPORT.md). Local Git baseline commit created after approval | Approved on 21 December 2026, subject to the documented limitations |
-| 02 | NOT_STARTED — PLANNING ONLY | Planning report in [21](21_PHASE_02_PLANNING_REPORT.md). No Phase 02 implementation | pending; requires explicit approval of D03, D04 and the Phase 02 plan |
-| 03 | NOT_STARTED | — | pending |
+| 02 | IMPLEMENTED — AWAITING OWNER REVIEW | Authorized on 21 December 2026 with approval of D03 and D04. Planning in [21](21_PHASE_02_PLANNING_REPORT.md). Evidence in [22](22_PHASE_02_IMPLEMENTATION_REPORT.md), design system in [23](23_DESIGN_SYSTEM.md), component inventory in [24](24_COMPONENT_INVENTORY.md). Phase 02A visual refinement and final verification are recorded in [25](25_PHASE_02A_REFINEMENT_REPORT.md), with evidence in `docs/evidence/phase-02a/`. Changes are uncommitted | Pending owner design approval |
+| 02B | APPROVED | Planning baseline in documents [26](26_PHASE_02B_FRONTEND_MASTER_PLAN.md)–[34](34_FRONTEND_VERIFICATION_AND_ACCEPTANCE_PLAN.md). Owner decisions and corrections are recorded in document 26, section 25 | Approved on 22 December 2026, subject to the recorded decisions and corrections |
+| 02C | IMPLEMENTED — AWAITING FINAL OWNER APPROVAL | Batches 01–08 implemented under the complete frontend authorization, which replaced the homepage-only checkpoint. All 18 public page templates, error interfaces, sitemap, robots and old-slug redirects are available with mock data. Report: [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Changes are uncommitted | Pending final owner approval |
+| 02D | EXECUTED — AWAITING FINAL OWNER APPROVAL | Mock frontend verification on 23 December 2026, recorded in [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Evidence: `docs/evidence/phase-02c/verification/complete-frontend/` and `docs/evidence/phase-02d/`. Open: detail-page lab LCP above 2.5 s; screen reader, real-device and non-Chromium checks NOT_RUN | Pending final owner approval |
+| 03 | NOT_STARTED | — | pending; requires Phase 02 approval and explicit authorization |
 | 04 | NOT_STARTED | — | pending |
 | 05 | NOT_STARTED | — | pending |
 | 06 | NOT_STARTED | — | pending |
@@ -55,6 +58,115 @@ Pending verification carried forward from Phase 01:
 | Atlas Search | Local search index became READY and `$search` returned the matching document. Hosted Atlas verification remains pending |
 | Next.js caching | `revalidateTag(tag, "max")` served stale content on the next request; `revalidateTag(tag, { expire: 0 })` returned fresh content. Distributed cache verification remains pending |
 
+## Phase 02 design-system evidence
+
+Phase 02 status: implemented and awaiting owner review. Changes are uncommitted on top of the Phase 01 baseline commit `994162843df8ad594c564e2a55b6ac38110a5532`. Nothing was pushed or deployed.
+
+D03 and D04 were approved by the project owner on 21 December 2026.
+
+| Decision | Recorded result |
+|---|---|
+| D03 | Original logo preserved. Final brand colors: Primary Navy `#1F2B5B`, Brand Gold `#F2AA1D`, Background `#FFFFFF`, Secondary Background `#F7F8FC`, Primary Text `#111827`, Secondary Text `#5B677A`, Border `#E2E8F0`. Navy and gold match the logo. Secondary text is darker than the proposed `#64748B` for contrast on `#F7F8FC`. Headings use Plus Jakarta Sans, body uses Inter, Bangla uses Noto Sans Bengali. Official contact information, domain and social links were not supplied and are omitted |
+| D04 | English public and admin interfaces. English and Bangla content. No language switcher in the MVP. Public labels “Exchange Programs” and “Research Opportunities”. Undergraduate is an academic level; Bachelor's is a degree type. Unknown funding displays “Unknown”. Initial learning categories: E-books, Learning Guides, Online Courses, Study Materials, Career Resources, External Learning Platforms. Initial article categories: Articles, Guides, Announcements, Educational Resources. Categories remain configurable through the future CMS |
+
+| Check | Command / scenario | Result |
+|---|---|---|
+| Frozen install | `pnpm install --frozen-lockfile` | PASS |
+| Formatting | `pnpm format:check` | PASS |
+| Lint | `pnpm lint` | PASS |
+| Type checking | `pnpm typecheck` | PASS |
+| Boundaries | `pnpm check:boundaries` | PASS |
+| Unit tests | `pnpm test` | PASS; 23 tests |
+| Integration tests | `pnpm test:integration` | PASS; 10 tests |
+| Spikes | `pnpm test:spikes` | PASS; 8 tests |
+| Migration dry-run | `pnpm migrate:dry-run -- --confirm-db the_scholar_ci` | PASS; no changes written |
+| Index verification | `pnpm verify:indexes` | PASS |
+| Build | `pnpm build` | PASS |
+| Dependency audit | `pnpm audit` | PASS; no known vulnerabilities |
+| Responsive layouts | Playwright, `/`, `/design-system`, `/missing-page` at 320, 360, 390, 768, 1024 and 1440px | PASS; no horizontal overflow. Screenshots in `docs/evidence/phase-02/` |
+| Keyboard and focus | Skip link, Tab traversal, mobile menu, dialog, filter drawer | PASS |
+| Browser console | `/` and `/design-system` | PASS; no errors |
+| Lighthouse after final changes | Lighthouse tool | NOT_RUN; `EPERM` temporary directory error |
+| axe, screen reader, real devices | — | NOT_RUN |
+| T01–T52 | — | NOT_RUN |
+
+The table above records the Phase 02 verification from 21 December 2026. Phase 02A results follow.
+
+## Phase 02A refinement evidence
+
+Phase 02A status: implemented and awaiting owner review, together with Phase 02. Phase 02 is not marked complete. Details are in [25](25_PHASE_02A_REFINEMENT_REPORT.md). Final verification ran on 22 December 2026 against the final implementation. Changes remain uncommitted on top of the Phase 01 baseline commit `994162843df8ad594c564e2a55b6ac38110a5532`.
+
+| Check | Command / scenario | Result |
+|---|---|---|
+| Frozen install | `pnpm install --frozen-lockfile` | PASS; lockfile up to date |
+| Formatting | `pnpm format:check` | PASS |
+| Lint | `pnpm lint` | PASS |
+| Type checking | `pnpm typecheck` | PASS |
+| Boundaries | `pnpm check:boundaries` | PASS |
+| Unit tests | `pnpm test` | PASS; 4 files, 36 tests, including preview-route regression tests |
+| Integration tests | `pnpm test:integration` | PASS; 1 file, 10 tests |
+| Spikes | `pnpm test:spikes` | PASS; 2 files, 8 tests |
+| Migration dry-run | `pnpm migrate:dry-run --confirm-db the_scholar_dev` | PASS; M000 applied; no changes written |
+| Index verification | `pnpm verify:indexes` | PASS; `schemaMigrations.schemaMigrations_id_unique` present |
+| Dependency audit | `pnpm audit` | PASS; no known vulnerabilities |
+| Build | `pnpm build` | PASS; Cache Components and Partial Prefetching enabled; Proxy included |
+| Health endpoint | `GET /api/v1/health` with development, test, staging and production `ENVIRONMENT` values | PASS; HTTP 200, `{"status":"ok"}` |
+| Preview route | Direct HTTP requests to `/design-system` on production builds | PASS. Development and test: HTTP 200 with preview content. Staging and production: HTTP 404 with the not-found page and no preview content |
+| Responsive layouts | Chromium, production `/`, development `/design-system`, `/missing-page` and production `/design-system` at 320, 375, 390, 768, 1024 and 1440px | PASS; no horizontal overflow, clipped content or clipped input placeholders. One `h1` and no skipped heading levels |
+| Hero layout scan | Production homepage at 201 widths from 320px to 1920px | PASS; no clipping, overlap or overflow |
+| Keyboard and focus | Skip link, Tab traversal, mobile menu, dialog and filter drawer | PASS |
+| Reduced motion | Design-system preview with reduced motion emulated | PASS |
+| axe | axe-core 4.14.0 at six widths | 0 violations on the homepage, development preview, not-found page and production `/design-system` response. Open mobile menu, filter drawer and dialog: 0 violations, with incomplete `aria-hidden-focus` checks. Open dialog: incomplete `color-contrast` check on the description; computed contrast 5.73:1 |
+| Lighthouse | Lighthouse 13.6.0 command line, mobile, project-local temporary directory, final build `lRj9a258SrKSrc7tES3DG` | Production homepage: performance 1.00, accessibility 1.00, best practices 1.00, SEO 0.63, LCP 0.8 s, CLS 0, TBT 30 ms, JavaScript 178.8 KiB. Development preview: performance 1.00, accessibility 1.00, best practices 1.00, SEO 0.63, LCP 0.9 s, CLS 0, TBT 30 ms, JavaScript 181.5 KiB. The Lighthouse integration completed for the homepage with LCP 2.8 s and failed for the development preview with `EPERM` in the Windows temporary directory |
+| JavaScript budget | Chromium, cache disabled | Production homepage 178.8 KiB, within 180 KiB. Development preview 181.5 KiB, above 180 KiB |
+| Screen reader, real devices | — | NOT_RUN |
+| Remote CI | — | NOT_RUN; no remote is configured |
+| T01–T52 | — | NOT_RUN |
+
+Remaining limitation: two static JavaScript files can be downloaded by URL in production and staging and contain synthetic preview strings: “Open sample dialog” and “Development fixture. Synthetic content, not a real listing.” Production and staging page responses do not contain preview content. Details are in document 25.
+
+## Phase 02C checkpoint evidence — Batch 01 and Batch 02
+
+Phase 02C status: Batch 01 and Batch 02 implemented and awaiting the owner's visual checkpoint review. Batches 03–08 have not started. Details are in [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Verification ran on 22 December 2026 against production build `NCuAtKN9NXBD6AM4y3wSZ`.
+
+| Check | Command / scenario | Result |
+|---|---|---|
+| Frozen install | `pnpm install --frozen-lockfile` | PASS |
+| Formatting | `pnpm format:check` | PASS |
+| Lint | `pnpm lint` | PASS |
+| Type checking | `pnpm typecheck` | PASS |
+| Boundaries | `pnpm check:boundaries` | PASS |
+| Unit tests | `pnpm test` | PASS; 5 files, 68 tests |
+| Integration tests | `pnpm test:integration` | PASS; 10 tests |
+| Spikes | `pnpm test:spikes` | PASS; 8 tests |
+| Migration dry-run | `pnpm migrate:dry-run --confirm-db the_scholar_dev` | PASS; M000 applied; no changes written |
+| Index verification | `pnpm verify:indexes` | PASS |
+| Dependency audit | `pnpm audit` | PASS; no known vulnerabilities |
+| Build | `pnpm build` | PASS |
+| Mock exposure | Production builds with development, test, staging and production environments | Mock content appears only in development and test with `MOCK_CONTENT_ENABLED=true`. Staging and production exclude it even with the flag enabled. `/design-system` returns HTTP 404 in staging and production |
+| Responsive homepage | 320, 375, 390, 768, 1024, 1440 and 1920 px | PASS; no horizontal overflow, one `h1`, approved section order |
+| axe | axe-core 4.14.0 | 0 violations on checked homepage states. Open mobile navigation: 0 violations, incomplete `aria-hidden-focus` on 19 nodes |
+| Lighthouse | Lighthouse 13.6.0, mobile | JavaScript 178.8 KiB on preview and production. CLS 0. Saved reports: preview LCP 3.5 s, production LCP 2.8 s. Repeated runs varied from 1.1 s to 3.3 s |
+| Screen reader, real devices, remote CI | — | NOT_RUN |
+| T01–T52 | — | NOT_RUN |
+
+Hero refinement for the visual checkpoint, 22 December 2026, production build `7TMXfZK-jnF3UE4aYSYg-`: formatting, lint, type checking, boundaries, unit tests (68), integration tests (10), spike tests (8), migration dry-run, index verification, dependency audit and build passed. axe-core 4.14.1 reported 0 violations on the checked homepage views. Lighthouse JavaScript transfer remained 178.8 KiB and CLS was 0. Preview LCP was 3.6 s and production LCP was 1.1 s. Screenshots are in `docs/evidence/phase-02c/screenshots/refinement/`. The homepage remains at the visual checkpoint, awaiting owner review. Batches 03–08 have not started. T01–T52 remain NOT_RUN.
+
+## Phase 02C completion and Phase 02D evidence
+
+The checkpoint section above is historical. Batches 03–08 were later authorized and implemented. Final verification ran on 23 December 2026 against production build `Y3_W7yoz8fKnhkT7T8RW4`.
+
+| Check | Result |
+|---|---|
+| Public templates | 18 of 18 return HTTP 200; 122 sitemap URLs and 179 internal link targets checked without failure |
+| Interactions | FV-01–FV-38 executed on mock data |
+| Responsive and axe | 217 page and width combinations; no overflow or broken images; 0 axe violations |
+| Engineering checks | Formatting, lint, types, boundaries, 68 unit, 10 integration and 8 spike tests, and build: PASS |
+| Lighthouse | JavaScript 172–174 KiB; CLS 0; lab LCP above 2.5 s in 11 of 24 runs, including every detail-page run |
+| Mock exposure | Synthetic records absent from checked production and staging pages |
+| Screen reader, real devices, other browsers, remote CI | NOT_RUN |
+| T01–T52 | NOT_RUN |
+
 ## Acceptance evidence log
 | ID | Status | Command / browser scenario | Commit / env | Actual result | Blocker / owner |
 |---|---|---|---|---|---|
@@ -86,7 +198,7 @@ Pending verification carried forward from Phase 01:
 | GAP-04 | Newly published content can be absent from Atlas Search until the index updates | Verify in Phase 04 and Phase 07 | Open |
 
 ## Pending decisions
-D03–D20 remain pending and deferred to the gates in [00](00_MASTER_SYSTEM_DESIGN.md).
+D03 and D04 are approved. D05–D20 remain pending and deferred to the gates in [00](00_MASTER_SYSTEM_DESIGN.md).
 
 ## Known limitations of design
-Brand assets not verified; client approval outstanding. Hosting/tier versions/costs/scan provider not finalized. Throughput, latency, accessibility and recovery targets not measured. Shared coupon cannot guarantee participant-only access; bearer downloads can be forwarded until expiry. Signed URL and cache semantics require implementation tests. Search indexing eventually consistent; canonical record recheck of visibility, filters, status and text is mandatory. Public assets in CDN should never contain sensitive or embargoed material. D01 and D02 are approved. D03–D20 remain pending.
+Brand identity approved under D03. Official contact information, domain and social links have not been supplied. Hosting/tier versions/costs/scan provider not finalized. Throughput, latency, accessibility and recovery targets not measured. Shared coupon cannot guarantee participant-only access; bearer downloads can be forwarded until expiry. Signed URL and cache semantics require implementation tests. Search indexing eventually consistent; canonical record recheck of visibility, filters, status and text is mandatory. Public assets in CDN should never contain sensitive or embargoed material. D01, D02, D03 and D04 are approved. D05–D20 remain pending.

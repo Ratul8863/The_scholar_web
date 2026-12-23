@@ -4,7 +4,7 @@
 
 **Architecture approval:** ADR-01 through ADR-15 are approved as the architectural baseline, subject to their documented technical spikes, provider selections, and remaining decision gates.
 
-**Decision approval:** D01 and D02 are approved. D03–D20 remain pending and are deferred to the phase gates recorded below. Pending decisions are not approved.
+**Decision approval:** D01, D02, D03 and D04 are approved. D05–D20 remain pending and are deferred to the phase gates recorded below. Pending decisions are not approved.
 
 ## Product and boundaries
 Public, mobile-first discovery portal for verified scholarships, international opportunities, educational events, learning resources, articles, and event-exclusive e-books. No visitor accounts, payment, orders, ticketing, marketplace, course hosting, student dashboard, personalized recommendations or native app in MVP. Event registration and external applications redirect to verified external destinations; exclusive PDF redemption stays on The Scholar.
@@ -33,14 +33,14 @@ Approval: ADR-01 through ADR-15 approved by the project owner on 21 December 202
 | ADR-15 | One MongoDB-backed job queue (the outbox) and one shared runner for publishing, mail, cache invalidation and cleanup; MongoDB shared rate limiter initially | Survives serverless restarts; no Redis until evidence demands; needs a reliable trigger (D18). Each claim has a lease token and fencing version so a worker whose lease expired cannot overwrite the job (BR-43) |
 
 ## Approval register
-D01 and D02 were approved by the project owner on 21 December 2026. D03–D20 remain pending and deferred to their gates. P = pending; B = blocker before relevant phase.
+D01 and D02 were approved by the project owner on 21 December 2026. D03 and D04 were approved by the project owner on 21 December 2026 with the Phase 02 authorization; final tokens and taxonomy decisions are recorded in [22](22_PHASE_02_IMPLEMENTATION_REPORT.md). D05–D20 remain pending and deferred to their gates. P = pending; B = blocker before relevant phase.
 
 | ID | Decision requiring confirmation | Proposed default | Gate | Approval status |
 |---|---|---|---|---|
 | D01 | CMS and database change from brief | Custom CMS + MongoDB approved by project owner before build | B1 | Approved on 21 December 2026: custom CMS with MongoDB Atlas and a Next.js full-stack modular monolith |
 | D02 | ODM | Native driver + Zod; no Mongoose unless deliberately approved | B1 | Approved on 21 December 2026: official MongoDB Node.js native driver with Zod validation and explicit repository boundaries |
-| D03 | Brand/logo, typography, official email/domain/social | Obtain authorized brand kit from owner; white/navy temporary design direction only | B2 | Pending; deferred to Phase 02 |
-| D04 | Language, public taxonomy and initial content | English UI; Bangla-compatible fonts/content; client supplies verified records | B2 | Pending; deferred to Phase 02, with content required before publication |
+| D03 | Brand/logo, typography, official email/domain/social | Obtain authorized brand kit from owner; white/navy temporary design direction only | B2 | Approved on 21 December 2026: original logo in `public/brand/logo.ai`; navy `#1F2B5B` and gold `#F2AA1D` from the logo; Plus Jakarta Sans, Inter and Noto Sans Bengali. Official email, domain and social links not supplied and omitted |
+| D04 | Language, public taxonomy and initial content | English UI; Bangla-compatible fonts/content; client supplies verified records | B2 | Approved on 21 December 2026: English public and admin interfaces; English and Bangla content; no language switcher in the MVP; “Exchange Programs” and “Research Opportunities”; Undergraduate is an academic level and Bachelor's is a degree type; unknown funding displays Unknown. Verified initial content remains required before publication |
 | D05 | Role policy | Separate explicit review and publish grants; no self-approval for any editorial type; researchers work on created or assigned records; admin emergency exception audited | B3 | Pending; deferred to Phase 03 |
 | D06 | Deadline conventions | 14 calendar days closing soon; UTC instants with IANA timezone; explicitly mark rolling/unknown | B4 | Pending; deferred to Phase 04 |
 | D07 | E-book and campaign semantics | One learning record per e-book; one event per exclusive ebook; shared code per campaign; redemption once per grant/request, not per identifiable person | B6 | Pending; deferred to Phase 06 |
