@@ -34,7 +34,15 @@ The Scholar is a content-driven global education and opportunity discovery platf
 | [18](docs/18_READINESS_REPORT_V2_2.md) | Cross-document consistency audit and phase readiness |
 | [19](docs/19_PHASE_00_APPROVAL_REPORT.md) | Phase 00 architecture review, decision dependencies and recorded approval |
 | [20](docs/20_PHASE_01_IMPLEMENTATION_REPORT.md) | Phase 01 foundation implementation report |
-| [21](docs/21_PHASE_02_PLANNING_REPORT.md) | Phase 02 planning report for D03, D04 and the design system; awaiting owner approval |
+| [21](docs/21_PHASE_02_PLANNING_REPORT.md) | Phase 02 planning report for D03, D04 and the design system |
+| [22](docs/22_PHASE_02_IMPLEMENTATION_REPORT.md) | Phase 02 implementation report; awaiting owner review |
+| [23](docs/23_DESIGN_SYSTEM.md) | Design system reference: brand assets, tokens, typography, accessibility and taxonomy |
+| [24](docs/24_COMPONENT_INVENTORY.md) | Reusable component inventory |
+| [25](docs/25_PHASE_02A_REFINEMENT_REPORT.md) | Phase 02A refinement report, final verification and evidence; awaiting owner review |
 
 ## Status
-The specification baseline is approved. Phase 01 was approved by the project owner on 21 December 2026, subject to its documented limitations. Phase 01 and Phase 02 status is recorded in [14](docs/14_IMPLEMENTATION_PROGRESS.md). Phase 02 implementation has not started. There is no deployed infrastructure, security certification or measured benchmark. All proposed budgets and service selections must be validated in the target environment. Facebook content and brand assets were inaccessible for verification; use client-supplied assets, not fabricated material.
+The specification baseline is approved. Phase 01 was approved by the project owner on 21 December 2026, subject to its documented limitations. Phase 01 and Phase 02 status is recorded in [14](docs/14_IMPLEMENTATION_PROGRESS.md). Phase 02 is implemented and awaiting owner review. Phase 02A, the visual refinement of Phase 02, is implemented and awaiting owner review together with Phase 02. Phase 02 is not marked complete. Phase 03 has not started. Product acceptance tests T01–T52 are NOT_RUN, and decisions D05–D20 remain pending. There is no deployed infrastructure, security certification or measured benchmark. All proposed budgets and service selections must be validated in the target environment. The supplied original logo is in `public/brand/logo.ai`. Official contact information and social links have not been supplied. Use client-supplied assets, not fabricated material.
+
+The design-system preview is available at `/design-system` when `ENVIRONMENT` is `development` or `test`. It uses synthetic fixtures. In staging and production, `/design-system` returns HTTP 404 and the not-found page.
+
+# The_scholar_web
