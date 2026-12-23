@@ -64,18 +64,21 @@ export function DrawerContent({
   children,
   side = "right",
   inverse = false,
+  fullScreen = false,
   ...props
 }: ComponentProps<typeof DialogPrimitive.Content> & {
   children: ReactNode;
   side?: "right" | "left";
   inverse?: boolean;
+  fullScreen?: boolean;
 }) {
   return (
     <DialogPrimitive.Portal>
       <Overlay />
       <DialogPrimitive.Content
         className={cn(
-          "animate-drawer-in fixed inset-y-0 z-50 flex w-[min(22rem,calc(100%-2.5rem))] flex-col overflow-y-auto shadow-overlay",
+          "animate-drawer-in fixed inset-y-0 z-50 flex flex-col overflow-y-auto shadow-overlay",
+          fullScreen ? "w-full" : "w-[min(22rem,calc(100%-2.5rem))]",
           side === "right" ? "right-0" : "left-0",
           inverse
             ? "on-inverse bg-surface-inverse text-foreground-inverse"

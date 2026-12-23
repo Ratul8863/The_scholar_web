@@ -11,13 +11,17 @@ export type BreadcrumbItem = {
 export function Breadcrumb({
   items,
   label = messages.common.breadcrumb,
+  inverse = false,
 }: {
   items: readonly BreadcrumbItem[];
   label?: string;
+  inverse?: boolean;
 }) {
   return (
     <nav aria-label={label}>
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-foreground-muted">
+      <ol
+        className={`flex flex-wrap items-center gap-1 text-sm ${inverse ? "text-foreground-muted-inverse" : "text-foreground-muted"}`}
+      >
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
@@ -27,14 +31,14 @@ export function Breadcrumb({
                   <Link
                     prefetch={false}
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-link underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
                     aria-current={last ? "page" : undefined}
-                    className="inline-flex min-h-11 items-center break-words text-foreground"
+                    className="inline-flex min-h-11 items-center break-words"
                   >
                     {item.label}
                   </span>

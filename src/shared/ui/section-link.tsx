@@ -18,10 +18,8 @@ export function SectionLink({
       prefetch={false}
       href={href}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-2 underline-offset-[6px] transition-colors duration-150",
-        inverse
-          ? "text-foreground-inverse decoration-accent hover:text-accent"
-          : "text-primary decoration-accent hover:decoration-primary",
+        "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline-offset-[6px] hover:underline transition-colors duration-150",
+        inverse ? "text-foreground-inverse" : "text-primary",
         className,
       )}
     >

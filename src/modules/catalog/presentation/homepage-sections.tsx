@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type {
@@ -8,572 +8,422 @@ import type {
   OpportunityCardDto,
   ScholarshipCardDto,
 } from "@/modules/catalog/application/public-queries";
-import { statusLabels } from "@/modules/catalog/application/visibility";
 import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
 import { discoveryDestinations, learningCategoryDestinations } from "@/shared/domain/query-slugs";
-import { discoveryCategories, fundingLabel, learningCategories } from "@/shared/domain/taxonomy";
+import {
+  fundingLabel,
+  learningCategories,
+  type discoveryCategories,
+} from "@/shared/domain/taxonomy";
+import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
 import { Container, Section, SectionHeading } from "@/shared/ui/layout";
 import { SectionLink } from "@/shared/ui/section-link";
 import { cn } from "@/shared/ui/lib/cn";
 
-const discoveryDescriptions: Record<(typeof discoveryCategories)[number], string> = {
-  Scholarships: "Funding for study at different academic levels",
-  Internships: "Practical experience with organizations",
-  Fellowships: "Supported study, research and professional programs",
-  "Exchange Programs": "Study and learning experiences abroad",
-  "Research Opportunities": "Research projects, grants and placements",
-  Competitions: "Academic and creative challenges",
-  Conferences: "Academic meetings and presentations",
-  "Online Learning": "Courses and learning resources online",
-};
+type DiscoveryCategory = (typeof discoveryCategories)[number];
 
-const discoveryImages: Record<(typeof discoveryCategories)[number], PreviewImageKey> = {
-  Scholarships: "historicQuadrangle",
-  Internships: "professionalsCollaborating",
-  Fellowships: "libraryReadingTable",
-  "Exchange Programs": "studentsWithBooks",
-  "Research Opportunities": "libraryShelves",
-  Competitions: "studentsCollaborating",
-  Conferences: "conferenceAudience",
-  "Online Learning": "studentWriting",
-};
+const cardLink =
+  "after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4";
 
 function Photo({
   image,
   className,
   sizes,
-  fallback,
   position,
 }: {
   image?: { src: string; alt: string } | undefined;
   className?: string;
   sizes: string;
-  fallback: string;
-  position?: string;
+  position?: string | undefined;
 }) {
+  if (!image) return null;
   return (
-    <div className={cn("relative overflow-hidden bg-surface-muted", className)}>
-      {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          className={cn(
-            "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-            position,
-          )}
-        />
-      ) : (
-        <div
-          role="img"
-          aria-label={`${fallback}: image unavailable`}
-          className="flex size-full min-h-24 items-end bg-surface-inverse p-3"
-        >
-          <span className="text-xs text-foreground-muted-inverse">Image unavailable</span>
-        </div>
-      )}
+    <div
+      data-reveal="photo"
+      className={cn("relative overflow-hidden rounded-lg bg-surface-sand", className)}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        className={cn(
+          "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+          position,
+        )}
+      />
     </div>
   );
 }
 
+const railCategories: {
+  category: DiscoveryCategory;
+  description: string;
+  image: PreviewImageKey;
+  className: string;
+  position?: string;
+}[] = [
+  {
+    category: "Scholarships",
+    description: "Funding for every level of study",
+    image: "studentBrickWall",
+    className: "bg-primary text-foreground-inverse",
+    position: "object-[50%_18%]",
+  },
+  {
+    category: "Internships",
+    description: "Practical experience with organizations",
+    image: "internWithLaptop",
+    className: "bg-surface-sand text-primary lg:translate-y-8",
+    position: "object-[50%_12%]",
+  },
+  {
+    category: "Exchange Programs",
+    description: "A semester or a year abroad",
+    image: "studentCampusSteps",
+    className: "bg-accent text-accent-foreground",
+    position: "object-[50%_20%]",
+  },
+  {
+    category: "Research Opportunities",
+    description: "Projects, grants and placements",
+    image: "researcherMicroscope",
+    className: "bg-surface-mist text-primary lg:translate-y-8",
+    position: "object-[60%_35%]",
+  },
+  {
+    category: "Fellowships",
+    description: "Supported study and professional programs",
+    image: "scholarWithNotebook",
+    className: "bg-surface-midnight text-foreground-inverse",
+    position: "object-[50%_20%]",
+  },
+  {
+    category: "Competitions",
+    description: "Academic and creative challenges",
+    image: "engineeringTeamPortrait",
+    className: "bg-surface-sand text-primary lg:translate-y-8",
+    position: "object-[50%_12%]",
+  },
+  {
+    category: "Conferences",
+    description: "Meetings and presentations",
+    image: "speakerOnStage",
+    className: "bg-surface-mist text-primary",
+    position: "object-[50%_12%]",
+  },
+  {
+    category: "Online Learning",
+    description: "Courses you can start from home",
+    image: "studentHeadphones",
+    className: "bg-primary text-foreground-inverse lg:translate-y-8",
+    position: "object-[50%_20%]",
+  },
+];
+
+/** On large screens the page scroll moves the categories sideways. Elsewhere readers swipe. */
 export function DiscoverySection() {
   return (
-    <Section aria-labelledby="discovery-heading" className="py-12 md:py-16 lg:py-20">
-      <Container>
-        <SectionHeading
-          id="discovery-heading"
-          eyebrow="Explore by category"
-          title="Find the right opportunity for you"
-          action={
-            <p className="max-w-sm text-base leading-relaxed text-foreground-muted md:text-right">
-              Browse scholarships, international opportunities and learning resources.
+    <Section
+      tone="muted"
+      aria-labelledby="discovery-heading"
+      className="overflow-x-clip"
+      data-rail=""
+    >
+      <div data-rail-stage="">
+        <Container>
+          <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
+            <h2
+              id="discovery-heading"
+              className="max-w-[18ch] text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)] leading-[1] tracking-[-0.02em] text-primary"
+            >
+              Find the right opportunity for you
+            </h2>
+            <p className="mt-5 max-w-sm text-lg text-foreground-muted lg:mb-1">
+              Start with the kind of experience you are looking for, then narrow it by country,
+              level and funding.
             </p>
-          }
-        />
-        <nav aria-label="Explore by category" className="mt-8 md:mt-10">
-          <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-12">
-            {discoveryCategories.map((category, index) => {
-              const image = previewImages[discoveryImages[category]];
-              const lead = index === 0;
-              const desktopSpan = [
-                "lg:col-span-6 lg:row-span-2",
-                "lg:col-span-3",
-                "lg:col-span-3",
-                "lg:col-span-3",
-                "lg:col-span-3",
-                "lg:col-span-4",
-                "lg:col-span-4",
-                "lg:col-span-4",
-              ][index];
-              return (
+          </div>
+          <nav aria-label="Explore by category" className="mt-9 lg:mt-10">
+            <ul
+              data-rail-track=""
+              className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6 lg:mx-0 lg:gap-6 lg:px-0 lg:pb-12"
+            >
+              {railCategories.map((item) => (
                 <li
-                  key={category}
-                  className={cn(
-                    (lead || index === discoveryCategories.length - 1) && "col-span-2",
-                    desktopSpan,
-                  )}
+                  key={item.category}
+                  className="w-[72vw] max-w-72 shrink-0 snap-center lg:w-[22rem] lg:max-w-none lg:snap-start"
                 >
                   <Link
                     prefetch={false}
-                    href={discoveryDestinations[category]}
+                    href={discoveryDestinations[item.category]}
                     className={cn(
-                      "group on-inverse relative flex overflow-hidden bg-surface-inverse",
-                      lead
-                        ? "aspect-[2/1] sm:aspect-[16/7] lg:aspect-auto lg:h-full lg:min-h-[30rem]"
-                        : index === discoveryCategories.length - 1
-                          ? "aspect-[2/1] sm:aspect-[16/7] lg:aspect-[16/9]"
-                          : index >= 5
-                            ? "aspect-[4/5] sm:aspect-[5/4] lg:aspect-[16/9]"
-                            : "aspect-[4/5] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[14.5rem]",
-                      lead && "lg:[&_span.block.font-heading]:text-3xl",
+                      "group flex h-[25rem] flex-col overflow-hidden rounded-lg lg:h-[clamp(22rem,54vh,33rem)]",
+                      item.className,
                     )}
                   >
-                    <Image
-                      src={image.src}
-                      alt=""
-                      fill
-                      sizes={
-                        lead
-                          ? "(min-width: 1024px) 50vw, 100vw"
-                          : index >= 5
-                            ? "(min-width: 1024px) 33vw, 50vw"
-                            : "(min-width: 1024px) 25vw, 50vw"
-                      }
-                      className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-[linear-gradient(180deg,rgb(15_23_55/0.05)_20%,rgb(15_23_55/0.55)_55%,rgb(15_23_55/0.94)_100%)] transition-colors duration-300 group-hover:bg-[linear-gradient(180deg,rgb(31_43_91/0.15)_10%,rgb(31_43_91/0.65)_55%,rgb(23_34_71/0.96)_100%)]"
-                    />
-                    <span className="relative mt-auto flex w-full items-end justify-between gap-3 p-4 sm:p-5">
-                      <span className="min-w-0">
-                        <span className="block font-heading text-lg leading-tight font-bold text-white sm:text-xl">
-                          {category}
+                    <span className="flex items-start justify-between gap-3 px-5 pt-5 lg:px-6 lg:pt-6">
+                      <span>
+                        <span className="block font-display text-[1.75rem] leading-[1.05] lg:text-[2rem]">
+                          {item.category}
                         </span>
-                        <span className="mt-1.5 block text-sm leading-snug text-white/85">
-                          {discoveryDescriptions[category]}
+                        <span className="mt-2 block text-[0.9375rem] leading-snug">
+                          {item.description}
                         </span>
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="mb-1 size-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        className="mt-1 size-6 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                       />
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                    />
+                    <span className="relative mx-3 mt-5 mb-3 block flex-1 overflow-hidden rounded-md">
+                      <Image
+                        src={previewImages[item.image].src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 330px, 72vw"
+                        className={cn(
+                          "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none",
+                          item.position,
+                        )}
+                      />
+                    </span>
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </Container>
+              ))}
+            </ul>
+          </nav>
+        </Container>
+      </div>
     </Section>
   );
 }
 
 export function FeaturedOpportunities({ items }: { items: OpportunityCardDto[] }) {
-  if (items.length === 0) return null;
-  const [lead, ...rest] = items;
+  const [lead, second, ...rest] = items;
   if (!lead) return null;
   return (
-    <Section
-      tone="muted"
-      aria-labelledby="opportunities-heading"
-      className="py-12 md:py-16 lg:py-20"
-    >
+    <Section aria-labelledby="opportunities-heading">
       <Container>
         <SectionHeading
           id="opportunities-heading"
-          eyebrow="Featured opportunities"
           title="Opportunities beyond the classroom"
-          action={<SectionLink href="/opportunities">View All Opportunities</SectionLink>}
+          action={<SectionLink href="/opportunities">View all opportunities</SectionLink>}
         />
-        <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:gap-10">
-          <article className="group relative lg:col-span-7">
+        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <article className="group relative">
             <Photo
               image={lead.image}
-              fallback={lead.title}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4]"
+              sizes="(min-width: 1760px) 820px, (min-width: 1024px) 54vw, 100vw"
+              className="aspect-[4/3]"
             />
-            <div className="relative -mt-12 mr-0 ml-4 bg-background px-5 py-6 shadow-md sm:ml-8 sm:px-8 sm:py-7 lg:-mt-20 lg:mr-[-3rem] lg:ml-10">
-              <p className="flex items-center gap-2 text-sm font-semibold text-primary">
-                {lead.category}
-                <span className="font-normal text-foreground-muted">· {lead.location}</span>
-              </p>
-              <h3 className="mt-2 font-heading text-2xl leading-tight font-bold tracking-[-0.02em] text-primary md:text-[2rem]">
-                <Link
-                  prefetch={false}
-                  href={lead.href}
-                  className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-                >
-                  {lead.title}
-                </Link>
-              </h3>
-              <p className="mt-3 max-w-xl text-foreground-muted">{lead.summary}</p>
-              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4 text-sm sm:grid-cols-3">
-                <div>
-                  <dt className="text-xs text-foreground-muted">Organization</dt>
-                  <dd className="mt-0.5 font-semibold text-foreground">{lead.organization}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-foreground-muted">Funding</dt>
-                  <dd className="mt-0.5 font-semibold text-foreground">
-                    {fundingLabel(lead.funding)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-foreground-muted">Deadline</dt>
-                  <dd className="mt-0.5 font-semibold text-foreground">{lead.deadline}</dd>
-                </div>
-              </dl>
-            </div>
+            <p className="mt-6 text-[0.9375rem] text-foreground-muted">
+              {lead.category}, {lead.location}
+            </p>
+            <h3 className="mt-1 font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] leading-[1.08] font-normal text-primary">
+              <Link prefetch={false} href={lead.href} className={cardLink}>
+                {lead.title}
+              </Link>
+            </h3>
+            <p className="mt-3 max-w-xl text-lg text-foreground-muted">{lead.summary}</p>
+            <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3 text-[0.9375rem]">
+              <div>
+                <dt className="text-foreground-muted">Organization</dt>
+                <dd className="font-semibold">{lead.organization}</dd>
+              </div>
+              <div>
+                <dt className="text-foreground-muted">Funding</dt>
+                <dd className="font-semibold">{fundingLabel(lead.funding)}</dd>
+              </div>
+              <div>
+                <dt className="text-foreground-muted">Deadline</dt>
+                <dd className="font-semibold">{lead.deadline}</dd>
+              </div>
+            </dl>
           </article>
-          <ul className="flex flex-col lg:col-span-5 lg:pl-4">
-            {rest.map((item, index) => (
-              <li
-                key={item.id}
-                className={cn(
-                  "group relative flex-1",
-                  index > 0 && "border-t border-border",
-                  index === 0 && "border-t-2 border-primary",
-                )}
-              >
-                <Link
-                  prefetch={false}
-                  href={item.href}
-                  className={cn(
-                    "grid h-full items-center gap-4 py-4 sm:gap-5 lg:py-3",
-                    item.image
-                      ? "grid-cols-[6.5rem_minmax(0,1fr)] sm:grid-cols-[8.5rem_minmax(0,1fr)]"
-                      : "grid-cols-1",
-                  )}
-                >
-                  {item.image ? (
-                    <Photo
-                      image={item.image}
-                      fallback={item.title}
-                      sizes="136px"
-                      className="aspect-[4/3] w-full"
-                    />
-                  ) : null}
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-foreground-muted">
-                      {item.category}
-                      <span className="font-medium"> · {item.location}</span>
-                    </span>
-                    <span className="mt-1.5 block font-heading text-lg leading-snug font-bold text-primary group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4 lg:text-xl">
+          <div>
+            {second ? (
+              <article className="group relative grid grid-cols-[minmax(0,1fr)_7.5rem] gap-5 rounded-lg bg-surface-muted p-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:p-6">
+                <div className="min-w-0">
+                  <p className="text-sm text-foreground-muted">
+                    {second.category}, {second.location}
+                  </p>
+                  <h3 className="mt-1 text-xl leading-snug font-semibold text-primary sm:text-2xl sm:leading-snug">
+                    <Link prefetch={false} href={second.href} className={cardLink}>
+                      {second.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem]">{second.organization}</p>
+                  <p className="mt-3 text-[0.9375rem] text-foreground-muted">
+                    {fundingLabel(second.funding)}. Closes {second.deadline}.
+                  </p>
+                </div>
+                <Photo image={second.image} sizes="176px" className="min-h-36 rounded-md" />
+              </article>
+            ) : null}
+            <ul data-reveal="group" className="mt-6 divide-y divide-border">
+              {rest.map((item) => (
+                <li key={item.id} className="group relative py-5">
+                  <h3 className="text-lg leading-snug font-semibold text-primary">
+                    <Link prefetch={false} href={item.href} className={cardLink}>
                       {item.title}
-                    </span>
-                    <span className="mt-1.5 flex items-center justify-between gap-3 text-sm text-foreground-muted">
-                      <span>Deadline: {item.deadline}</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-4 shrink-0 text-primary opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
-                      />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-[0.9375rem]">
+                    {item.organization}, {item.location}
+                  </p>
+                  <p className="mt-1 text-sm text-foreground-muted">
+                    {item.funding === "Unknown" ? "Funding unknown" : item.funding}. Deadline:{" "}
+                    {item.deadline}.
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </Section>
   );
 }
 
-function EventDate({ event, className }: { event: EventCardDto; className?: string }) {
-  return (
-    <time
-      dateTime={event.startsAt}
-      className={cn(
-        "flex flex-col items-center justify-center bg-surface-inverse px-3 py-2 text-center text-foreground-inverse",
-        className,
-      )}
-    >
-      <span className="text-[0.6875rem] font-semibold tracking-[0.16em] text-accent uppercase">
-        {event.month}
-      </span>
-      <span className="font-heading text-2xl leading-none font-bold">{event.day}</span>
-    </time>
-  );
+function eventAction(event: EventCardDto): string {
+  return event.status === "registration-open" ? "Register" : "View details";
+}
+
+function EventStatusLine({ event }: { event: EventCardDto }) {
+  if (event.registrationDeadline) return <>Registration closes {event.registrationDeadline}</>;
+  if (event.status === "registration-closed") return <>Registration closed</>;
+  if (event.status === "upcoming") return <>Registration opens later</>;
+  return <>Registration open</>;
 }
 
 export function UpcomingEvents({ items }: { items: EventCardDto[] }) {
-  if (items.length === 0) return null;
+  const [lead, ...rest] = items;
+  if (!lead) return null;
   return (
-    <Section aria-labelledby="events-heading" className="py-12 md:py-16 lg:py-20">
+    <Section tone="muted" aria-labelledby="events-heading">
       <Container>
         <SectionHeading
           id="events-heading"
-          eyebrow="Upcoming events"
           title="Join events and learning sessions"
-          action={<SectionLink href="/events">View All Events</SectionLink>}
+          action={<SectionLink href="/events">View all events</SectionLink>}
         />
-        <ol className="mt-8 grid gap-x-6 gap-y-2 md:mt-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
-          {items.map((event) => (
-            <li key={event.id} className="border-b border-border md:border-b-0">
-              <article className="group relative grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 py-5 md:flex md:flex-col md:gap-0 md:py-0">
-                <div className="relative hidden aspect-[4/3] w-full overflow-hidden bg-surface-inverse md:block">
-                  {event.image ? (
-                    <Image
-                      src={event.image.src}
-                      alt={event.image.alt}
-                      fill
-                      sizes="(min-width: 1024px) 22vw, 45vw"
-                      className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 overflow-hidden bg-surface-inverse"
-                    >
-                      <span className="absolute top-10 left-5 font-display text-[2.75rem] leading-none text-white/90">
-                        {event.category}
-                      </span>
-                      <span className="absolute right-5 bottom-5 font-heading text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-                        {event.format}
-                      </span>
-                    </div>
-                  )}
-                  <EventDate event={event} className="absolute bottom-0 left-0 min-w-[4.5rem]" />
-                </div>
-                <EventDate event={event} className="min-w-[4rem] md:hidden" />
-                {event.image ? (
-                  <div className="relative order-3 hidden aspect-[4/3] w-20 overflow-hidden min-[360px]:block md:hidden">
-                    <Image
-                      src={event.image.src}
-                      alt=""
-                      fill
-                      sizes="96px"
-                      className="object-cover"
-                    />
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <article className="group on-inverse relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-lg bg-surface-inverse text-foreground-inverse lg:min-h-full">
+            {lead.image ? (
+              <Image
+                src={lead.image.src}
+                alt={lead.image.alt}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            ) : null}
+            <div className="relative m-3 rounded-md bg-surface-inverse p-5 sm:p-6">
+              <time
+                dateTime={lead.startsAt}
+                className="font-display text-4xl leading-none text-accent"
+              >
+                {Number(lead.day)} {lead.month}
+              </time>
+              <h3 className="mt-3 text-xl leading-snug font-semibold sm:text-2xl sm:leading-snug">
+                <Link prefetch={false} href={lead.href} className={cardLink}>
+                  {lead.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-[0.9375rem] text-foreground-muted-inverse">
+                {lead.category}, {lead.format.toLowerCase()}. <EventStatusLine event={lead} />.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold">
+                {eventAction(lead)} <ArrowUpRight aria-hidden="true" className="size-4" />
+              </p>
+            </div>
+          </article>
+          <ol className="divide-y divide-primary/15">
+            {rest.map((event) => (
+              <li key={event.id} className="first:[&>article]:pt-0 last:[&>article]:pb-0">
+                <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[6rem_minmax(0,1fr)_11rem] sm:gap-x-7">
+                  <time dateTime={event.startsAt} className="text-primary">
+                    <span className="block font-display text-[3rem] leading-[0.9] sm:text-[4rem]">
+                      {Number(event.day)}
+                    </span>
+                    <span className="mt-2 block text-[0.9375rem]">{event.month}</span>
+                  </time>
+                  <div className="min-w-0">
+                    <p className="text-sm text-foreground-muted">
+                      {event.category}, {event.format.toLowerCase()}
+                    </p>
+                    <h3 className="mt-1 text-xl leading-snug font-semibold text-primary">
+                      <Link prefetch={false} href={event.href} className={cardLink}>
+                        {event.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] text-foreground-muted">
+                      {event.dateTimeLabel}
+                    </p>
+                    <p className="mt-1 text-[0.9375rem] text-foreground-muted">
+                      <EventStatusLine event={event} />
+                    </p>
+                    <p className="mt-3 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-primary">
+                      {eventAction(event)} <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </p>
                   </div>
-                ) : null}
-                <div className="min-w-0 md:flex md:flex-1 md:flex-col md:pt-5 md:pb-2">
-                  <p className="text-sm font-semibold text-primary">
-                    {event.category}
-                    <span className="font-normal text-foreground-muted"> · {event.format}</span>
-                  </p>
-                  <h3 className="mt-1.5 font-heading text-lg leading-snug font-bold text-primary md:text-xl">
-                    <Link
-                      prefetch={false}
-                      href={event.href}
-                      className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-                    >
-                      {event.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-foreground-muted">{event.summary}</p>
-                  <div className="mt-3 md:mt-auto md:pt-4">
-                    <p className="text-sm text-foreground">{event.dateTimeLabel}</p>
-                    {event.registrationDeadline ? (
-                      <p className="mt-0.5 text-sm text-foreground-muted">
-                        Registration closes {event.registrationDeadline}
-                      </p>
-                    ) : null}
-                    {event.status === "cancelled" ? (
-                      <p className="mt-1 text-sm font-semibold text-danger">Cancelled</p>
-                    ) : null}
-                  </div>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 hidden h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100 md:block"
-                />
-              </article>
-            </li>
-          ))}
-        </ol>
+                  <Photo
+                    image={event.image}
+                    sizes="176px"
+                    className="hidden aspect-[4/3] self-start sm:block"
+                  />
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Container>
     </Section>
   );
 }
 
-function ScholarshipDetails({
-  item,
-  inverse = false,
-}: {
-  item: ScholarshipCardDto;
-  inverse?: boolean;
-}) {
-  return (
-    <dl
-      className={cn(
-        "mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm",
-        inverse ? "text-foreground-inverse" : "text-foreground",
-      )}
-    >
-      <div>
-        <dt
-          className={cn(
-            "text-xs",
-            inverse ? "text-foreground-muted-inverse" : "text-foreground-muted",
-          )}
-        >
-          Academic level
-        </dt>
-        <dd className="font-medium">{item.academicLevels.join(", ") || "Unknown"}</dd>
-      </div>
-      <div>
-        <dt
-          className={cn(
-            "text-xs",
-            inverse ? "text-foreground-muted-inverse" : "text-foreground-muted",
-          )}
-        >
-          Deadline
-        </dt>
-        <dd className="font-medium">{item.deadline}</dd>
-      </div>
-      <div>
-        <dt
-          className={cn(
-            "text-xs",
-            inverse ? "text-foreground-muted-inverse" : "text-foreground-muted",
-          )}
-        >
-          Status
-        </dt>
-        <dd className="font-medium">{statusLabels[item.status]}</dd>
-      </div>
-    </dl>
-  );
-}
-
 export function ScholarshipHighlights({ items }: { items: ScholarshipCardDto[] }) {
   if (items.length === 0) return null;
-  const asymmetric = items.length === 5;
   return (
-    <Section
-      tone="muted"
-      aria-labelledby="scholarships-heading"
-      className="py-12 md:py-16 lg:py-20"
-    >
+    <Section aria-labelledby="scholarships-heading">
       <Container>
         <SectionHeading
           id="scholarships-heading"
-          eyebrow="Featured scholarships"
           title="Handpicked scholarships"
-          action={<SectionLink href="/scholarships">View All Scholarships</SectionLink>}
+          description="A selection across countries, levels and types of funding."
+          action={<SectionLink href="/scholarships">View all scholarships</SectionLink>}
         />
-        <ul
-          className={cn(
-            "mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-6",
-            asymmetric ? "lg:grid-cols-4 lg:grid-rows-2" : "lg:grid-cols-3",
-          )}
-        >
-          {items.map((item, index) => {
-            const feature = asymmetric && index === 0;
-            return (
-              <li
-                key={item.id}
-                className={cn("col-span-1", feature && "md:col-span-2 lg:col-span-2 lg:row-span-2")}
-              >
-                <article
-                  className={cn(
-                    "group relative flex h-full overflow-hidden bg-background",
-                    feature ? "flex-col" : "flex-row md:flex-col",
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "relative shrink-0",
-                      feature
-                        ? "aspect-[16/10] w-full lg:aspect-auto lg:min-h-0 lg:flex-1"
-                        : "aspect-[4/3] w-32 self-start sm:w-40 md:aspect-[16/9] md:w-full",
-                    )}
-                  >
-                    <Photo
-                      image={item.image}
-                      fallback={item.title}
-                      sizes={
-                        feature
-                          ? "(min-width: 1024px) 50vw, 100vw"
-                          : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 160px"
-                      }
-                      className="absolute inset-0"
-                    />
-                    <span
-                      className={cn(
-                        "absolute top-2 left-2 max-w-[calc(100%-1rem)] bg-surface px-2 py-1 text-[0.6875rem] leading-snug font-semibold text-primary shadow-sm sm:top-3 sm:left-3 sm:text-xs",
-                        !feature && "hidden md:block",
-                      )}
-                    >
-                      {fundingLabel(item.funding)}
-                    </span>
-                    {feature ? (
-                      <div className="absolute inset-x-0 bottom-0 hidden bg-[linear-gradient(180deg,transparent,rgb(15_23_55/0.92))] px-8 pt-24 pb-7 text-foreground-inverse lg:block">
-                        <p className="text-sm text-foreground-muted-inverse">
-                          {item.organization} · {item.country}
-                        </p>
-                        <h3 className="mt-1 max-w-xl font-heading text-3xl leading-tight font-bold">
-                          <Link
-                            prefetch={false}
-                            href={item.href}
-                            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-                          >
-                            {item.title}
-                          </Link>
-                        </h3>
-                        <p className="mt-3 max-w-lg text-foreground-muted-inverse">
-                          {item.summary}
-                        </p>
-                        <ScholarshipDetails item={item} inverse />
-                      </div>
-                    ) : null}
-                  </div>
-                  <div
-                    className={cn(
-                      "flex min-w-0 flex-1 flex-col p-4 sm:p-5",
-                      feature && "lg:hidden",
-                    )}
-                  >
-                    {!feature ? (
-                      <p className="mb-1 text-xs font-semibold text-primary md:hidden">
-                        {fundingLabel(item.funding)}
-                      </p>
-                    ) : null}
-                    <p className="text-sm text-foreground-muted">
-                      {item.organization} · {item.country}
-                    </p>
-                    <h3
-                      className={cn(
-                        "mt-1 font-heading leading-snug font-bold text-primary",
-                        feature ? "text-2xl" : "text-lg",
-                      )}
-                    >
-                      <Link
-                        prefetch={false}
-                        href={item.href}
-                        className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-                      >
-                        {item.title}
-                      </Link>
-                    </h3>
-                    {item.summary ? (
-                      <p
-                        className={cn(
-                          "mt-2 text-foreground-muted",
-                          !feature && "line-clamp-2 text-sm",
-                        )}
-                      >
-                        {item.summary}
-                      </p>
-                    ) : null}
-                    <div className="mt-auto pt-3">
-                      <ScholarshipDetails item={item} />
-                    </div>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
+        <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-12 lg:mt-14 lg:grid-cols-3">
+          {items.map((item) => (
+            <li key={item.id} className="sm:row-span-3 sm:grid sm:grid-rows-subgrid">
+              <article className="group relative grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0">
+                <Photo
+                  image={item.image}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 112px"
+                  className="row-span-2 aspect-[4/5] self-start sm:row-span-1 sm:aspect-[3/2]"
+                />
+                <div className="sm:pt-5">
+                  <p className="text-sm text-foreground-muted">
+                    {item.organization}, {item.country}
+                  </p>
+                  <h3 className="mt-1 text-lg leading-snug font-semibold text-primary sm:text-xl">
+                    <Link prefetch={false} href={item.href} className={cardLink}>
+                      {item.title}
+                    </Link>
+                  </h3>
+                </div>
+                <dl className="mt-2 text-sm sm:mt-4 sm:grid sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-1 sm:text-[0.9375rem]">
+                  <dt className="sr-only text-foreground-muted sm:not-sr-only">Funding</dt>
+                  <dd className="font-medium">{fundingLabel(item.funding)}</dd>
+                  <dt className="sr-only text-foreground-muted sm:not-sr-only">Level</dt>
+                  <dd>{item.academicLevels.join(", ") || "Unknown"}</dd>
+                  <dt className="sr-only text-foreground-muted sm:not-sr-only">Deadline</dt>
+                  <dd>{item.deadline}</dd>
+                </dl>
+              </article>
+            </li>
+          ))}
         </ul>
       </Container>
     </Section>
@@ -581,184 +431,160 @@ export function ScholarshipHighlights({ items }: { items: ScholarshipCardDto[] }
 }
 
 export function FreeLearningSection({ items }: { items: LearningCardDto[] }) {
-  const featured = items.slice(0, 2);
   return (
-    <Section
-      tone="navy"
+    <section
       aria-labelledby="learning-heading"
-      className="relative overflow-hidden py-12 md:py-16 lg:py-0"
+      className="on-inverse bg-surface-inverse text-foreground-inverse"
     >
-      <div className="relative mx-auto grid max-w-[75rem] lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.72fr)]">
-        <div className="flex flex-col justify-center px-4 sm:px-6 lg:py-16 lg:pr-10 lg:pl-8">
+      <div className="lg:grid lg:grid-cols-[minmax(0,34%)_minmax(0,1fr)]">
+        <div className="relative h-64 sm:h-80 lg:h-auto">
+          <Image
+            src={previewImages.libraryDome.src}
+            alt={previewImages.libraryDome.alt}
+            fill
+            sizes="(min-width: 1024px) 34vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="px-4 py-14 md:px-6 md:py-20 lg:max-w-[68rem] lg:px-16 xl:px-20 lg:py-24">
           <SectionHeading
             id="learning-heading"
             inverse
-            eyebrow="Free learning"
-            title="Learn, prepare and grow your skills"
-            description="Access free e-books, learning guides, online courses and study materials."
-            className="md:flex-col md:items-start"
+            title="A free library for ambitious learners"
+            description="E-books, guides, courses and study materials you can use at your own pace."
           />
-          <Link
-            prefetch={false}
-            href="/learning"
-            className="group mt-7 inline-flex min-h-12 w-fit items-center justify-center gap-3 rounded-sm border border-accent bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
-          >
-            Browse Free Learning
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
-            />
-          </Link>
-          {featured.length > 0 ? (
-            <ul className="mt-8 grid gap-4 border-t border-border-inverse pt-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {featured.map((item) => (
-                <li key={item.id} className="relative">
-                  <p className="text-sm font-semibold text-accent">{item.type}</p>
-                  <p className="mt-1 font-heading text-base leading-snug font-semibold text-foreground-inverse">
+          {items.length > 0 ? (
+            <ul className="-mx-4 mt-10 flex gap-5 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+              {items.map((item) => (
+                <li key={item.id} className="group relative w-36 shrink-0 sm:w-44 lg:w-auto">
+                  {usesBookCover(item.type) || !item.image ? (
+                    <BookCover
+                      id={item.id}
+                      title={item.title}
+                      author={item.author}
+                      language={item.language}
+                    />
+                  ) : (
+                    <div className="relative aspect-[2/3] overflow-hidden rounded-md">
+                      <Image
+                        src={item.image.src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 200px, 176px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <h3 className="mt-4 text-[0.9375rem] leading-snug font-semibold">
                     <Link
                       prefetch={false}
                       href={item.href}
-                      className="after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-accent hover:underline-offset-4"
                       lang={item.language}
+                      className={cardLink}
                     >
                       {item.title}
                     </Link>
-                  </p>
-                  <p className="mt-1 text-sm text-foreground-muted-inverse">{item.accessLabel}</p>
+                  </h3>
+                  <p className="mt-1 text-sm text-foreground-muted-inverse">{item.type}</p>
                 </li>
               ))}
             </ul>
           ) : null}
-        </div>
-        <nav
-          aria-label="Free learning resources"
-          className="flex items-center px-4 pt-8 sm:px-6 lg:px-6 lg:py-16"
-        >
-          <ul className="grid w-full border-t border-border-inverse sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
-            {learningCategories.map((label) => (
-              <li key={label} className="border-b border-border-inverse">
-                <Link
-                  prefetch={false}
-                  href={learningCategoryDestinations[label]}
-                  className="group flex min-h-14 items-center gap-4 py-3 text-foreground-inverse transition-colors duration-150 hover:text-accent lg:min-h-16"
-                >
-                  <span className="flex-1 font-heading text-lg font-semibold lg:text-xl">
+          <nav aria-label="Free learning resources" className="mt-10 lg:mt-14">
+            <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
+              {learningCategories.map((label) => (
+                <li key={label}>
+                  <Link
+                    prefetch={false}
+                    href={learningCategoryDestinations[label]}
+                    className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium underline-offset-[6px] hover:underline sm:text-base"
+                  >
                     {label}
-                  </span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0 text-foreground-muted-inverse transition-transform duration-150 group-hover:translate-x-1 group-hover:text-accent motion-reduce:transition-none"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="relative mt-10 aspect-[16/8] overflow-hidden lg:mt-0 lg:aspect-auto lg:w-[calc(100%+max(0px,(100vw-75rem)/2))] lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
-          <Image
-            src={previewImages.stackOfBooks.src}
-            alt={previewImages.stackOfBooks.alt}
-            fill
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            className="object-cover object-[60%_45%]"
-          />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Link
+            prefetch={false}
+            href="/learning"
+            className="mt-8 inline-flex min-h-12 items-center rounded-sm bg-accent px-6 text-[0.9375rem] font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
+          >
+            Browse Free Learning
+          </Link>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
 export function LatestResources({ items }: { items: ArticleCardDto[] }) {
-  if (items.length === 0) return null;
   const [lead, ...rest] = items;
   if (!lead) return null;
   return (
-    <Section aria-labelledby="resources-heading" className="py-12 md:py-16 lg:py-20">
+    <Section aria-labelledby="resources-heading">
       <Container>
         <SectionHeading
           id="resources-heading"
-          eyebrow="Latest resources"
           title="Guides and articles for your next step"
-          action={<SectionLink href="/resources">View All Resources</SectionLink>}
+          action={<SectionLink href="/resources">View all resources</SectionLink>}
         />
-        <article className="group relative mt-8 grid overflow-hidden bg-surface-muted md:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <article className="group relative mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-14">
           <Photo
-            image={lead.image ?? previewImages.libraryShelves}
-            fallback={lead.title}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="aspect-[16/10] lg:aspect-auto lg:min-h-[24rem]"
+            image={lead.image}
+            sizes="(min-width: 1760px) 820px, (min-width: 1024px) 54vw, 100vw"
+            className="aspect-[3/2] lg:order-2"
           />
-          <div className="flex flex-col justify-center px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
-            <p className="flex items-center gap-2 text-sm text-foreground-muted">
-              <span className="font-semibold text-primary">{lead.category}</span> ·{" "}
-              <time dateTime={lead.publishedAt}>{lead.dateLabel}</time>
-            </p>
+          <div>
             <h3
               lang={lead.language}
-              className="mt-3 font-heading text-2xl leading-tight font-bold tracking-[-0.02em] text-primary md:text-[2.125rem]"
+              className="font-display text-[clamp(1.875rem,1.4rem+2vw,3.25rem)] leading-[1.06] font-normal text-primary"
             >
-              <Link
-                prefetch={false}
-                href={lead.href}
-                className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-              >
+              <Link prefetch={false} href={lead.href} className={cardLink}>
                 {lead.title}
               </Link>
             </h3>
-            <p lang={lead.language} className="mt-4 max-w-xl text-foreground-muted">
+            <p lang={lead.language} className="mt-4 max-w-md text-lg text-foreground-muted">
               {lead.summary}
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-              Read more
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </span>
+            <p className="mt-5 text-[0.9375rem]">
+              {lead.author},{" "}
+              <time dateTime={lead.publishedAt} className="text-foreground-muted">
+                {lead.dateLabel}
+              </time>
+            </p>
           </div>
         </article>
-        {rest.length > 0 ? (
-          <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-8">
-            {rest.map((item) => (
-              <li key={item.id} className="group relative border-t-2 border-primary pt-5">
-                <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-4 sm:block">
-                  {item.image ? (
-                    <Photo
-                      image={item.image}
-                      fallback={item.title}
-                      sizes="(min-width: 640px) 33vw, 88px"
-                      className="order-2 aspect-square sm:mb-5 sm:aspect-[16/9]"
-                    />
-                  ) : null}
-                  <div className="min-w-0">
-                    <p className="text-sm text-foreground-muted">
-                      <span className="font-semibold text-primary">{item.category}</span> ·{" "}
-                      <time dateTime={item.publishedAt}>{item.dateLabel}</time>
-                    </p>
-                    <h3
-                      lang={item.language}
-                      className="mt-2 font-heading text-xl leading-snug font-bold text-primary"
-                    >
-                      <Link
-                        prefetch={false}
-                        href={item.href}
-                        className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4"
-                      >
-                        {item.title}
-                      </Link>
-                    </h3>
-                    <p
-                      lang={item.language}
-                      className="mt-2 line-clamp-2 hidden text-sm text-foreground-muted sm:block"
-                    >
-                      {item.summary}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10 lg:mt-20">
+          {rest.map((item, index) => (
+            <li key={item.id} className={cn("group relative", index === 1 && "md:pt-14")}>
+              <Photo
+                image={item.image}
+                sizes="(min-width: 768px) 30vw, 100vw"
+                className={cn(
+                  "mb-4 hidden md:block",
+                  index === 0 ? "aspect-[4/5]" : index === 1 ? "aspect-[4/3]" : "aspect-square",
+                )}
+              />
+              <div>
+                <p className="text-sm text-foreground-muted">
+                  {item.category}, <time dateTime={item.publishedAt}>{item.dateLabel}</time>
+                </p>
+                <h3
+                  lang={item.language}
+                  className="mt-1 text-xl leading-snug font-semibold text-primary"
+                >
+                  <Link prefetch={false} href={item.href} className={cardLink}>
+                    {item.title}
+                  </Link>
+                </h3>
+                <p lang={item.language} className="mt-2 text-[0.9375rem] text-foreground-muted">
+                  {item.summary}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

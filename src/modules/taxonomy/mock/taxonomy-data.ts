@@ -30,8 +30,9 @@ export function countryByIso2(iso2: string): CountryRecord | undefined {
   return countries.find((country) => country.iso2 === iso2);
 }
 
+/** Fictional organizations. Slugs are stable identifiers used by filters and tests. */
 export const organizations = [
-  { slug: "sample-university", name: "Sample University", country: "GB", type: "UNIVERSITY" },
+  { slug: "sample-university", name: "Ashcombe University", country: "GB", type: "UNIVERSITY" },
   {
     slug: "northbridge-institute",
     name: "Northbridge Institute",
@@ -48,19 +49,19 @@ export const organizations = [
   },
   {
     slug: "example-foundation",
-    name: "Example Education Foundation",
+    name: "Shapla Bridge Foundation",
     country: "BD",
     type: "OTHER",
   },
   {
     slug: "sample-research-council",
-    name: "Sample Research Council",
+    name: "Norrholm Research Council",
     country: "SE",
     type: "OTHER",
   },
   {
     slug: "fictional-exchange-network",
-    name: "Fictional Exchange Network",
+    name: "Kitahama Exchange Network",
     country: "JP",
     type: "OTHER",
   },

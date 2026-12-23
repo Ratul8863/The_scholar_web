@@ -13,119 +13,162 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const principles = [
+  {
+    title: "Start with the source",
+    text: "Every listing links to the place where the information came from, so you can check it yourself.",
+  },
+  {
+    title: "Say when we do not know",
+    text: "If funding, dates or eligibility are unclear, the page says unknown. We do not guess.",
+  },
+  {
+    title: "Keep advertising separate",
+    text: "Paid placements are labelled and never change the order of results.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-      <header className="bg-surface-muted">
-        <Container className="grid gap-8 py-6 md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
-          <div>
-            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-            <h1 className="mt-3 max-w-[12ch] font-display text-[clamp(2.75rem,1.7rem+3.5vw,5rem)] leading-[1] text-primary">
-              About The Scholar
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted md:text-xl">
-              The Scholar helps students discover global education, opportunities, leadership and
-              learning resources.
-            </p>
-            <p className="mt-4 text-sm text-foreground-muted">
-              Draft interface copy for development. Mission and vision text requires owner approval
-              before publication.
-            </p>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden">
+      <header
+        data-opening="midnight"
+        className="on-inverse bg-surface-midnight text-foreground-inverse"
+      >
+        <Container className="pt-5 md:pt-8">
+          <Breadcrumb inverse items={[{ label: "Home", href: "/" }, { label: "About" }]} />
+          <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.75rem,1.4rem+6vw,7rem)] leading-[0.98] tracking-[-0.02em]">
+            About The Scholar
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted-inverse md:text-xl">
+            The Scholar helps students discover global education, opportunities, leadership and
+            learning resources.
+          </p>
+        </Container>
+        <Container className="mt-10 grid grid-cols-[1fr_1.6fr] items-end gap-3 md:mt-14 md:grid-cols-[1fr_2fr_1fr] md:gap-5">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-t-lg">
             <Image
-              src={previewImages.libraryReadingTable.src}
-              alt={previewImages.libraryReadingTable.alt}
+              src={previewImages.studentBackpackSmile.src}
+              alt={previewImages.studentBackpackSmile.alt}
+              fill
+              sizes="(min-width: 768px) 24vw, 38vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-t-lg md:aspect-[3/2]">
+            <Image
+              src={previewImages.friendsReadingMap.src}
+              alt={previewImages.friendsReadingMap.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
+              fetchPriority="high"
+              sizes="(min-width: 768px) 48vw, 60vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative hidden aspect-square overflow-hidden rounded-t-lg md:block">
+            <Image
+              src={previewImages.libraryReadingRoom.src}
+              alt={previewImages.libraryReadingRoom.alt}
+              fill
+              sizes="24vw"
               className="object-cover"
             />
           </div>
         </Container>
       </header>
 
-      <Container className="grid gap-10 py-14 md:grid-cols-2 md:py-20">
+      <Container className="grid gap-12 py-16 md:grid-cols-2 md:gap-20 md:py-28">
         <section aria-labelledby="mission">
-          <h2 id="mission" className="font-display text-4xl leading-tight text-primary">
+          <h2 id="mission" className="text-lg text-foreground-muted">
             Our mission
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-foreground-muted">
+          <p className="mt-3 font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-[1.15] text-primary">
             To help learners find reliable information about international education and
             opportunities.
           </p>
         </section>
-        <section aria-labelledby="vision">
-          <h2 id="vision" className="font-display text-4xl leading-tight text-primary">
+        <section aria-labelledby="vision" className="md:mt-24">
+          <h2 id="vision" className="text-lg text-foreground-muted">
             Our vision
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-foreground-muted">
+          <p className="mt-3 font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-[1.15] text-primary">
             To make international learning pathways easier to discover.
           </p>
         </section>
+        <p className="text-sm text-foreground-muted md:col-span-2">
+          Draft copy. The mission and vision need owner approval before publication.
+        </p>
       </Container>
 
-      <section
-        className="on-inverse bg-surface-inverse py-14 text-foreground-inverse md:py-20"
-        aria-labelledby="what-we-do"
-      >
-        <Container className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <h2
-            id="what-we-do"
-            className="max-w-[12ch] font-display text-[clamp(2rem,1.5rem+1.6vw,3rem)] leading-tight"
-          >
-            What The Scholar does
-          </h2>
-          <div>
-            <p className="max-w-2xl text-lg leading-relaxed text-foreground-muted-inverse">
-              The Scholar brings together scholarships, opportunities, events, free learning
-              resources and educational articles.
-            </p>
-            <ul className="mt-8 grid gap-px bg-foreground-inverse/15 sm:grid-cols-2">
-              {Object.entries(discoveryDestinations).map(([label, href]) => (
-                <li key={label}>
-                  <Link
-                    prefetch={false}
-                    href={href}
-                    className="flex min-h-16 items-center justify-between bg-surface-inverse px-5 font-heading text-lg font-semibold text-foreground-inverse hover:bg-inverse-hover"
-                  >
-                    {label}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
+      <section className="bg-surface-muted" aria-labelledby="how-we-work">
+        <Container className="grid gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-auto lg:min-h-[32rem]">
+            <Image
+              src={previewImages.studentsCollaborating.src}
+              alt={previewImages.studentsCollaborating.alt}
+              fill
+              sizes="(min-width: 1024px) 44vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="lg:py-6">
+            <h2
+              id="how-we-work"
+              className="max-w-[14ch] font-display text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06] text-primary"
+            >
+              How we choose what to show
+            </h2>
+            <dl className="mt-8 space-y-7">
+              {principles.map((item) => (
+                <div key={item.title}>
+                  <dt className="text-xl font-semibold text-primary">{item.title}</dt>
+                  <dd className="mt-1 max-w-lg text-[1.0625rem] leading-relaxed">{item.text}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </Container>
       </section>
 
-      <Container className="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-20">
-        <h2 className="max-w-[18ch] font-display text-[clamp(1.875rem,1.4rem+1.4vw,2.75rem)] leading-tight text-primary">
-          Explore opportunities or send a question
-        </h2>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            prefetch={false}
-            href="/scholarships"
-            className="inline-flex min-h-12 items-center bg-primary px-5 text-sm font-semibold text-primary-foreground"
+      <Container className="py-16 md:py-24">
+        <section aria-labelledby="what-we-do">
+          <h2
+            id="what-we-do"
+            className="max-w-[16ch] font-display text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06] text-primary"
           >
-            Explore Scholarships
-          </Link>
-          <Link
-            prefetch={false}
-            href="/opportunities"
-            className="inline-flex min-h-12 items-center bg-accent px-5 text-sm font-semibold text-accent-foreground"
-          >
-            Explore Opportunities
-          </Link>
-          <Link
-            prefetch={false}
-            href="/contact"
-            className="inline-flex min-h-12 items-center border border-border-strong px-5 text-sm font-semibold text-primary"
-          >
-            Contact
-          </Link>
-        </div>
+            What you can find here
+          </h2>
+          <ul className="mt-8 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.entries(discoveryDestinations).map(([label, href]) => (
+              <li key={label}>
+                <Link
+                  prefetch={false}
+                  href={href}
+                  className="inline-flex min-h-12 items-center text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Link
+              prefetch={false}
+              href="/scholarships"
+              className="inline-flex min-h-12 items-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
+            >
+              Explore Scholarships
+            </Link>
+            <Link
+              prefetch={false}
+              href="/contact"
+              className="inline-flex min-h-12 items-center font-semibold text-primary underline underline-offset-4"
+            >
+              Send us a question
+            </Link>
+          </div>
+        </section>
       </Container>
     </>
   );

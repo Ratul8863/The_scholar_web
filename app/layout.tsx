@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 /*
- * Approved D03 font families, served from local files under the SIL Open Font
+ * Font families served from local files under the SIL Open Font
  * License. Local files avoid a network download during development and builds.
  */
 /*
@@ -18,15 +18,7 @@ const adlamDisplay = localFont({
   style: "normal",
   variable: "--font-adlam",
   display: "swap",
-  fallback: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
-});
-
-const plusJakartaSans = localFont({
-  src: "../src/shared/fonts/plus-jakarta-sans-latin.woff2",
-  weight: "200 800",
-  style: "normal",
-  variable: "--font-jakarta",
-  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const inter = localFont({
@@ -46,7 +38,11 @@ const notoSansBengali = localFont({
   preload: false,
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  openGraph: { siteName: "The Scholar", type: "website" },
   title: {
     default: "The Scholar",
     template: "%s | The Scholar",
@@ -63,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${adlamDisplay.variable} ${plusJakartaSans.variable} ${inter.variable} ${notoSansBengali.variable}`}
+      className={`${adlamDisplay.variable} ${inter.variable} ${notoSansBengali.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         {/*

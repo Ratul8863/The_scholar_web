@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { HomepageAdvertisement } from "@/modules/ads/presentation/advertisement-creative";
+import { HomepageAdvertisement } from "@/shared/ui/ad-creative";
 import {
   DiscoverySection,
   FeaturedOpportunities,
@@ -40,14 +40,10 @@ function HomeSkeleton() {
       <p className="sr-only" role="status">
         Loading homepage
       </p>
-      <div className="grid animate-pulse gap-10 lg:grid-cols-2 motion-reduce:animate-none">
-        <div className="space-y-5">
-          <div className="h-3 w-40 bg-surface-muted" />
-          <div className="h-12 w-full bg-surface-muted" />
-          <div className="h-12 w-4/5 bg-surface-muted" />
-          <div className="h-12 w-full bg-surface-muted" />
-        </div>
-        <div className="aspect-[5/4] bg-surface-muted" />
+      <div className="animate-pulse space-y-6 motion-reduce:animate-none">
+        <div className="h-20 w-4/5 bg-surface-muted" />
+        <div className="h-20 w-3/5 bg-surface-muted" />
+        <div className="h-96 w-full bg-surface-muted" />
       </div>
     </Container>
   );
@@ -90,10 +86,7 @@ async function Homepage({ searchParams }: { searchParams: Promise<SearchParams> 
         <ScholarshipHighlights items={content.scholarships} />
       ) : null}
       {content.advertisements.banner ? (
-        <section
-          aria-label="Homepage advertisement"
-          className="bg-surface-muted pt-0 pb-12 md:pb-16"
-        >
+        <section aria-label="Homepage advertisement" className="bg-background pb-16 md:pb-24">
           <Container>
             <HomepageAdvertisement
               advertisement={content.advertisements.banner}
@@ -106,7 +99,7 @@ async function Homepage({ searchParams }: { searchParams: Promise<SearchParams> 
       {content.advertisements.secondary ? (
         <section
           aria-label="Optional homepage advertisement"
-          className="bg-background pt-12 md:pt-16"
+          className="bg-background pt-16 md:pt-24"
         >
           <Container>
             <HomepageAdvertisement

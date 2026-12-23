@@ -24,6 +24,7 @@ const placementNames: Record<AdvertisementPlacementName, string> = {
 /**
  * Layout foundation for advertisement placements.
  * The slot renders nothing when it has no creative, so an inactive placement disappears.
+ * The label sits outside the creative, which keeps it readable on any advertiser color.
  * Campaign delivery belongs to a later phase, and production D09 remains pending.
  */
 export function AdvertisementSlot({
@@ -33,30 +34,15 @@ export function AdvertisementSlot({
   label,
 }: AdvertisementSlotProps) {
   if (!children) return null;
-  const horizontal =
-    placement === "homepage-banner" ||
-    placement === "homepage-secondary" ||
-    placement === "detail-banner";
   return (
     <aside
       aria-label={label ?? `${messages.common.advertisement}, ${placementNames[placement]}`}
       data-placement={placement}
-      className={cn(
-        horizontal ? "bg-surface-muted" : "border border-border bg-surface-muted p-3",
-        placement === "right-rail" && "hidden xl:block",
-        placement === "inline-mobile" && "xl:hidden",
-        className,
-      )}
+      className={cn(className)}
     >
-      <p
-        className={cn(
-          "text-[0.6875rem] font-semibold tracking-[0.14em] uppercase",
-          horizontal
-            ? "absolute top-3 left-5 z-10 text-foreground-muted-inverse sm:left-8 md:left-10 lg:left-12"
-            : "mb-2 text-foreground-muted",
-        )}
-      >
-        {messages.common.advertisement}
+      <p className="mb-2 flex flex-wrap justify-between gap-x-4 text-xs text-foreground-muted">
+        <span className="font-semibold">{messages.common.advertisement}</span>
+        <span>Fictional advertiser</span>
       </p>
       {children}
     </aside>

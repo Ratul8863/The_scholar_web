@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { filterLabels, learningFilters } from "@/modules/catalog/presentation/filter-options";
 import { getPublicContentQueries } from "@/server/public-content";
@@ -11,16 +10,16 @@ import {
   CursorPagination,
   FilterFields,
   FilterForm,
-  InlineAdvertisement,
   LearningResult,
   ListingHeader,
   ListingSearch,
   ListingShell,
   ListingState,
-  RailAdvertisement,
   ResultsToolbar,
+  SectionTabs,
   withInlineAd,
 } from "@/shared/ui/listing";
+import { InlineAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { ListingFilterDrawer } from "@/shared/ui/listing-filter-drawer";
 import { CardSkeleton } from "@/shared/ui/states";
 import {
@@ -63,7 +62,7 @@ async function LearningListing({ searchParams }: { searchParams: Promise<SearchP
         title="Free Learning"
         description="Explore e-books, learning guides, online courses, study materials and career resources."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Free Learning" }]}
-        image={previewImages.stackOfBooks}
+        image={previewImages.libraryGalleries}
       >
         <ListingSearch
           id="learning-search"
@@ -73,36 +72,20 @@ async function LearningListing({ searchParams }: { searchParams: Promise<SearchP
           hidden={params}
         />
       </ListingHeader>
-      <Container className="pt-6">
-        <nav aria-label="Learning categories">
-          <ul className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3 xl:grid-cols-6">
-            {Object.entries(learningCategoryDestinations).map(([label, href]) => {
-              const type = href.split("type=")[1];
-              const current = type !== undefined && selectedTypes.includes(type);
-              return (
-                <li key={label} className="bg-surface">
-                  <Link
-                    prefetch={false}
-                    href={href}
-                    aria-current={current ? "page" : undefined}
-                    className={`flex min-h-16 items-center px-4 font-heading text-sm font-semibold ${
-                      current
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-surface-muted text-primary hover:bg-border"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </Container>
+      <SectionTabs
+        label="Learning categories"
+        items={[
+          { label: "All resources", href: "/learning", current: selectedTypes.length === 0 },
+          ...Object.entries(learningCategoryDestinations).map(([label, href]) => {
+            const type = href.split("type=")[1];
+            return { label, href, current: type !== undefined && selectedTypes.includes(type) };
+          }),
+        ]}
+      />
       <ListingShell
         filters={
           <>
-            <h2 className="mb-4 font-heading text-xl font-bold text-primary">Filters</h2>
+            <h2 className="mb-5 text-xl font-semibold text-primary">Filters</h2>
             <FilterForm action="/learning" clearHref="/learning" label="Learning filters">
               {fields("desktop")}
             </FilterForm>
@@ -138,17 +121,14 @@ async function LearningListing({ searchParams }: { searchParams: Promise<SearchP
                 emptyTitle="No resources match your search"
               />
             ) : (
-              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-7 sm:gap-y-12">
                 {withInlineAd(
                   result.page.items,
                   (item) => (
                     <LearningResult key={item.id} item={item} />
                   ),
-                  inline ? (
-                    <div className="sm:col-span-2">
-                      <InlineAdvertisement advertisement={inline} />
-                    </div>
-                  ) : null,
+                  inline ? <InlineAdvertisement advertisement={inline} /> : null,
+                  "col-span-full",
                 )}
               </div>
             )}

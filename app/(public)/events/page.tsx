@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { eventFilters, filterLabels } from "@/modules/catalog/presentation/filter-options";
 import { getPublicContentQueries } from "@/server/public-content";
@@ -11,15 +10,15 @@ import {
   EventResult,
   FilterFields,
   FilterForm,
-  InlineAdvertisement,
   ListingHeader,
   ListingSearch,
   ListingShell,
   ListingState,
-  RailAdvertisement,
   ResultsToolbar,
+  SectionTabs,
   withInlineAd,
 } from "@/shared/ui/listing";
+import { InlineAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { ListingFilterDrawer } from "@/shared/ui/listing-filter-drawer";
 import { CardSkeleton } from "@/shared/ui/states";
 import {
@@ -67,7 +66,7 @@ async function EventListing({ searchParams }: { searchParams: Promise<SearchPara
         title="Events"
         description="Find webinars, workshops, seminars and other learning events."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Events" }]}
-        image={previewImages.lectureHall}
+        image={previewImages.lectureTheatre}
       >
         <ListingSearch
           id="event-search"
@@ -77,38 +76,24 @@ async function EventListing({ searchParams }: { searchParams: Promise<SearchPara
           hidden={params}
         />
       </ListingHeader>
-      <Container className="pt-6">
-        <nav aria-label="Event views" className="border-b border-border">
-          <ul className="flex gap-1">
-            {[
-              { value: "upcoming", label: "Upcoming" },
-              { value: "featured", label: "Featured" },
-              { value: "past", label: "Past" },
-            ].map((item) => (
-              <li key={item.value}>
-                <Link
-                  prefetch={false}
-                  href={buildHref("/events", params, {
-                    tab: item.value === "upcoming" ? null : item.value,
-                  })}
-                  aria-current={tab === item.value ? "page" : undefined}
-                  className={`inline-flex min-h-12 items-center border-b-2 px-4 font-heading text-base font-semibold ${
-                    tab === item.value
-                      ? "border-primary text-primary"
-                      : "border-transparent text-foreground-muted hover:text-primary"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </Container>
+      <SectionTabs
+        label="Event views"
+        items={[
+          { value: "upcoming", label: "Upcoming" },
+          { value: "featured", label: "Featured" },
+          { value: "past", label: "Past" },
+        ].map((item) => ({
+          label: item.label,
+          href: buildHref("/events", params, {
+            tab: item.value === "upcoming" ? null : item.value,
+          }),
+          current: tab === item.value,
+        }))}
+      />
       <ListingShell
         filters={
           <>
-            <h2 className="mb-4 font-heading text-xl font-bold text-primary">Filters</h2>
+            <h2 className="mb-5 text-xl font-semibold text-primary">Filters</h2>
             <FilterForm
               action="/events"
               clearHref={buildHref("/events", {}, { tab: tab === "upcoming" ? null : tab })}
@@ -147,7 +132,7 @@ async function EventListing({ searchParams }: { searchParams: Promise<SearchPara
             {result.page.items.length === 0 ? (
               <ListingState state="empty" path="/events" emptyTitle={emptyTitle} />
             ) : (
-              <div className="border-t border-border">
+              <div>
                 {withInlineAd(
                   result.page.items,
                   (item) => (

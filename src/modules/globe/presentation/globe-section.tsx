@@ -112,7 +112,7 @@ function GlobeGraphic({
     <svg
       aria-hidden="true"
       viewBox="0 0 400 400"
-      className="mx-auto h-auto w-full max-w-[30rem]"
+      className="mx-auto h-auto w-full max-w-[42rem] lg:-ml-10 lg:w-[calc(100%+2.5rem)]"
       focusable="false"
     >
       <defs>
@@ -131,14 +131,6 @@ function GlobeGraphic({
         </clipPath>
       </defs>
       <circle cx={CENTER} cy={CENTER} r={RADIUS + 28} fill="url(#globe-halo)" />
-      <circle
-        cx={CENTER}
-        cy={CENTER}
-        r={RADIUS + 12}
-        fill="none"
-        stroke="#f2aa1d"
-        strokeOpacity="0.45"
-      />
       <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="url(#globe-sphere)" />
       <g
         clipPath="url(#globe-clip)"
@@ -211,7 +203,7 @@ function GlobeGraphic({
 /**
  * Globe section with a static map illustration and an accessible country list.
  * Country selection and filters use links, so they work without client JavaScript.
- * The interactive three-dimensional enhancement from ADR-14 is deferred to Batch 08.
+ * A three-dimensional enhancement from ADR-14 is not part of this build.
  */
 export function GlobeSection({
   globe,
@@ -233,33 +225,32 @@ export function GlobeSection({
     <section
       id="globe"
       aria-labelledby="globe-heading"
-      className="on-inverse scroll-mt-6 bg-surface-inverse py-12 text-foreground-inverse md:py-16 lg:py-20"
+      className="on-inverse scroll-mt-6 overflow-hidden bg-surface-midnight py-16 text-foreground-inverse md:py-24"
     >
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-14">
+        <div className="">
           <SectionHeading
             id="globe-heading"
             inverse
-            eyebrow="Explore the world"
-            title="Discover opportunities across the globe"
+            title="Discover opportunities around the globe"
             description="Explore scholarships, programs and events by country."
             className="md:flex-col md:items-start"
           />
-          <nav aria-label="Globe category filters" className="lg:pb-1">
-            <ul className="flex flex-wrap gap-x-1 gap-y-1 border-b border-border-inverse">
+          <nav aria-label="Globe category filters" className="mt-8">
+            <ul className="-mx-4 flex gap-x-6 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
               {filters.map((item) => {
                 const current = item.value === filter;
                 return (
-                  <li key={item.value}>
+                  <li key={item.value} className="shrink-0">
                     <Link
                       prefetch={false}
                       href={globeHref(params, { globe: item.value, country: undefined })}
                       aria-current={current ? "true" : undefined}
                       className={cn(
-                        "inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold transition-colors duration-150",
+                        "inline-flex min-h-11 items-center text-[0.9375rem] font-medium decoration-2 underline-offset-8 transition-colors duration-150",
                         current
-                          ? "border-accent text-foreground-inverse"
-                          : "border-transparent text-foreground-muted-inverse hover:text-foreground-inverse",
+                          ? "text-accent underline"
+                          : "text-foreground-muted-inverse hover:text-foreground-inverse",
                       )}
                     >
                       {item.label}
@@ -271,26 +262,25 @@ export function GlobeSection({
           </nav>
         </div>
 
-        <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+        <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <GlobeGraphic countries={globe.countries} selected={selected?.iso2} />
             <p className="mx-auto mt-2 max-w-sm text-center text-xs text-foreground-muted-inverse">
-              Map illustration centered with Bangladesh. Markers show countries with synthetic
-              preview listings.
+              Markers show countries with preview listings.
             </p>
           </div>
           <div>
             {selected ? (
-              <div className="bg-surface-footer px-5 py-6 sm:px-7" aria-live="polite">
-                <p className="text-sm text-foreground-muted-inverse">Selected country</p>
+              <div
+                className="rounded-lg bg-surface-inverse px-6 py-6 sm:px-8 sm:py-7"
+                aria-live="polite"
+              >
                 <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-6">
-                  <p className="font-heading text-3xl font-bold text-foreground-inverse">
+                  <p className="font-display text-[2.5rem] leading-tight text-foreground-inverse">
                     {selected.name}
                   </p>
                   <p className="text-foreground-inverse">
-                    <span className="font-heading text-2xl font-bold text-accent">
-                      {selected.count}
-                    </span>{" "}
+                    <span className="text-2xl font-semibold text-accent">{selected.count}</span>{" "}
                     active {selected.count === 1 ? "opportunity" : "opportunities"} in this preview
                   </p>
                 </div>
@@ -305,7 +295,7 @@ export function GlobeSection({
                       <Link
                         prefetch={false}
                         href={link.href}
-                        className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground-inverse underline decoration-accent decoration-2 underline-offset-[6px]"
+                        className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-foreground-inverse underline underline-offset-[6px]"
                       >
                         {link.label}
                       </Link>
@@ -314,33 +304,31 @@ export function GlobeSection({
                 </ul>
               </div>
             ) : (
-              <p className="bg-surface-footer px-5 py-5 text-foreground-muted-inverse">
+              <p className="rounded-lg bg-surface-inverse px-6 py-5 text-foreground-muted-inverse">
                 No countries have matching opportunities for this selection.
               </p>
             )}
 
-            <h3 className="mt-7 font-heading text-lg font-bold text-foreground-inverse">
-              Countries
-            </h3>
+            <h3 className="mt-8 text-lg font-semibold text-foreground-inverse">Countries</h3>
             {globe.countries.length === 0 ? (
               <p className="mt-3 text-foreground-muted-inverse">
                 No countries are available for this category.
               </p>
             ) : (
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 border-t border-border-inverse sm:gap-x-8">
+              <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:gap-x-8">
                 {globe.countries.map((country) => {
                   const current = selected?.iso2 === country.iso2;
                   return (
-                    <li key={country.iso2} className="border-b border-border-inverse">
+                    <li key={country.iso2}>
                       <Link
                         prefetch={false}
                         href={globeHref(params, { country: country.iso2 })}
                         aria-current={current ? "true" : undefined}
                         className={cn(
-                          "flex min-h-11 items-center justify-between gap-3 border-l-2 px-3 text-sm transition-colors duration-150",
+                          "flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 text-[0.9375rem] transition-colors duration-150",
                           current
-                            ? "border-accent bg-inverse-hover font-semibold text-foreground-inverse"
-                            : "border-transparent text-foreground-muted-inverse hover:bg-inverse-hover hover:text-foreground-inverse",
+                            ? "bg-inverse-hover font-semibold text-foreground-inverse"
+                            : "text-foreground-muted-inverse hover:bg-inverse-hover hover:text-foreground-inverse",
                         )}
                       >
                         <span>{country.name}</span>

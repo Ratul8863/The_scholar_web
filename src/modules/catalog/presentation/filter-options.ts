@@ -112,7 +112,6 @@ export const articleFilters: FilterDefinition[] = [
       "students",
       "planning",
       "resources",
-      "layout",
     ].map((tag) => ({ value: tag, label: tag })),
   },
 ];

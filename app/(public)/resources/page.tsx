@@ -12,15 +12,14 @@ import {
   CursorPagination,
   FilterFields,
   FilterForm,
-  InlineAdvertisement,
   ListingHeader,
   ListingSearch,
   ListingShell,
   ListingState,
-  RailAdvertisement,
   ResultsToolbar,
   withInlineAd,
 } from "@/shared/ui/listing";
+import { InlineAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { ListingFilterDrawer } from "@/shared/ui/listing-filter-drawer";
 import { CardSkeleton } from "@/shared/ui/states";
 import {
@@ -65,7 +64,7 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
         title="Resources"
         description="Read articles, guides and educational resources."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Resources" }]}
-        image={previewImages.libraryShelves}
+        image={previewImages.studyNotes}
       >
         <ListingSearch
           id="resource-search"
@@ -76,10 +75,10 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
         />
       </ListingHeader>
       {featured ? (
-        <Container className="pt-10">
-          <article className="group relative grid overflow-hidden bg-surface-muted lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <Container className="pt-10 md:pt-14">
+          <article className="group relative grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-14">
             {featured.image ? (
-              <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[24rem]">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-surface-sand">
                 <Image
                   src={featured.image.src}
                   alt={featured.image.alt}
@@ -89,23 +88,28 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
                 />
               </div>
             ) : null}
-            <div className="flex flex-col justify-center px-6 py-8 sm:px-10 lg:py-12">
-              <p className="text-sm text-foreground-muted">
-                Featured · {featured.category} ·{" "}
-                <time dateTime={featured.publishedAt}>{featured.dateLabel}</time>
-              </p>
-              <h2 className="mt-3 font-display text-[clamp(1.875rem,1.4rem+1.4vw,2.75rem)] leading-[1.08] text-primary">
+            <div>
+              <h2
+                lang={featured.language}
+                className="font-display text-[clamp(2rem,1.4rem+2.2vw,3.5rem)] leading-[1.05] text-primary"
+              >
                 <Link
                   prefetch={false}
                   href={featured.href}
-                  className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
+                  className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
                 >
                   {featured.title}
                 </Link>
               </h2>
-              <p className="mt-4 text-foreground-muted">{featured.summary}</p>
-              <p className="mt-4 text-sm text-foreground-muted">By {featured.author}</p>
-              <span className="mt-6 text-sm font-semibold text-primary">Read article</span>
+              <p lang={featured.language} className="mt-4 text-lg text-foreground-muted">
+                {featured.summary}
+              </p>
+              <p className="mt-5 text-[0.9375rem]">
+                {featured.author},{" "}
+                <time dateTime={featured.publishedAt} className="text-foreground-muted">
+                  {featured.dateLabel}
+                </time>
+              </p>
             </div>
           </article>
         </Container>
@@ -113,7 +117,7 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
       <ListingShell
         filters={
           <>
-            <h2 className="mb-4 font-heading text-xl font-bold text-primary">Filters</h2>
+            <h2 className="mb-5 text-xl font-semibold text-primary">Filters</h2>
             <FilterForm action="/resources" clearHref="/resources" label="Resource filters">
               {fields("desktop")}
             </FilterForm>

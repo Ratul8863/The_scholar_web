@@ -52,13 +52,13 @@ function StatePanel({
     <div
       role={role}
       className={cn(
-        "flex flex-col items-start gap-4 border border-border bg-surface-muted p-6 md:p-8",
+        "flex flex-col items-start gap-4 rounded-lg bg-surface-muted p-6 md:p-8",
         className,
       )}
     >
       {icon ? <span className="text-primary">{icon}</span> : null}
       <div>
-        <p className="font-heading text-xl font-bold text-primary">{title}</p>
+        <p className="font-display text-2xl text-primary">{title}</p>
         {description ? <div className="mt-2 text-foreground-muted">{description}</div> : null}
       </div>
       {action}
@@ -97,7 +97,7 @@ export function ErrorState({
       description={description}
       action={action}
       icon={<AlertTriangle aria-hidden="true" className="size-7" />}
-      className={cn("border-l-danger", className)}
+      className={className}
     />
   );
 }

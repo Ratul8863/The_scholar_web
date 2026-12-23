@@ -7,8 +7,8 @@
 | 01 | COMPLETE | Authorized on 21 December 2026. Foundation implemented in `The Scholar Project`. Evidence in [20](20_PHASE_01_IMPLEMENTATION_REPORT.md). Local Git baseline commit created after approval | Approved on 21 December 2026, subject to the documented limitations |
 | 02 | IMPLEMENTED — AWAITING OWNER REVIEW | Authorized on 21 December 2026 with approval of D03 and D04. Planning in [21](21_PHASE_02_PLANNING_REPORT.md). Evidence in [22](22_PHASE_02_IMPLEMENTATION_REPORT.md), design system in [23](23_DESIGN_SYSTEM.md), component inventory in [24](24_COMPONENT_INVENTORY.md). Phase 02A visual refinement and final verification are recorded in [25](25_PHASE_02A_REFINEMENT_REPORT.md), with evidence in `docs/evidence/phase-02a/`. Changes are uncommitted | Pending owner design approval |
 | 02B | APPROVED | Planning baseline in documents [26](26_PHASE_02B_FRONTEND_MASTER_PLAN.md)–[34](34_FRONTEND_VERIFICATION_AND_ACCEPTANCE_PLAN.md). Owner decisions and corrections are recorded in document 26, section 25 | Approved on 22 December 2026, subject to the recorded decisions and corrections |
-| 02C | IMPLEMENTED — AWAITING FINAL OWNER APPROVAL | Batches 01–08 implemented under the complete frontend authorization, which replaced the homepage-only checkpoint. All 18 public page templates, error interfaces, sitemap, robots and old-slug redirects are available with mock data. Report: [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Changes are uncommitted | Pending final owner approval |
-| 02D | EXECUTED — AWAITING FINAL OWNER APPROVAL | Mock frontend verification on 23 December 2026, recorded in [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Evidence: `docs/evidence/phase-02c/verification/complete-frontend/` and `docs/evidence/phase-02d/`. Open: detail-page lab LCP above 2.5 s; screen reader, real-device and non-Chromium checks NOT_RUN | Pending final owner approval |
+| 02C | IMPLEMENTED — AWAITING FINAL OWNER APPROVAL | Batches 01–08 implemented, then redesigned under the owner's Premium Brand Redesign brief of 23 December 2026. All 18 public page templates, error interfaces, sitemap, robots and old-slug redirects are available with mock data. Report: [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Changes are uncommitted | Pending final owner approval |
+| 02D | EXECUTED — AWAITING FINAL OWNER APPROVAL | Mock frontend verification on 23 December 2026, recorded in [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). Evidence: `docs/evidence/phase-02c/verification/complete-frontend/` and `docs/evidence/phase-02d/`. Open: lab LCP above 2.5 s on pages that open with a photograph; screen reader, real-device and non-Chromium checks NOT_RUN | Pending final owner approval |
 | 03 | NOT_STARTED | — | pending; requires Phase 02 approval and explicit authorization |
 | 04 | NOT_STARTED | — | pending |
 | 05 | NOT_STARTED | — | pending |
@@ -154,18 +154,20 @@ Hero refinement for the visual checkpoint, 22 December 2026, production build `7
 
 ## Phase 02C completion and Phase 02D evidence
 
-The checkpoint section above is historical. Batches 03–08 were later authorized and implemented. Final verification ran on 23 December 2026 against production build `Y3_W7yoz8fKnhkT7T8RW4`.
+The checkpoint section above is historical. Batches 03–08 were later authorized and implemented. The frontend was then redesigned. The final build is `yCEgdqMVGZyfFwMtFuy2_`, 23 December 2026. Rows marked “preceding” ran on redesign build `ahmohf55LTXW2gr4z3jZr` and were not repeated. A later owner-requested motion, navigation, footer and width update is build i0pIUkRB0GMSDZQ4xfCdY; its checks are in section 10a of [35](35_PHASE_02C_IMPLEMENTATION_REPORT.md). It awaits owner review.
 
-| Check | Result |
-|---|---|
-| Public templates | 18 of 18 return HTTP 200; 122 sitemap URLs and 179 internal link targets checked without failure |
-| Interactions | FV-01–FV-38 executed on mock data |
-| Responsive and axe | 217 page and width combinations; no overflow or broken images; 0 axe violations |
-| Engineering checks | Formatting, lint, types, boundaries, 68 unit, 10 integration and 8 spike tests, and build: PASS |
-| Lighthouse | JavaScript 172–174 KiB; CLS 0; lab LCP above 2.5 s in 11 of 24 runs, including every detail-page run |
-| Mock exposure | Synthetic records absent from checked production and staging pages |
-| Screen reader, real devices, other browsers, remote CI | NOT_RUN |
-| T01–T52 | NOT_RUN |
+| Check | Build | Result |
+|---|---|---|
+| Public templates | Final | 18 of 18 available; 123 sitemap URLs return HTTP 200 |
+| Engineering checks | Final | Formatting, lint, types, boundaries, 68 unit, 10 integration and 8 spike tests, and build: PASS |
+| Changed forms, filters and states | Final | PASS |
+| Responsive and axe, 3 widths | Final | 96 combinations; no overflow, broken images or axe violations |
+| Responsive and axe, 8 widths | Preceding | 256 combinations; no overflow, broken images or axe violations |
+| Interactions | Preceding | FV-01–FV-38 executed on mock data |
+| Mock exposure | Preceding | Synthetic records absent from checked production and staging pages |
+| Lighthouse, one run per page | Final | JavaScript 172–174 KiB; CLS 0; lab LCP above 2.5 s on 6 of 8 pages |
+| Screen reader, real devices, other browsers, remote CI | | NOT_RUN |
+| T01–T52 | | NOT_RUN |
 
 ## Acceptance evidence log
 | ID | Status | Command / browser scenario | Commit / env | Actual result | Blocker / owner |

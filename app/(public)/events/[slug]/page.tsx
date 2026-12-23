@@ -1,22 +1,27 @@
+import { detailOpenGraph } from "@/shared/content/open-graph";
+import { SubmitButton } from "@/shared/ui/submit-button";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import {
   DetailIntro,
+  DetailLayout,
   DetailSection,
   Facts,
   formatDate,
   formatDateTime,
   RelatedContent,
   selectRelated,
+  Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import { registerForEventPreview } from "@/modules/catalog/presentation/demonstration-actions";
 import { getPublicContentQueries } from "@/server/public-content";
 import { slugForLabel } from "@/shared/domain/query-slugs";
+import { BookCover } from "@/shared/ui/book-cover";
 import { Field, Input } from "@/shared/ui/form-controls";
 import { Container } from "@/shared/ui/layout";
-import { DetailAdvertisement } from "@/shared/ui/listing";
+import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { advertisementScenario, firstParam, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
 
@@ -36,6 +41,10 @@ const statusLabels = {
 
 const formatLabels = { ONLINE: "Online", OFFLINE: "In person", HYBRID: "Hybrid" } as const;
 
+function datePart(value: string, timeZone: string, options: Intl.DateTimeFormatOptions) {
+  return new Intl.DateTimeFormat("en-GB", { ...options, timeZone }).format(new Date(value));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { queries } = await getPublicContentQueries();
@@ -45,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: result.record.title,
     description: result.record.summary,
     alternates: { canonical: `/events/${result.record.slug}` },
+    openGraph: detailOpenGraph(result.record.image),
   };
 }
 
@@ -55,13 +65,16 @@ async function EventDetail({ params, searchParams }: Props) {
   if (result.state === "redirect") permanentRedirect(`/events/${result.slug}`);
   if (result.state === "not-found") notFound();
   const record = result.record;
-  const [related, moreEvents, pastEvents, learning, advertisement] = await Promise.all([
-    queries.listEvents({ category: slugForLabel(record.category), limit: 6 }),
-    queries.listEvents({ limit: 12 }),
-    queries.listEvents({ tab: "past", limit: 12 }),
-    queries.listLearning({ limit: 24 }),
-    queries.getAdvertisement("detail-banner", mock ? advertisementScenario(query) : "inactive"),
-  ]);
+  const scenario = mock ? advertisementScenario(query) : "inactive";
+  const [related, moreEvents, pastEvents, learning, advertisement, sidebarAdvertisement] =
+    await Promise.all([
+      queries.listEvents({ category: slugForLabel(record.category), limit: 6 }),
+      queries.listEvents({ limit: 12 }),
+      queries.listEvents({ tab: "past", limit: 12 }),
+      queries.listLearning({ limit: 24 }),
+      queries.getAdvertisement("detail-banner", scenario),
+      queries.getAdvertisement("right-rail", scenario),
+    ]);
   const relatedEbook =
     learning.state === "ok"
       ? learning.page.items.find(
@@ -83,21 +96,29 @@ async function EventDetail({ params, searchParams }: Props) {
       ? "This event has been cancelled"
       : record.status === "completed"
         ? "This event has ended"
-        : record.status === "registration-closed" || !canRegister
-          ? record.status === "upcoming"
-            ? "Registration is not open yet"
-            : "Registration is closed"
-          : undefined;
+        : record.status === "ongoing"
+          ? "This event is in progress"
+          : record.status === "registration-closed" || !canRegister
+            ? record.status === "upcoming"
+              ? "Registration is not open yet"
+              : "Registration is closed"
+            : undefined;
 
   return (
     <>
       <DetailIntro
+        variant="date"
+        date={{
+          iso: record.startsAt,
+          day: datePart(record.startsAt, record.timezone, { day: "numeric" }),
+          month: datePart(record.startsAt, record.timezone, { month: "long" }),
+        }}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Events", href: "/events" },
           { label: record.title },
         ]}
-        label={`${record.category} · ${statusLabels[record.status]}`}
+        label={`${record.category}, ${formatLabels[record.format].toLowerCase()}`}
         title={record.title}
         summary={record.summary}
         image={record.image}
@@ -105,191 +126,191 @@ async function EventDetail({ params, searchParams }: Props) {
         {record.status === "cancelled" ? (
           <p
             role="status"
-            className="mt-5 inline-block bg-surface px-4 py-3 font-semibold text-danger"
+            className="mt-6 w-fit rounded-sm bg-surface px-4 py-3 font-semibold text-danger"
           >
             This event has been cancelled
           </p>
         ) : null}
       </DetailIntro>
-      <Container className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:py-14">
-        <div className="min-w-0">
-          <DetailSection id="description" title="Description">
-            <p>{record.summary}</p>
-            <p>
-              This session is a synthetic example for development review. Speakers, venues and dates
-              are fictional.
-            </p>
-            <p>
-              Participants can review the topic, prepare questions and follow the participation
-              instructions shown on this page.
-            </p>
-          </DetailSection>
-          {record.status === "cancelled" ? (
-            <DetailSection id="cancellation" title="Cancellation information">
-              <p>This event has been cancelled. Registration is unavailable.</p>
-            </DetailSection>
-          ) : null}
-          <DetailSection id="speakers" title="Speakers">
-            {record.speakers.length === 0 ? (
-              <p>Speaker information has not been listed for this synthetic event.</p>
-            ) : (
-              <ul className="space-y-4">
-                {record.speakers.map((speaker) => (
-                  <li key={speaker.name} className="flex items-center gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-14 shrink-0 items-center justify-center bg-surface-inverse font-heading font-bold text-foreground-inverse"
-                    >
-                      {speaker.name
-                        .split(" ")
-                        .map((part) => part[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </span>
-                    <span>
-                      <span className="block font-heading font-bold text-primary">
-                        {speaker.name}
-                      </span>
-                      {speaker.designation ? (
-                        <span className="block text-sm text-foreground-muted">
-                          {speaker.designation}
-                        </span>
-                      ) : null}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </DetailSection>
-          <DetailSection id="organizer" title="Organizer">
-            <p>{record.organizer}</p>
-          </DetailSection>
-          <DetailSection id="instructions" title="Participation instructions">
-            <p>
-              {record.format === "ONLINE"
-                ? "This synthetic event takes place online. Joining details would be shared with registered participants."
-                : record.format === "HYBRID"
-                  ? "This synthetic event is hybrid. Participants could join online or attend the sample venue."
-                  : "This synthetic event takes place in person at the sample venue."}
-            </p>
-          </DetailSection>
-          {relatedEbook ? (
-            <DetailSection id="related-ebook" title="Related e-book">
-              <p>Available for Webinar Participants</p>
-              <p>
-                <Link
-                  prefetch={false}
-                  href={relatedEbook.href}
-                  className="font-semibold text-primary underline underline-offset-4"
-                >
-                  {relatedEbook.title}
-                </Link>
-              </p>
-            </DetailSection>
-          ) : null}
-          <DetailAdvertisement advertisement={advertisement} />
-        </div>
-        <aside className="h-fit space-y-6 lg:sticky lg:top-6">
-          <div className="bg-surface-muted p-6">
-            <h2 className="font-heading text-xl font-bold text-primary">Schedule</h2>
-            <div className="mt-3">
-              <Facts
-                items={[
-                  { label: "Status", value: statusLabels[record.status] },
-                  {
-                    label: "Starts",
-                    value: `${formatDateTime(record.startsAt, record.timezone)} (${record.timezone})`,
-                  },
-                  {
-                    label: "Ends",
-                    value: `${formatDateTime(record.endsAt, record.timezone)} (${record.timezone})`,
-                  },
-                  { label: "Format", value: formatLabels[record.format] },
-                  { label: "Venue", value: record.venue ?? "Unknown" },
-                  ...(record.country ? [{ label: "Country", value: record.country.name }] : []),
-                  {
-                    label: "Registration deadline",
-                    value: formatDate(record.registrationDeadline, record.timezone) ?? "Not listed",
-                  },
-                ]}
-              />
-            </div>
-          </div>
-          <div id="registration" className="scroll-mt-6 border border-border p-6">
-            <h2 className="font-heading text-xl font-bold text-primary">Registration</h2>
-            {registrationMessage ? (
-              <p className="mt-3 bg-surface-muted px-4 py-3 font-semibold">{registrationMessage}</p>
-            ) : (
-              <form action={registerForEventPreview} className="mt-4 space-y-4">
-                <input type="hidden" name="slug" value={record.slug} />
-                <p className="text-sm text-foreground-muted">
-                  Demonstration only. No registration is submitted. In production, registration uses
-                  the external registration destination.
+      <DetailLayout
+        sidebar={
+          <>
+            <section aria-labelledby="schedule">
+              <h2 id="schedule" className="font-display text-2xl text-primary">
+                Schedule
+              </h2>
+              <div className="mt-3">
+                <Facts
+                  items={[
+                    { label: "Starts", value: formatDateTime(record.startsAt, record.timezone) },
+                    { label: "Ends", value: formatDateTime(record.endsAt, record.timezone) },
+                    { label: "Time zone", value: record.timezone },
+                    { label: "Format", value: formatLabels[record.format] },
+                    { label: "Venue", value: record.venue ?? "Unknown" },
+                    ...(record.country ? [{ label: "Country", value: record.country.name }] : []),
+                    { label: "Status", value: statusLabels[record.status] },
+                    {
+                      label: "Register by",
+                      value:
+                        formatDate(record.registrationDeadline, record.timezone) ?? "Not listed",
+                    },
+                  ]}
+                />
+              </div>
+            </section>
+            <section
+              id="registration"
+              aria-labelledby="registration-heading"
+              className="scroll-mt-6 rounded-lg bg-surface-muted p-6 md:p-7"
+            >
+              <h2 id="registration-heading" className="font-display text-2xl text-primary">
+                Registration
+              </h2>
+              {registrationMessage ? (
+                <p className="mt-3 rounded-sm bg-surface px-4 py-3 font-semibold">
+                  {registrationMessage}
                 </p>
-                <Field
-                  id="registration-name"
-                  label="Name"
-                  error={
-                    registration === "invalid"
-                      ? "Enter your name and a valid email address."
-                      : undefined
-                  }
-                >
-                  {(describedBy, invalid) => (
-                    <Input
-                      id="registration-name"
-                      name="name"
-                      autoComplete="name"
-                      aria-describedby={describedBy}
-                      aria-invalid={invalid}
-                      required
-                    />
-                  )}
-                </Field>
-                <Field id="registration-email" label="Email">
-                  {() => (
-                    <Input
-                      id="registration-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                    />
-                  )}
-                </Field>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
-                >
-                  Register for this event
-                </button>
-              </form>
-            )}
-            {registration === "success" ? (
-              <p role="status" className="mt-4 bg-surface-muted px-4 py-3 text-sm">
-                Demonstration only. No registration is submitted.
-              </p>
-            ) : null}
-            {registration === "error" ? (
-              <p role="alert" className="mt-4 text-sm text-danger">
-                Demonstration only. The registration could not be completed.
-              </p>
-            ) : null}
-            {registration === "unavailable" ? (
-              <p role="status" className="mt-4 text-sm">
-                Registration demonstration is unavailable.
-              </p>
-            ) : null}
-          </div>
-        </aside>
-      </Container>
+              ) : (
+                <form action={registerForEventPreview} className="mt-4 space-y-4">
+                  <input type="hidden" name="slug" value={record.slug} />
+                  <p className="text-sm text-foreground-muted">
+                    Demonstration only. No registration is submitted.
+                  </p>
+                  <Field
+                    id="registration-name"
+                    label="Name"
+                    error={
+                      registration === "invalid"
+                        ? "Enter your name and a valid email address."
+                        : undefined
+                    }
+                  >
+                    {(describedBy, invalid) => (
+                      <Input
+                        id="registration-name"
+                        name="name"
+                        autoComplete="name"
+                        aria-describedby={describedBy}
+                        aria-invalid={invalid}
+                        required
+                      />
+                    )}
+                  </Field>
+                  <Field id="registration-email" label="Email">
+                    {() => (
+                      <Input
+                        id="registration-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                      />
+                    )}
+                  </Field>
+                  <SubmitButton
+                    pendingLabel="Registering…"
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-primary px-5 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
+                  >
+                    Register for this event
+                  </SubmitButton>
+                </form>
+              )}
+              {registration === "success" ? (
+                <p role="status" className="mt-4 rounded-sm bg-surface px-4 py-3 text-sm">
+                  Demonstration only. No registration is submitted.
+                </p>
+              ) : null}
+              {registration === "error" ? (
+                <p role="alert" className="mt-4 text-sm text-danger">
+                  Demonstration only. The registration could not be completed.
+                </p>
+              ) : null}
+              {registration === "unavailable" ? (
+                <p role="status" className="mt-4 text-sm">
+                  Registration demonstration is unavailable.
+                </p>
+              ) : null}
+            </section>
+            <RailAdvertisement advertisement={sidebarAdvertisement} context="detail" />
+          </>
+        }
+      >
+        {record.status === "cancelled" ? (
+          <DetailSection id="cancellation" title="This session will not take place">
+            <p>
+              The organizer has cancelled this event, and registration is unavailable. Related
+              events are listed at the end of this page.
+            </p>
+          </DetailSection>
+        ) : null}
+        <DetailSection id="description" title="About this event">
+          {(record.overview ?? [record.summary]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </DetailSection>
+        {record.agenda ? (
+          <DetailSection id="agenda" title="Agenda">
+            <Steps items={record.agenda} />
+          </DetailSection>
+        ) : null}
+        {record.speakers.length > 0 ? (
+          <DetailSection id="speakers" title="Speakers">
+            <ul className="grid gap-6 sm:grid-cols-2">
+              {record.speakers.map((speaker) => (
+                <li key={speaker.name}>
+                  <p className="text-xl leading-snug font-semibold text-primary">{speaker.name}</p>
+                  {speaker.designation ? (
+                    <p className="text-foreground-muted">{speaker.designation}</p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </DetailSection>
+        ) : null}
+        <DetailSection id="instructions" title="How to take part">
+          <p>
+            {record.format === "ONLINE"
+              ? "This event takes place online. Registered participants would receive a joining link by email."
+              : record.format === "HYBRID"
+                ? `Join online, or attend in person at ${record.venue ?? "the venue"}.`
+                : `This event takes place in person at ${record.venue ?? "the venue"}. Doors open 20 minutes before the start.`}
+          </p>
+          <p>Organized by {record.organizer}.</p>
+        </DetailSection>
+        {relatedEbook ? (
+          <DetailSection id="related-ebook" title="Related e-book">
+            <div className="group relative flex items-center gap-6">
+              <BookCover
+                id={relatedEbook.id}
+                title={relatedEbook.title}
+                author={relatedEbook.author}
+                language={relatedEbook.language}
+                className="w-28 shrink-0 sm:w-36"
+              />
+              <div>
+                <p className="text-xl leading-snug font-semibold text-primary">
+                  <Link
+                    prefetch={false}
+                    href={relatedEbook.href}
+                    className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
+                  >
+                    {relatedEbook.title}
+                  </Link>
+                </p>
+                <p className="mt-1 text-foreground-muted">Available for Webinar Participants</p>
+              </div>
+            </div>
+          </DetailSection>
+        ) : null}
+        <DetailAdvertisement advertisement={advertisement} />
+      </DetailLayout>
       <RelatedContent
         title="Related events"
         items={relatedItems.map((item) => ({
           id: item.id,
           href: item.href,
           title: item.title,
-          meta: `${item.category} · ${item.dateTimeLabel}`,
+          meta: `${item.category}, ${item.dateTimeLabel}`,
           image: item.image,
         }))}
       />

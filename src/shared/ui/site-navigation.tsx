@@ -1,10 +1,12 @@
 "use client";
 
-import { Menu, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Search } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { messages } from "@/shared/content/messages";
+import type { NavigationMenu } from "@/shared/content/navigation-menus";
 import { primaryNavigation } from "@/shared/domain/taxonomy";
 import { BrandLogo } from "@/shared/ui/brand-logo";
 import {
@@ -23,28 +25,169 @@ function isCurrent(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function DesktopNavigation() {
-  const pathname = usePathname();
+function MenuPanel({
+  id,
+  label,
+  menu,
+  onNavigate,
+}: {
+  id: string;
+  label: string;
+  menu: NavigationMenu;
+  onNavigate: () => void;
+}) {
   return (
-    <nav aria-label={messages.navigation.primaryLabel} className="hidden lg:block">
-      <ul className="flex items-center xl:gap-1">
+    <div
+      id={id}
+      role="group"
+      aria-label={`${label} menu`}
+      className="nav-panel absolute inset-x-0 top-full bg-surface text-foreground shadow-overlay"
+    >
+      <div className="container-content grid grid-cols-[minmax(0,1fr)_19rem] gap-12 py-10 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20 xl:py-12">
+        <div className="flex flex-col justify-between gap-8">
+          <div className="grid grid-cols-3 gap-8">
+            {menu.groups.map((group) => (
+              <div key={group.title}>
+                <p className="text-sm text-foreground-muted">{group.title}</p>
+                <ul className="mt-2">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        prefetch={false}
+                        href={link.href}
+                        onClick={onNavigate}
+                        className="inline-flex min-h-11 items-center text-lg font-medium text-primary underline-offset-[6px] hover:underline"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <Link
+            prefetch={false}
+            href={menu.all.href}
+            onClick={onNavigate}
+            className="group inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-primary"
+          >
+            {menu.all.label}
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+            />
+          </Link>
+        </div>
+        <div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-surface-sand">
+            <Image
+              src={menu.image.src}
+              alt=""
+              fill
+              sizes="384px"
+              className="object-cover object-[50%_25%]"
+            />
+          </div>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-foreground-muted">
+            {menu.summary}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function DesktopNavigation({ menus }: { menus: Record<string, NavigationMenu> }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Short delays keep the menu steady when the pointer crosses it by accident.
+  const schedule = (value: string | null, delay: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(value), delay);
+  };
+  const close = () => {
+    clearTimeout(timer.current);
+    setOpen(null);
+  };
+  const onBlur = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) close();
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Escape" || !open) return;
+    event.currentTarget
+      .querySelector<HTMLButtonElement>(`[aria-controls="menu${open.replace("/", "-")}"]`)
+      ?.focus();
+    close();
+  };
+
+  return (
+    <nav
+      aria-label={messages.navigation.primaryLabel}
+      className="hidden lg:block"
+      onBlur={onBlur}
+      onKeyDown={onKeyDown}
+    >
+      <ul className="flex h-full items-center">
         {primaryNavigation.map((item) => {
           const current = isCurrent(pathname, item.href);
+          const menu = menus[item.href];
+          const expanded = open === item.href;
+          const id = `menu${item.href.replace("/", "-")}`;
           return (
-            <li key={item.href}>
+            <li
+              key={item.href}
+              className="flex h-full items-center"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") schedule(menu ? item.href : null, 90);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse") schedule(null, 180);
+              }}
+            >
               <Link
                 prefetch={false}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
+                onClick={close}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center px-2 text-sm font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-150 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:bg-accent after:transition-transform after:duration-150 xl:px-3.5 xl:text-[0.9375rem] xl:after:inset-x-3.5",
-                  current
-                    ? "text-foreground-inverse after:scale-x-100"
-                    : "text-foreground-inverse/90 after:scale-x-0 hover:text-foreground-inverse hover:after:scale-x-100",
+                  "nav-link relative inline-flex min-h-11 items-center text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150",
+                  menu ? "pl-2.5 xl:pl-3.5" : "px-2.5 xl:px-3.5",
+                  current ? "text-accent" : "text-foreground-inverse hover:text-accent",
                 )}
               >
-                {item.label}
+                <span>{item.label}</span>
               </Link>
+              {menu ? (
+                <>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={id}
+                    onClick={() => {
+                      clearTimeout(timer.current);
+                      setOpen(expanded ? null : item.href);
+                    }}
+                    className="inline-flex h-11 w-7 items-center justify-center rounded-sm text-foreground-inverse hover:text-accent"
+                  >
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={cn(
+                        "size-4 transition-transform duration-200 motion-reduce:transition-none",
+                        expanded && "rotate-180",
+                      )}
+                    />
+                    <span className="sr-only">{item.label} menu</span>
+                  </button>
+                  {expanded ? (
+                    <MenuPanel id={id} label={item.label} menu={menu} onNavigate={close} />
+                  ) : null}
+                </>
+              ) : null}
             </li>
           );
         })}
@@ -62,39 +205,51 @@ export function MobileNavigation() {
       <DialogTrigger asChild>
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-sm text-foreground-inverse transition-colors duration-150 hover:bg-inverse-hover lg:hidden"
+          className="inline-flex size-11 items-center justify-center self-center rounded-sm text-foreground-inverse transition-colors duration-150 hover:bg-inverse-hover lg:hidden"
         >
           <Menu aria-hidden="true" className="size-6" />
           <span className="sr-only">{messages.navigation.openMenu}</span>
         </button>
       </DialogTrigger>
-      <DrawerContent inverse aria-describedby="mobile-navigation-description">
-        <div className="flex items-center border-b border-border-inverse px-5 py-4">
+      <DrawerContent
+        inverse
+        fullScreen
+        className="outline-none"
+        aria-describedby="mobile-navigation-description"
+        onOpenAutoFocus={(event) => {
+          // Focusing the search field would open the keyboard over the menu.
+          event.preventDefault();
+          (event.currentTarget as HTMLElement).focus();
+        }}
+      >
+        <div className="flex items-center px-5 pt-4 pb-2">
           <BrandLogo surface="dark" linked={false} placement="drawer" />
           <DialogTitle className="sr-only">{messages.navigation.menuTitle}</DialogTitle>
           <DialogDescription id="mobile-navigation-description" className="sr-only">
             {messages.navigation.primaryLabel}
           </DialogDescription>
         </div>
-        <div className="px-5 py-5">
-          <SearchForm id="mobile-menu-search" placeholder={messages.navigation.search} />
-        </div>
-        <nav aria-label={messages.navigation.mobileLabel} className="px-5 pb-6">
-          <ul className="divide-y divide-border-inverse border-y border-border-inverse">
-            {primaryNavigation.map((item) => {
+        <nav
+          aria-label={messages.navigation.mobileLabel}
+          className="flex flex-1 flex-col justify-center px-5 py-4"
+        >
+          <ul>
+            {primaryNavigation.map((item, index) => {
               const current = isCurrent(pathname, item.href);
               return (
-                <li key={item.href}>
+                <li
+                  key={item.href}
+                  className="animate-rise border-b border-border-inverse"
+                  style={{ animationDelay: `${index * 35}ms` }}
+                >
                   <DialogClose asChild>
                     <Link
                       prefetch={false}
                       href={item.href}
                       aria-current={current ? "page" : undefined}
                       className={cn(
-                        "flex min-h-12 items-center border-l-2 px-3 font-heading text-lg font-semibold",
-                        current
-                          ? "border-accent text-accent"
-                          : "border-transparent text-foreground-inverse hover:text-accent",
+                        "flex min-h-14 items-center font-display text-[clamp(1.75rem,8vw,2.5rem)] leading-tight",
+                        current ? "text-accent" : "text-foreground-inverse hover:text-accent",
                       )}
                     >
                       {item.label}
@@ -104,16 +259,10 @@ export function MobileNavigation() {
               );
             })}
           </ul>
-          <DialogClose asChild>
-            <Link
-              prefetch={false}
-              href="/opportunities"
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-accent px-5 text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
-            >
-              {messages.navigation.explore}
-            </Link>
-          </DialogClose>
         </nav>
+        <div className="space-y-4 px-5 pt-2 pb-6">
+          <SearchForm id="mobile-menu-search" joined placeholder={messages.navigation.search} />
+        </div>
       </DrawerContent>
     </Dialog>
   );
@@ -124,7 +273,7 @@ export function SearchEntry() {
     <Link
       prefetch={false}
       href="/search"
-      className="inline-flex size-11 items-center justify-center rounded-sm text-foreground-inverse transition-colors duration-150 hover:bg-inverse-hover hover:text-accent"
+      className="inline-flex size-11 items-center justify-center self-center rounded-sm text-foreground-inverse transition-colors duration-150 hover:bg-inverse-hover hover:text-accent"
     >
       <Search aria-hidden="true" className="size-5" />
       <span className="sr-only">{messages.navigation.search}</span>

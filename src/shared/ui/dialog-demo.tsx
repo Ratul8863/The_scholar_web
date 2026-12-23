@@ -18,7 +18,7 @@ export function DialogDemo() {
         <Button variant="outline">Open sample dialog</Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle className="pr-10 font-heading text-2xl font-bold text-primary">
+        <DialogTitle className="pr-10 font-display text-2xl text-primary">
           Sample dialog
         </DialogTitle>
         <DialogDescription className="mt-3 text-foreground-muted">

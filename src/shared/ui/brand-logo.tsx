@@ -10,8 +10,7 @@ const LOGO_HEIGHT = 235;
  * Displays the original logo without recoloring it.
  * On navy surfaces the logo sits on a white plate because its navy artwork
  * is not visible against the navy background.
- * The header plate fills the navigation height, carries a gold base line and
- * has an angled right edge, following the homepage mockup. The logo artwork is unchanged.
+ * The header plate fills the navigation height. The logo artwork is unchanged.
  */
 export function BrandLogo({
   surface = "light",
@@ -35,7 +34,7 @@ export function BrandLogo({
       priority={priority}
       unoptimized
       className={cn(
-        placement === "header" && "h-8 w-auto sm:h-9 md:h-10",
+        placement === "header" && "h-9 w-auto md:h-11",
         placement === "drawer" && "h-8 w-auto md:h-11",
         placement === "inline" && "h-10 w-auto md:h-11",
         className,
@@ -48,9 +47,7 @@ export function BrandLogo({
       <span
         className={cn(
           "inline-flex items-center bg-surface",
-          placement === "header"
-            ? "header-logo-plate h-full pr-7 pl-3 sm:pr-9 sm:pl-5"
-            : "px-3 py-2",
+          placement === "header" ? "h-full px-4 sm:px-6" : "rounded-sm px-4 py-3",
         )}
       >
         {image}

@@ -20,13 +20,14 @@ export function Section({
   tone = "white",
   children,
   ...props
-}: HTMLAttributes<HTMLElement> & { tone?: "white" | "muted" | "navy" }) {
+}: HTMLAttributes<HTMLElement> & { tone?: "white" | "muted" | "navy" | "midnight" }) {
   return (
     <section
       className={cn(
-        "py-14 md:py-20",
+        "py-16 md:py-24",
         tone === "muted" && "bg-surface-muted",
         tone === "navy" && "on-inverse bg-surface-inverse text-foreground-inverse",
+        tone === "midnight" && "on-inverse bg-surface-midnight text-foreground-inverse",
         tone === "white" && "bg-background",
         className,
       )}
@@ -49,7 +50,6 @@ export function SkipLink() {
 }
 
 type SectionHeadingProps = {
-  eyebrow?: string | undefined;
   title: ReactNode;
   description?: ReactNode | undefined;
   action?: ReactNode | undefined;
@@ -72,20 +72,21 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
+      data-reveal="text"
       className={cn(
         "flex flex-col gap-5 md:flex-row md:items-end md:justify-between",
         align === "center" && "items-center text-center md:flex-col md:items-center",
         className,
       )}
     >
-      <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
+      <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
         <Heading
           id={id}
           className={cn(
-            "font-display leading-[1.08] font-normal tracking-[-0.01em]",
+            "font-display font-normal tracking-[-0.01em]",
             Heading === "h1"
-              ? "text-[clamp(2.25rem,1.5rem+2.6vw,3.75rem)]"
-              : "text-[clamp(1.875rem,1.4rem+1.5vw,2.75rem)]",
+              ? "text-[clamp(2.25rem,1.5rem+2.6vw,3.75rem)] leading-[1.06]"
+              : "text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06]",
             inverse ? "text-foreground-inverse" : "text-primary",
           )}
         >
@@ -94,7 +95,7 @@ export function SectionHeading({
         {description ? (
           <p
             className={cn(
-              "mt-4 text-base md:text-lg",
+              "mt-4 max-w-xl text-base md:text-lg",
               inverse ? "text-foreground-muted-inverse" : "text-foreground-muted",
             )}
           >

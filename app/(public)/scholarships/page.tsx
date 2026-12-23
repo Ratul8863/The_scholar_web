@@ -9,16 +9,15 @@ import {
   CursorPagination,
   FilterFields,
   FilterForm,
-  InlineAdvertisement,
   ListingHeader,
   ListingSearch,
   ListingShell,
   ListingState,
-  RailAdvertisement,
   ResultsToolbar,
   ScholarshipResult,
   withInlineAd,
 } from "@/shared/ui/listing";
+import { InlineAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { ListingFilterDrawer } from "@/shared/ui/listing-filter-drawer";
 import { CardSkeleton } from "@/shared/ui/states";
 import {
@@ -73,7 +72,7 @@ async function ScholarshipListing({ searchParams }: { searchParams: Promise<Sear
         title="Scholarships"
         description="Explore scholarships by country, academic level, subject and funding."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Scholarships" }]}
-        image={previewImages.libraryReadingTable}
+        image={previewImages.twoGraduatesReading}
       >
         <ListingSearch
           id="scholarship-search"
@@ -86,7 +85,7 @@ async function ScholarshipListing({ searchParams }: { searchParams: Promise<Sear
       <ListingShell
         filters={
           <>
-            <h2 className="mb-4 font-heading text-xl font-bold text-primary">Filters</h2>
+            <h2 className="mb-5 text-xl font-semibold text-primary">Filters</h2>
             <FilterForm
               action="/scholarships"
               clearHref="/scholarships"
@@ -150,7 +149,7 @@ async function ScholarshipListing({ searchParams }: { searchParams: Promise<Sear
                 />
               )
             ) : (
-              <div className="border-t border-border">
+              <div>
                 {withInlineAd(
                   result.page.items,
                   (item) => (

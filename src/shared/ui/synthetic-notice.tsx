@@ -1,6 +1,7 @@
 import { Container } from "@/shared/ui/layout";
 
-export const syntheticNoticeText = "Preview content: synthetic examples for development.";
+export const syntheticNoticeText =
+  "Private preview. Organizations, opportunities, events and dates shown here are fictional examples.";
 
 /**
  * Centralized notice shown on mock frontend pages.
@@ -19,13 +20,7 @@ export function SyntheticNotice() {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface-muted"
       >
         <Container className="flex min-h-8 items-center py-1">
-          <p className="text-xs text-foreground-muted">
-            <span
-              aria-hidden="true"
-              className="mr-2 inline-block h-1.5 w-1.5 bg-accent align-middle"
-            />
-            {syntheticNoticeText}
-          </p>
+          <p className="text-xs text-foreground-muted">{syntheticNoticeText}</p>
         </Container>
       </aside>
       <div aria-hidden="true" className="h-12 shrink-0 bg-surface-footer sm:h-8" />

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getPublicContentQueries } from "@/server/public-content";
+import { previewImages } from "@/shared/content/preview-images";
 import type { SearchContentType, SearchResult } from "@/shared/domain/public-content";
-import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Container } from "@/shared/ui/layout";
-import { CursorPagination, ListingSearch } from "@/shared/ui/listing";
+import { CursorPagination, ListingHeader, ListingSearch, SectionTabs } from "@/shared/ui/listing";
 import { EmptyState, ErrorState, CardSkeleton } from "@/shared/ui/states";
 import { buildHref, firstParam, type SearchParams } from "@/shared/ui/query-params";
 
@@ -34,12 +34,12 @@ const browseLinks = [
 function ResultItem({ item }: { item: SearchResult }) {
   const info = typeInfo[item.type];
   return (
-    <li className="border-b border-border py-5">
-      <p className="text-sm text-foreground-muted">
-        <span className="font-semibold text-primary">{info.label}</span>
-        {item.countryName ? ` · ${item.countryName}` : null}
+    <li className="border-b border-border py-6">
+      <p className="text-[0.9375rem] text-foreground-muted">
+        {info.label}
+        {item.countryName ? `, ${item.countryName}` : null}
       </p>
-      <h3 className="mt-1 font-heading text-xl leading-snug font-bold text-primary">
+      <h3 className="mt-1 text-xl leading-snug font-semibold text-primary">
         <Link
           prefetch={false}
           href={`${info.path}/${item.slug}`}
@@ -55,13 +55,13 @@ function ResultItem({ item }: { item: SearchResult }) {
 
 function Browse() {
   return (
-    <ul className="mt-5 flex flex-wrap gap-2">
+    <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-1">
       {browseLinks.map((link) => (
         <li key={link.href}>
           <Link
             prefetch={false}
             href={link.href}
-            className="inline-flex min-h-11 items-center bg-surface-muted px-4 text-sm font-semibold text-primary hover:bg-border"
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
           >
             {link.label}
           </Link>
@@ -90,12 +90,12 @@ async function SearchResults({ searchParams }: { searchParams: Promise<SearchPar
   ];
 
   return (
-    <Container className="py-8 md:py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
-      <h1 className="mt-2 font-display text-[clamp(2.5rem,1.6rem+3vw,4.25rem)] leading-none text-primary">
-        Search
-      </h1>
-      <div className="mt-7 max-w-2xl">
+    <>
+      <ListingHeader
+        title="Search"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Search" }]}
+        image={previewImages.libraryLongAisle}
+      >
         <ListingSearch
           id="global-search"
           action="/search"
@@ -103,136 +103,125 @@ async function SearchResults({ searchParams }: { searchParams: Promise<SearchPar
           placeholder="Search scholarships, opportunities, events..."
           hidden={{ type: params.type }}
         />
-      </div>
-      <nav aria-label="Search result types" className="mt-8 border-b border-border">
-        <ul className="flex gap-1 overflow-x-auto">
-          {tabs.map((tab) => (
-            <li key={tab.value} className="shrink-0">
-              <Link
-                prefetch={false}
-                href={buildHref("/search", { q }, { type: tab.value === "all" ? null : tab.value })}
-                aria-current={type === tab.value ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center border-b-2 px-4 text-sm font-semibold ${
-                  type === tab.value
-                    ? "border-primary text-primary"
-                    : "border-transparent text-foreground-muted hover:text-primary"
-                }`}
-              >
-                {tab.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mt-8 max-w-4xl">
-        {result.state === "invalid-query" ? (
-          <div>
-            <p role="status" className="text-lg text-foreground-muted">
-              {result.message}
-            </p>
-            <Browse />
-          </div>
-        ) : null}
-        {result.state === "unavailable" ? (
-          <ErrorState
-            title="Search is temporarily unavailable. You can still browse by category."
-            description={<Browse />}
-          />
-        ) : null}
-        {result.state === "invalid-cursor" ? (
-          <ErrorState
-            title="This page of results is no longer available"
-            description="The pagination link does not match the current search."
-            action={
-              <Link
-                prefetch={false}
-                href={buildHref("/search", { q, type })}
-                className="font-semibold text-primary underline"
-              >
-                Go to the first page
-              </Link>
-            }
-          />
-        ) : null}
-        {result.state === "grouped" ? (
-          <>
-            <p role="status" className="mb-4 text-foreground-muted">
-              Results for “{q}”. Up to three results are shown for each content type.
-            </p>
-            {result.groups.every((group) => group.items.length === 0) ? (
-              <EmptyState
-                title="No results found"
-                description="Try another search or browse by category."
-                action={<Browse />}
-              />
-            ) : (
-              result.groups
-                .filter((group) => group.items.length > 0)
-                .map((group) => (
-                  <section
-                    key={group.type}
-                    aria-labelledby={`search-${group.type}`}
-                    className="mt-10 first:mt-0"
-                  >
-                    <div className="flex items-end justify-between gap-4">
-                      <h2
-                        id={`search-${group.type}`}
-                        className="font-display text-3xl text-primary"
-                      >
-                        {typeInfo[group.type].label}
-                      </h2>
-                      {group.hasMore ? (
-                        <Link
-                          prefetch={false}
-                          href={buildHref("/search", { q }, { type: group.type })}
-                          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
-                        >
-                          View all {typeInfo[group.type].label.toLowerCase()}
-                        </Link>
-                      ) : null}
-                    </div>
-                    <ul className="mt-3 border-t border-border">
-                      {group.items.map((item) => (
-                        <ResultItem key={`${item.type}-${item.id}`} item={item} />
-                      ))}
-                    </ul>
-                  </section>
-                ))
-            )}
-          </>
-        ) : null}
-        {result.state === "typed" ? (
-          <>
-            <p role="status" className="mb-4 text-foreground-muted">
-              <span className="font-heading text-lg font-bold text-primary">
-                {result.page.count ?? result.page.items.length}
-              </span>{" "}
-              {typeInfo[result.type].label.toLowerCase()} for “{q}”
-            </p>
-            {result.page.items.length === 0 ? (
-              <EmptyState
-                title="No results found"
-                description="Try another search or browse by category."
-                action={<Browse />}
-              />
-            ) : (
-              <ul className="border-t border-border">
-                {result.page.items.map((item) => (
-                  <ResultItem key={`${item.type}-${item.id}`} item={item} />
-                ))}
-              </ul>
-            )}
-            <CursorPagination
-              path="/search"
-              params={params}
-              previousCursor={result.page.previousCursor}
-              nextCursor={result.page.nextCursor}
+      </ListingHeader>
+      <SectionTabs
+        label="Search result types"
+        items={tabs.map((tab) => ({
+          label: tab.label,
+          href: buildHref("/search", { q }, { type: tab.value === "all" ? null : tab.value }),
+          current: type === tab.value,
+        }))}
+      />
+      <Container className="py-10 md:py-14">
+        <div className="max-w-4xl">
+          {result.state === "invalid-query" ? (
+            <div>
+              <p role="status" className="text-lg text-foreground-muted">
+                {result.message}
+              </p>
+              <Browse />
+            </div>
+          ) : null}
+          {result.state === "unavailable" ? (
+            <ErrorState
+              title="Search is temporarily unavailable. You can still browse by category."
+              description={<Browse />}
             />
-          </>
-        ) : null}
-      </div>
-    </Container>
+          ) : null}
+          {result.state === "invalid-cursor" ? (
+            <ErrorState
+              title="This page of results is no longer available"
+              description="The pagination link does not match the current search."
+              action={
+                <Link
+                  prefetch={false}
+                  href={buildHref("/search", { q, type })}
+                  className="font-semibold text-primary underline"
+                >
+                  Go to the first page
+                </Link>
+              }
+            />
+          ) : null}
+          {result.state === "grouped" ? (
+            <>
+              <p role="status" className="mb-4 text-foreground-muted">
+                Results for “{q}”. Up to three results are shown for each content type.
+              </p>
+              {result.groups.every((group) => group.items.length === 0) ? (
+                <EmptyState
+                  title="No results found"
+                  description="Try another search or browse by category."
+                  action={<Browse />}
+                />
+              ) : (
+                result.groups
+                  .filter((group) => group.items.length > 0)
+                  .map((group) => (
+                    <section
+                      key={group.type}
+                      aria-labelledby={`search-${group.type}`}
+                      className="mt-14 first:mt-0"
+                    >
+                      <div className="flex items-end justify-between gap-4">
+                        <h2
+                          id={`search-${group.type}`}
+                          className="font-display text-3xl text-primary"
+                        >
+                          {typeInfo[group.type].label}
+                        </h2>
+                        {group.hasMore ? (
+                          <Link
+                            prefetch={false}
+                            href={buildHref("/search", { q }, { type: group.type })}
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+                          >
+                            View all {typeInfo[group.type].label.toLowerCase()}
+                          </Link>
+                        ) : null}
+                      </div>
+                      <ul className="mt-1">
+                        {group.items.map((item) => (
+                          <ResultItem key={`${item.type}-${item.id}`} item={item} />
+                        ))}
+                      </ul>
+                    </section>
+                  ))
+              )}
+            </>
+          ) : null}
+          {result.state === "typed" ? (
+            <>
+              <p role="status" className="mb-4 text-foreground-muted">
+                <span className="text-lg font-semibold text-primary">
+                  {result.page.count ?? result.page.items.length}
+                </span>{" "}
+                {typeInfo[result.type].label.toLowerCase()} for “{q}”
+              </p>
+              {result.page.items.length === 0 ? (
+                <EmptyState
+                  title="No results found"
+                  description="Try another search or browse by category."
+                  action={<Browse />}
+                />
+              ) : (
+                <ul>
+                  {result.page.items.map((item) => (
+                    <ResultItem key={`${item.type}-${item.id}`} item={item} />
+                  ))}
+                </ul>
+              )}
+              <CursorPagination
+                path="/search"
+                params={params}
+                previousCursor={result.page.previousCursor}
+                nextCursor={result.page.nextCursor}
+              />
+            </>
+          ) : null}
+        </div>
+      </Container>
+    </>
   );
 }
 

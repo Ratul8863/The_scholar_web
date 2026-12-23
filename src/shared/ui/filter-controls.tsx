@@ -24,7 +24,7 @@ export function FilterGroup({
 }) {
   return (
     <fieldset className={cn("border-t border-border py-4", className)}>
-      <legend className="pr-3 font-heading text-sm font-bold text-primary">{title}</legend>
+      <legend className="pr-3 text-sm font-semibold text-primary">{title}</legend>
       <div className="mt-1 space-y-1">{children}</div>
     </fieldset>
   );
@@ -54,7 +54,7 @@ export function FilterPanel({
     >
       {showTitle ? (
         <div className="flex items-center justify-between border-b-2 border-primary pb-3">
-          <p className="font-heading text-lg font-bold text-primary">{title}</p>
+          <p className="font-display text-xl text-primary">{title}</p>
         </div>
       ) : null}
       {children}
@@ -96,7 +96,7 @@ export function FilterDrawer({
       </DialogTrigger>
       <DrawerContent side="left" aria-describedby={descriptionId}>
         <div className="border-b border-border px-5 py-4 pr-16">
-          <DialogTitle className="font-heading text-xl font-bold text-primary">
+          <DialogTitle className="font-display text-2xl text-primary">
             {messages.common.filters}
           </DialogTitle>
           <DialogDescription id={descriptionId} className="sr-only">

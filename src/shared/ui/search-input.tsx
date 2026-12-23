@@ -24,7 +24,7 @@ export function SearchInput({
       </label>
       <Search
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3.5 left-3 size-4 text-foreground-muted"
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-foreground-muted"
       />
       <input
         id={id}
@@ -61,10 +61,8 @@ export function SearchForm({
       action={action}
       method="get"
       className={cn(
-        "flex flex-col sm:flex-row",
-        joined
-          ? "border border-border-strong bg-surface p-1.5 shadow-md focus-within:border-primary"
-          : "gap-2",
+        joined ? "flex" : "flex flex-col sm:flex-row",
+        joined ? "rounded-md bg-surface p-1.5" : "gap-2",
         className,
       )}
     >
@@ -72,13 +70,14 @@ export function SearchForm({
         id={id}
         className={cn(
           "min-w-0 flex-1",
-          joined && "[&_input]:border-transparent [&_input]:hover:border-transparent",
+          joined &&
+            "[&_input]:min-h-12 [&_input]:border-transparent [&_input]:hover:border-transparent",
         )}
         {...(placeholder ? { placeholder } : {})}
       />
       <button
         type="submit"
-        className="mt-1.5 inline-flex min-h-11 items-center justify-center rounded-sm border border-accent bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover sm:mt-0 sm:px-6"
+        className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-4 text-[0.9375rem] font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover sm:px-6"
       >
         {buttonLabel}
       </button>

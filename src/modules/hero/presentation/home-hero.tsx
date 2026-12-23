@@ -4,13 +4,42 @@ import Link from "next/link";
 import type { HeroSlide } from "@/shared/domain/public-content";
 import { messages } from "@/shared/content/messages";
 import { SearchForm } from "@/shared/ui/search-input";
+import { cn } from "@/shared/ui/lib/cn";
 
 const popularSearches = [
-  { label: "Fully Funded", href: "/scholarships?funding=fully-funded" },
+  { label: "Fully funded", href: "/scholarships?funding=fully-funded" },
   { label: "Undergraduate", href: "/scholarships?level=undergraduate" },
   { label: "Master’s", href: "/scholarships?level=masters" },
   { label: "PhD", href: "/scholarships?level=phd" },
   { label: "Exchange", href: "/opportunities?category=exchange-programs" },
+] as const;
+
+/**
+ * Photo row layout. Columns have different widths and each photograph sits at its
+ * own height. The row is wider than the viewport, so it runs off both edges.
+ */
+const frames = [
+  { className: "hidden lg:block lg:mt-28 lg:h-64", sizes: "15vw", delay: "120ms", drift: -60 },
+  { className: "hidden lg:block lg:mt-10 lg:h-80", sizes: "22vw", delay: "60ms", drift: -130 },
+  {
+    className: "mt-0 h-72 sm:h-96 lg:h-[27rem]",
+    sizes: "(min-width: 1024px) 19vw, 38vw",
+    delay: "0ms",
+    drift: -30,
+  },
+  {
+    className: "mt-14 h-52 sm:mt-20 sm:h-72 lg:mt-16 lg:h-[22rem]",
+    sizes: "(min-width: 1024px) 31vw, 52vw",
+    delay: "0ms",
+    drift: -90,
+  },
+  {
+    className: "mt-5 h-64 sm:h-80 lg:mt-3 lg:h-[26rem]",
+    sizes: "(min-width: 1024px) 18vw, 34vw",
+    delay: "60ms",
+    drift: -150,
+  },
+  { className: "hidden lg:block lg:mt-24 lg:h-72", sizes: "15vw", delay: "120ms", drift: -50 },
 ] as const;
 
 function slideHref(index: number, params: Record<string, string | undefined>) {
@@ -39,140 +68,130 @@ export function HomeHero({
   const count = slides.length;
   const previous = (activeIndex - 1 + count) % count;
   const next = (activeIndex + 1) % count;
-
-  const controls =
-    count > 1 ? (
-      <div
-        className="absolute right-4 bottom-4 flex items-center bg-surface text-primary shadow-sm sm:right-6 sm:bottom-6 lg:right-24 lg:bottom-8"
-        role="group"
-        aria-label="Hero slides"
-        data-hero-controls=""
-      >
-        <Link
-          prefetch={false}
-          href={slideHref(previous, params)}
-          aria-label={`Previous slide, slide ${previous + 1} of ${count}`}
-          className="inline-flex size-11 items-center justify-center transition-colors duration-150 hover:bg-surface-muted"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-        </Link>
-        <p
-          className="inline-flex min-h-11 items-center gap-2 px-2 font-heading text-sm font-semibold tabular-nums"
-          aria-live="polite"
-        >
-          <span className="sr-only">Slide </span>
-          <span>{String(activeIndex + 1).padStart(2, "0")}</span>
-          <span aria-hidden="true" className="h-px w-5 bg-accent" />
-          <span className="sr-only"> of </span>
-          <span className="text-foreground-muted">{String(count).padStart(2, "0")}</span>
-        </p>
-        <Link
-          prefetch={false}
-          href={slideHref(next, params)}
-          aria-label={`Next slide, slide ${next + 1} of ${count}`}
-          className="inline-flex size-11 items-center justify-center transition-colors duration-150 hover:bg-surface-muted"
-        >
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
-      </div>
-    ) : null;
+  const gallery = slide?.gallery ?? (slide ? [slide.desktopImage] : []);
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-surface-muted lg:min-h-[40rem]"
+      data-opening="midnight"
+      className="on-inverse overflow-hidden bg-surface-midnight text-foreground-inverse"
     >
-      <div className="mx-auto grid max-w-[75rem] grid-cols-[minmax(0,1fr)] lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
-        <div className="relative z-10 flex min-w-0 flex-col justify-center px-4 pt-10 pb-9 sm:px-6 md:pt-14 md:pb-12 lg:py-16 lg:pr-12 lg:pl-8">
-          <p className="mb-5 text-base font-medium text-foreground-muted">
-            {messages.brand.tagline}
-          </p>
-          <h1
-            id="hero-heading"
-            className="font-display text-[clamp(2.5rem,1.35rem+2.2vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.015em] text-balance text-primary"
-          >
-            {content.title}{" "}
-            {content.emphasis ? (
-              <span className="sm:whitespace-nowrap underline decoration-accent decoration-[3px] underline-offset-[0.14em] [text-decoration-skip-ink:none]">
-                {content.emphasis}
-              </span>
-            ) : null}
-          </h1>
-          <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-foreground-muted lg:text-lg">
-            {content.subtitle}
-          </p>
-          <SearchForm
-            id="home-search"
-            joined
-            className="mt-7 max-w-xl min-[375px]:flex-row min-[375px]:[&_button]:mt-0 max-[429px]:[&_button]:px-3 max-[429px]:[&_input]:pr-1 max-[429px]:[&_input]:pl-9 [&_button]:min-h-12 [&_input]:min-h-12"
-            placeholder="Search scholarships"
-          />
-          <nav
-            aria-label="Popular searches"
-            className="mt-2 flex max-w-xl flex-wrap items-center gap-x-1"
-          >
-            <span className="mr-2 text-sm text-foreground-muted">Popular:</span>
-            {popularSearches.map((item, index) => (
-              <span key={item.label} className="inline-flex items-center">
-                {index > 0 ? (
-                  <span aria-hidden="true" className="mx-1.5 hidden size-1 bg-accent xl:block" />
-                ) : null}
+      <div className="container-content pt-10 md:pt-14 lg:pt-12">
+        <h1
+          id="hero-heading"
+          className="text-[clamp(3rem,8.6vw,7.75rem)] leading-[0.98] tracking-[-0.02em]"
+        >
+          <span className="block animate-rise lg:inline-block">{content.title}</span>{" "}
+          {content.emphasis ? (
+            <span className="block animate-rise [animation-delay:90ms]">{content.emphasis}</span>
+          ) : null}
+        </h1>
+        <div className="mt-6 grid animate-rise gap-7 [animation-delay:160ms] lg:mt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+          <div>
+            <p className="max-w-[34rem] text-lg leading-relaxed text-foreground-muted-inverse">
+              {content.subtitle}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
+              <Link
+                prefetch={false}
+                href={slide?.ctaUrl ?? "/scholarships"}
+                className="inline-flex min-h-12 items-center rounded-sm bg-accent px-6 text-[0.9375rem] font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
+              >
+                {slide?.ctaLabel ?? "Explore Scholarships"}
+              </Link>
+              <Link
+                prefetch={false}
+                href="/opportunities"
+                className="group inline-flex min-h-12 items-center gap-2 text-[0.9375rem] font-semibold underline-offset-[6px] hover:underline"
+              >
+                {messages.navigation.explore}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
+                />
+              </Link>
+            </div>
+          </div>
+          <div className="lg:pt-1">
+            <SearchForm id="home-search" joined placeholder="Try “public health” or “Canada”" />
+            <nav aria-label="Popular searches" className="mt-2 flex flex-wrap items-center gap-x-5">
+              {popularSearches.map((item) => (
                 <Link
+                  key={item.label}
                   prefetch={false}
                   href={item.href}
-                  className="inline-flex min-h-11 items-center px-0.5 text-sm font-medium text-primary underline decoration-transparent decoration-2 underline-offset-[5px] transition-colors duration-150 hover:decoration-accent"
+                  className="inline-flex min-h-11 items-center text-sm text-foreground-muted-inverse underline-offset-[5px] hover:text-foreground-inverse hover:underline"
                 >
                   {item.label}
                 </Link>
-              </span>
-            ))}
-          </nav>
-          <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-1 max-[429px]:gap-x-3 max-[429px]:[&_a]:gap-1.5 max-[429px]:[&_a]:text-[13px]">
-            <Link
-              prefetch={false}
-              href={slide?.ctaUrl ?? "/scholarships"}
-              className="group inline-flex min-h-12 items-center gap-3 bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
-            >
-              {slide?.ctaLabel ?? "Explore Scholarships"}
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 text-accent transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-            <Link
-              prefetch={false}
-              href="/opportunities"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline decoration-accent decoration-2 underline-offset-[6px] hover:decoration-primary"
-            >
-              {messages.navigation.explore}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+              ))}
+            </nav>
           </div>
         </div>
+      </div>
 
-        <div className="relative min-h-[19rem] sm:min-h-[25rem] lg:min-h-0">
-          {slide ? (
-            <>
-              <div className="absolute inset-y-0 right-0 left-0 overflow-hidden bg-surface-muted lg:left-6 lg:w-[calc(100%-1.5rem+max(0px,(100vw-75rem)/2))]">
+      {gallery.length > 0 ? (
+        <div className="-mx-[7vw] mt-10 grid grid-cols-[38fr_52fr_34fr] items-start gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-[14fr_22fr_19fr_31fr_18fr_14fr] lg:gap-5">
+          {gallery.slice(0, frames.length).map((image, index) => {
+            const frame = frames[index]!;
+            const lead = index === 2 || index === 3;
+            return (
+              <div
+                key={image.src}
+                data-parallax={frame.drift}
+                style={{ animationDelay: frame.delay }}
+                className={cn(
+                  "animate-rise relative overflow-hidden rounded-lg bg-surface-inverse",
+                  frame.className,
+                )}
+              >
                 <Image
-                  src={slide.desktopImage.src}
-                  alt={slide.desktopImage.alt}
+                  src={image.src}
+                  alt={image.alt}
                   fill
-                  priority
-                  sizes="(min-width: 1024px) 52vw, 100vw"
-                  className="object-cover object-[58%_45%]"
+                  {...(lead
+                    ? { priority: true, fetchPriority: "high" as const }
+                    : { loading: "eager" as const })}
+                  quality={60}
+                  sizes={frame.sizes}
+                  className="object-cover"
                 />
               </div>
-              {controls}
-            </>
-          ) : (
-            <div className="flex h-full min-h-48 items-center bg-surface-inverse px-8 py-10">
-              <p className="font-heading text-xl font-semibold text-foreground-inverse">
-                Explore scholarships, opportunities and learning resources.
-              </p>
-            </div>
-          )}
+            );
+          })}
         </div>
+      ) : null}
+
+      <div className="container-content flex min-h-20 items-center justify-end py-4">
+        {count > 1 ? (
+          <div
+            className="flex items-center gap-1"
+            role="group"
+            aria-label="Hero slides"
+            data-hero-controls=""
+          >
+            <Link
+              prefetch={false}
+              href={slideHref(previous, params)}
+              aria-label={`Previous slide, slide ${previous + 1} of ${count}`}
+              className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-inverse-hover"
+            >
+              <ArrowLeft aria-hidden="true" className="size-5" />
+            </Link>
+            <p className="px-1 text-sm text-foreground-muted-inverse tabular-nums">
+              <span className="sr-only">Slide </span>
+              {activeIndex + 1} of {count}
+            </p>
+            <Link
+              prefetch={false}
+              href={slideHref(next, params)}
+              aria-label={`Next slide, slide ${next + 1} of ${count}`}
+              className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-inverse-hover"
+            >
+              <ArrowRight aria-hidden="true" className="size-5" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

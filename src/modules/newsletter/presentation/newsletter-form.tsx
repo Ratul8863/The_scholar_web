@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/shared/ui/submit-button";
 import Link from "next/link";
 import { submitNewsletterPreview } from "@/modules/newsletter/presentation/newsletter-action";
 import { cn } from "@/shared/ui/lib/cn";
@@ -36,8 +37,8 @@ export function NewsletterForm({
 }) {
   if (status === "success") {
     return (
-      <div role="status" className="bg-surface-muted px-5 py-5 text-foreground">
-        <p className="font-heading text-lg font-semibold">Thank you</p>
+      <div role="status" className="rounded-lg bg-surface px-6 py-6 text-foreground">
+        <p className="font-display text-2xl text-primary">Thank you</p>
         <p className="mt-1 text-sm text-foreground-muted">{newsletterMessages.success}</p>
       </div>
     );
@@ -49,9 +50,12 @@ export function NewsletterForm({
   return (
     <form action={submitNewsletterPreview}>
       <input type="hidden" name="policyVersion" value={policyVersion} />
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
-          <label htmlFor="newsletter-email" className="sr-only">
+          <label
+            htmlFor="newsletter-email"
+            className="mb-2 block text-[0.9375rem] font-semibold text-primary"
+          >
             Email address
           </label>
           <input
@@ -60,7 +64,7 @@ export function NewsletterForm({
             type="email"
             autoComplete="email"
             inputMode="email"
-            placeholder="Enter your email address"
+            placeholder="name@example.com"
             required
             maxLength={254}
             aria-invalid={emailInvalid ? true : undefined}
@@ -71,12 +75,12 @@ export function NewsletterForm({
             )}
           />
         </div>
-        <button
-          type="submit"
-          className="inline-flex min-h-12 items-center justify-center rounded-sm border border-accent bg-accent px-6 text-sm font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
+        <SubmitButton
+          pendingLabel="Subscribing…"
+          className="inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-7 text-[0.9375rem] font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
         >
           Subscribe
-        </button>
+        </SubmitButton>
       </div>
       {emailInvalid ? (
         <p id="newsletter-email-error" className="mt-2 text-sm font-medium text-danger">
@@ -91,17 +95,14 @@ export function NewsletterForm({
           required
           aria-invalid={consentInvalid ? true : undefined}
           aria-describedby={consentInvalid ? "newsletter-consent-error" : undefined}
-          className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
+          className="mt-0.5 size-5 shrink-0 accent-[var(--primary)]"
         />
-        <label
-          htmlFor="newsletter-consent"
-          className="text-sm leading-relaxed text-foreground-muted"
-        >
+        <label htmlFor="newsletter-consent" className="text-sm leading-relaxed text-foreground">
           I agree to receive updates from The Scholar and have read the{" "}
           <Link
             prefetch={false}
             href="/privacy"
-            className="text-primary underline decoration-accent decoration-2 underline-offset-4"
+            className="text-primary underline underline-offset-4"
           >
             Privacy Policy
           </Link>

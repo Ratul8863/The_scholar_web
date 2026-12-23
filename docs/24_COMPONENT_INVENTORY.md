@@ -8,6 +8,17 @@ Updated on 22 December 2026 to include the Phase 02A component changes.
 
 Components are in `src/shared/ui/`. They follow shadcn/ui conventions: source-owned components, Radix UI primitives for dialogs and labels, `class-variance-authority` variants, `clsx` with `tailwind-merge` through `cn`, and Lucide icons. `components.json` records the shadcn/ui configuration and aliases. Components receive data through props and do not access the database.
 
+
+> **Updated on 23 December 2026.** The premium redesign removed `cards.tsx`, `fixtures.ts` and `advertisement-creative.tsx`; the rows below that name them are historical. Their replacements are:
+>
+> | Component | File |
+> |---|---|
+> | `ScholarshipResult`, `OpportunityResult`, `EventResult`, `LearningResult`, `ArticleResult`, `ListingHeader`, `SectionTabs` | `src/shared/ui/listing.tsx` |
+> | `BookCover` | `src/shared/ui/book-cover.tsx` |
+> | `HomepageAdvertisement`, `RailAdvertisement`, `InlineAdvertisement`, `DetailAdvertisement` | `src/shared/ui/ad-creative.tsx` |
+> | `DetailIntro`, `DetailLayout`, `Requirements`, `Steps`, `RelatedContent` | `src/modules/catalog/presentation/detail-parts.tsx` |
+> | `NotFoundContent` | `src/shared/ui/not-found-content.tsx` |
+
 ## Components
 
 | Requirement | Component | File | Rendering | Notes |

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import {
   filterLabels,
@@ -14,16 +13,16 @@ import {
   CursorPagination,
   FilterFields,
   FilterForm,
-  InlineAdvertisement,
   ListingHeader,
   ListingSearch,
   ListingShell,
   ListingState,
   OpportunityResult,
-  RailAdvertisement,
   ResultsToolbar,
+  SectionTabs,
   withInlineAd,
 } from "@/shared/ui/listing";
+import { InlineAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { ListingFilterDrawer } from "@/shared/ui/listing-filter-drawer";
 import { CardSkeleton } from "@/shared/ui/states";
 import {
@@ -71,7 +70,7 @@ async function OpportunityListing({ searchParams }: { searchParams: Promise<Sear
         title={selectedLabel ?? "Opportunities"}
         description="Explore internships, fellowships, exchange programs, research opportunities and more."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Opportunities" }]}
-        image={previewImages.studentsCollaborating}
+        image={previewImages.travellersWhiteWall}
       >
         <ListingSearch
           id="opportunity-search"
@@ -81,49 +80,25 @@ async function OpportunityListing({ searchParams }: { searchParams: Promise<Sear
           hidden={params}
         />
       </ListingHeader>
-      <Container className="pt-6">
-        <nav aria-label="Opportunity categories">
-          <ul className="flex gap-2 overflow-x-auto pb-2 lg:flex-wrap lg:overflow-visible">
-            <li className="shrink-0">
-              <Link
-                prefetch={false}
-                href="/opportunities"
-                aria-current={selectedCategories.length === 0 ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center px-4 text-sm font-semibold ${
-                  selectedCategories.length === 0
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-surface-muted text-primary hover:bg-border"
-                }`}
-              >
-                All opportunities
-              </Link>
-            </li>
-            {opportunityCategoryLinks.map((category) => {
-              const current = selectedCategories.includes(category.value);
-              return (
-                <li key={category.value} className="shrink-0">
-                  <Link
-                    prefetch={false}
-                    href={`/opportunities?category=${category.value}`}
-                    aria-current={current ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center px-4 text-sm font-semibold ${
-                      current
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-surface-muted text-primary hover:bg-border"
-                    }`}
-                  >
-                    {category.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </Container>
+      <SectionTabs
+        label="Opportunity categories"
+        items={[
+          {
+            label: "All opportunities",
+            href: "/opportunities",
+            current: selectedCategories.length === 0,
+          },
+          ...opportunityCategoryLinks.map((category) => ({
+            label: category.label,
+            href: `/opportunities?category=${category.value}`,
+            current: selectedCategories.includes(category.value),
+          })),
+        ]}
+      />
       <ListingShell
         filters={
           <>
-            <h2 className="mb-4 font-heading text-xl font-bold text-primary">Filters</h2>
+            <h2 className="mb-5 text-xl font-semibold text-primary">Filters</h2>
             <FilterForm
               action="/opportunities"
               clearHref="/opportunities"
@@ -175,13 +150,14 @@ async function OpportunityListing({ searchParams }: { searchParams: Promise<Sear
                 emptyTitle="No opportunities match your search"
               />
             ) : (
-              <div className="border-t border-border">
+              <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2 sm:gap-y-12">
                 {withInlineAd(
                   result.page.items,
                   (item) => (
                     <OpportunityResult key={item.id} item={item} />
                   ),
                   inline ? <InlineAdvertisement advertisement={inline} /> : null,
+                  "sm:col-span-2",
                 )}
               </div>
             )}

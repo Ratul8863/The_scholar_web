@@ -18,49 +18,48 @@ export default function TermsPage() {
           id: "acceptance",
           title: "Use of the website",
           description:
-            "Approved content for this section will describe the terms that apply to use of the website.",
+            "This preview is for private review. The scholarships, organizations, events and advertisers it shows are fictional and must not be relied on.",
         },
         {
           id: "content",
           title: "Information about opportunities",
           description:
-            "Approved content for this section will explain how opportunity information should be checked against official sources.",
+            "Listings are summaries. Before you apply for anything, read the official source and confirm the eligibility rules, funding and deadline there. Details we cannot confirm are shown as unknown.",
         },
         {
           id: "external-links",
           title: "External links",
           description:
-            "Approved content for this section will describe links to external application, registration and learning destinations.",
+            "Application, registration and course buttons lead to other websites. In this preview they open a reserved demonstration address. Outside providers are responsible for their own pages, prices and decisions.",
         },
         {
           id: "learning",
           title: "Learning resources",
           description:
-            "Approved content for this section will describe access to learning resources and e-books.",
+            "Some resources are open to everyone, some belong to outside providers and some are reserved for webinar participants. No files can be downloaded in this preview.",
         },
         {
           id: "intellectual-property",
           title: "Intellectual property",
           description:
-            "Approved content for this section will describe permitted use of website content.",
+            "The Scholar name and logo belong to their owner. Photographs are used under the licences recorded in the project documentation. Terms for reusing articles have not been approved yet.",
         },
         {
           id: "liability",
           title: "Availability and responsibility",
           description:
-            "Approved content for this section will describe availability of the website and limits of responsibility.",
+            "The preview may change or be unavailable at any time. Wording about responsibility for the live service needs legal review and owner approval.",
         },
         {
           id: "changes",
           title: "Changes to these terms",
-          description:
-            "Approved content for this section will explain how changes to the terms are communicated.",
+          description: "Approved terms will be published here with the date they take effect.",
         },
         {
           id: "contact",
           title: "Contact",
           description:
-            "Approved content for this section will include contact details only after they are approved.",
+            "An official contact for questions about these terms will be added once it is approved.",
         },
       ]}
       links={[

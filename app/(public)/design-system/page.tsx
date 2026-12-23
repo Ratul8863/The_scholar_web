@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowRight, Download } from "lucide-react";
 import { getServerEnv } from "@/server/env";
+import { getPublicContentQueries } from "@/server/public-content";
 import { isDesignSystemPreviewAvailable } from "@/shared/design-system-preview";
 import {
   academicLevels,
@@ -20,23 +21,17 @@ import { Badge, CategoryBadge, StatusBadge, type StatusName } from "@/shared/ui/
 import { BrandLogo } from "@/shared/ui/brand-logo";
 import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Button } from "@/shared/ui/button";
-import {
-  ArticleCard,
-  EbookCard,
-  EventCard,
-  OpportunityCard,
-  ScholarshipCard,
-} from "@/shared/ui/cards";
+import { BookCover } from "@/shared/ui/book-cover";
 import { DialogDemo } from "@/shared/ui/dialog-demo";
 import { FilterDrawer, FilterGroup, FilterPanel, Tabs } from "@/shared/ui/filter-controls";
 import { Checkbox, Field, Input, Select, Textarea } from "@/shared/ui/form-controls";
 import {
-  articleFixtures,
-  ebookFixtures,
-  eventFixtures,
-  opportunityFixtures,
-  scholarshipFixtures,
-} from "@/shared/ui/fixtures";
+  ArticleResult,
+  EventResult,
+  LearningResult,
+  OpportunityResult,
+  ScholarshipResult,
+} from "@/shared/ui/listing";
 import { Container, Section, SectionHeading } from "@/shared/ui/layout";
 import { ListingLayout, PageHeader } from "@/shared/ui/page-layouts";
 import { Pagination } from "@/shared/ui/pagination";
@@ -70,7 +65,11 @@ const colors = [
   ["Primary Navy", "bg-navy", "#1F2B5B"],
   ["Brand Gold", "bg-gold", "#F2AA1D"],
   ["Background", "bg-background", "#FFFFFF"],
-  ["Secondary Background", "bg-surface-muted", "#F7F8FC"],
+  ["Warm Ivory", "bg-surface-muted", "#F8F4EC"],
+  ["Sand", "bg-surface-sand", "#EFE8DA"],
+  ["Mist", "bg-surface-mist", "#DFE5F3"],
+  ["Midnight", "bg-surface-midnight", "#121A3C"],
+  ["Secondary Background", "bg-surface-cool", "#F7F8FC"],
   ["Primary Text", "bg-foreground", "#111827"],
   ["Secondary Text", "bg-foreground-muted", "#5B677A"],
   ["Border", "bg-border", "#E2E8F0"],
@@ -89,12 +88,7 @@ function PreviewSection({
   tone?: "white" | "muted";
 }) {
   return (
-    <Section
-      id={id}
-      tone={tone}
-      aria-labelledby={`${id}-heading`}
-      className="border-t border-border"
-    >
+    <Section id={id} tone={tone} aria-labelledby={`${id}-heading`}>
       <Container>
         <SectionHeading id={`${id}-heading`} title={title} />
         <div className="mt-8">{children}</div>
@@ -169,12 +163,26 @@ function FilterFields({ prefix }: { prefix: string }) {
 export default async function DesignSystemPage() {
   await connection();
   if (!isDesignSystemPreviewAvailable(getServerEnv().ENVIRONMENT)) notFound();
+  const { queries } = await getPublicContentQueries();
+  const [scholarshipList, opportunityList, eventList, learningList, articleList] =
+    await Promise.all([
+      queries.listScholarships({ limit: 3 }),
+      queries.listOpportunities({ limit: 3 }),
+      queries.listEvents({ limit: 3 }),
+      queries.listLearning({ limit: 3 }),
+      queries.listArticles({ limit: 3 }),
+    ]);
+  const scholarships = scholarshipList.state === "ok" ? scholarshipList.page.items : [];
+  const opportunities = opportunityList.state === "ok" ? opportunityList.page.items : [];
+  const events = eventList.state === "ok" ? eventList.page.items : [];
+  const learning = learningList.state === "ok" ? learningList.page.items : [];
+  const articles = articleList.state === "ok" ? articleList.page.items : [];
 
   return (
     <>
       <PageHeader
         title="Design system preview"
-        description="Development preview of the Phase 02 design system. All listing examples are synthetic fixtures and are not real scholarships, opportunities, events or resources."
+        description="Internal reference for the interface. Listings, people and organizations are fictional."
         breadcrumbs={[
           { label: messages.common.home, href: "/" },
           { label: "Design system preview" },
@@ -205,10 +213,13 @@ export default async function DesignSystemPage() {
 
       <PreviewSection id="typography" title="Typography" tone="muted">
         <div className="space-y-5">
-          <p className="font-heading text-display font-extrabold text-primary">Display heading</p>
-          <p className="font-heading text-5xl font-bold text-primary">Page heading</p>
-          <p className="font-heading text-4xl font-bold text-primary">Section heading</p>
-          <p className="font-heading text-xl font-bold text-primary">Card title</p>
+          <p className="font-display text-[clamp(3rem,2rem+5vw,6.5rem)] leading-[0.98] text-primary">
+            The world is yours
+          </p>
+          <p className="font-display text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06] text-primary">
+            Section heading in ADLaM Display
+          </p>
+          <p className="text-2xl font-semibold text-primary">Item title in Inter</p>
           <p className="max-w-2xl">
             Body text uses Inter. It should remain readable on mobile screens and support long
             descriptions of scholarships and opportunities.
@@ -314,8 +325,8 @@ export default async function DesignSystemPage() {
         </dl>
       </PreviewSection>
 
-      <section id="listing" aria-labelledby="listing-heading" className="border-t border-border">
-        <Container className="pt-14">
+      <section id="listing" aria-labelledby="listing-heading">
+        <Container className="pt-16">
           <SectionHeading id="listing-heading" title="Listing layout, filters and pagination" />
           <Tabs
             label="Sample event tabs"
@@ -351,43 +362,44 @@ export default async function DesignSystemPage() {
           }
         >
           <div id="scholarship-cards">
-            <h2 className="font-heading text-lg font-bold text-primary">Scholarship cards</h2>
-            {scholarshipFixtures.map((item) => (
-              <ScholarshipCard key={item.title} {...item} />
-            ))}
-          </div>
-          <div id="opportunity-cards" className="mt-10">
-            <h2 className="font-heading text-lg font-bold text-primary">Opportunity cards</h2>
-            {opportunityFixtures.map((item) => (
-              <OpportunityCard key={item.title} {...item} />
+            {scholarships.map((item) => (
+              <ScholarshipResult key={item.id} item={item} />
             ))}
           </div>
         </ListingLayout>
       </section>
 
-      <PreviewSection id="event-cards" title="Event cards" tone="muted">
-        <div className="grid gap-8 md:grid-cols-2">
-          {eventFixtures.map((item) => (
-            <EventCard key={item.title} {...item} />
+      <PreviewSection id="opportunity-cards" title="Opportunity tiles">
+        <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {opportunities.map((item) => (
+            <OpportunityResult key={item.id} item={item} />
           ))}
         </div>
       </PreviewSection>
 
-      <PreviewSection id="article-cards" title="Article cards">
-        <div className="grid gap-8 md:grid-cols-2">
-          {articleFixtures.map((item) => (
-            <div key={item.title} lang={item.title.startsWith("নমুনা") ? "bn" : undefined}>
-              <ArticleCard {...item} />
-            </div>
-          ))}
-        </div>
+      <PreviewSection id="event-cards" title="Event agenda" tone="muted">
+        {events.map((item) => (
+          <EventResult key={item.id} item={item} />
+        ))}
       </PreviewSection>
 
-      <PreviewSection id="ebook-cards" title="E-book cards" tone="muted">
-        <div className="grid gap-8 md:grid-cols-2">
-          {ebookFixtures.map((item) => (
-            <EbookCard key={item.title} {...item} />
+      <PreviewSection id="article-cards" title="Article rows">
+        {articles.map((item) => (
+          <ArticleResult key={item.id} item={item} />
+        ))}
+      </PreviewSection>
+
+      <PreviewSection id="ebook-cards" title="Learning shelf and book covers" tone="muted">
+        <div className="grid grid-cols-2 gap-7 sm:grid-cols-4">
+          {learning.map((item) => (
+            <LearningResult key={item.id} item={item} />
           ))}
+          <BookCover
+            id="cover-example"
+            title="Cover without a listing"
+            author="Example"
+            language="en"
+          />
         </div>
       </PreviewSection>
 

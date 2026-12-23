@@ -1,14 +1,18 @@
+import { detailOpenGraph } from "@/shared/content/open-graph";
+import { SubmitButton } from "@/shared/ui/submit-button";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import {
+  DetailLayout,
   DetailSection,
   Facts,
+  formatDate,
   RelatedContent,
   selectRelated,
-  formatDate,
+  Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import {
   downloadPreview,
@@ -16,10 +20,11 @@ import {
 } from "@/modules/catalog/presentation/demonstration-actions";
 import { learningAccessLabel } from "@/modules/catalog/mock/mapping";
 import { getPublicContentQueries } from "@/server/public-content";
+import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
 import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Field, Input } from "@/shared/ui/form-controls";
 import { Container } from "@/shared/ui/layout";
-import { DetailAdvertisement } from "@/shared/ui/listing";
+import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { advertisementScenario, firstParam, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
 
@@ -38,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: result.record.title,
     description: result.record.summary,
     alternates: { canonical: `/learning/${result.record.slug}` },
+    openGraph: detailOpenGraph(result.record.image),
   };
 }
 
@@ -68,15 +74,21 @@ async function LearningDetail({ params, searchParams }: Props) {
   if (result.state === "redirect") permanentRedirect(`/learning/${result.slug}`);
   if (result.state === "not-found") notFound();
   const record = result.record;
-  const [related, moreLearning, event, advertisement] = await Promise.all([
+  const scenario = mock ? advertisementScenario(query) : "inactive";
+  const [related, moreLearning, event, advertisement, sidebarAdvertisement] = await Promise.all([
     queries.listLearning({
       category: record.category.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       limit: 6,
     }),
     queries.listLearning({ limit: 12 }),
     record.eventSlug ? queries.getEventBySlug(record.eventSlug) : Promise.resolve(null),
-    queries.getAdvertisement("detail-banner", mock ? advertisementScenario(query) : "inactive"),
+    queries.getAdvertisement("detail-banner", scenario),
+    queries.getAdvertisement("right-rail", scenario),
   ]);
+  const external =
+    record.accessType === "External Resource" ||
+    record.type === "Course" ||
+    record.type === "Platform";
   const unlock = firstParam(query.unlock);
   const coupon = unlock ? couponMessages[unlock] : undefined;
   const downloaded = firstParam(query.download) === "demonstration";
@@ -86,7 +98,7 @@ async function LearningDetail({ params, searchParams }: Props) {
   return (
     <>
       <header className="bg-surface-muted">
-        <Container className="py-6 md:py-10">
+        <Container className="py-5 pb-12 md:py-10 md:pb-16">
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
@@ -94,43 +106,46 @@ async function LearningDetail({ params, searchParams }: Props) {
               { label: record.title },
             ]}
           />
-          <div className="mt-3 grid gap-8 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:items-start lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-            {record.image ? (
-              <div
-                className={`relative mx-auto w-full max-w-xs overflow-hidden shadow-[0_18px_40px_rgba(31,43,91,0.16)] md:mx-0 ${
-                  record.type === "E-book" ? "aspect-[2/3]" : "aspect-[4/3]"
-                }`}
-              >
+          <div className="mt-3 grid gap-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-start md:gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
+            {usesBookCover(record.type) || !record.image ? (
+              <BookCover
+                id={record.id}
+                title={record.title}
+                author={record.authorPublisher}
+                language={record.language}
+                className="w-44 sm:w-56 md:w-full"
+              />
+            ) : (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-sand md:aspect-[4/5]">
                 <Image
                   src={record.image.src}
                   alt={record.image.alt}
                   fill
                   priority
-                  sizes="(min-width: 768px) 304px, 80vw"
+                  fetchPriority="high"
+                  quality={60}
+                  sizes="(min-width: 1024px) 384px, (min-width: 768px) 272px, 100vw"
                   className="object-cover"
                 />
               </div>
-            ) : null}
+            )}
             <div className="min-w-0" lang={record.language}>
-              <p className="text-base font-semibold text-foreground-muted">
-                {record.type} · {learningAccessLabel(record)}
-              </p>
-              <h1 className="mt-3 max-w-[20ch] font-display text-[clamp(2.25rem,1.5rem+2.5vw,3.75rem)] leading-[1.04] text-primary">
+              <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,1.5rem+3vw,4.5rem)] leading-[1.02] tracking-[-0.015em] text-primary">
                 {record.title}
               </h1>
               {record.authorPublisher ? (
-                <p className="mt-3 text-foreground-muted">By {record.authorPublisher}</p>
+                <p className="mt-4 text-lg">{record.authorPublisher}</p>
               ) : null}
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-muted">
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground-muted">
                 {record.summary}
               </p>
 
               <section
                 id="access"
                 aria-labelledby="access-heading"
-                className="mt-8 max-w-xl scroll-mt-6 bg-surface p-5 sm:p-6"
+                className="mt-8 max-w-xl scroll-mt-6 rounded-lg bg-surface p-6 sm:p-7"
               >
-                <h2 id="access-heading" className="font-heading text-xl font-bold text-primary">
+                <h2 id="access-heading" className="font-display text-2xl text-primary">
                   Access
                 </h2>
                 {record.accessType === "Public" ? (
@@ -139,12 +154,12 @@ async function LearningDetail({ params, searchParams }: Props) {
                     <p className="text-sm text-foreground-muted">
                       This resource is available for public access.
                     </p>
-                    <button
-                      type="submit"
-                      className="mt-4 inline-flex min-h-12 items-center justify-center bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+                    <SubmitButton
+                      pendingLabel="Preparing…"
+                      className="mt-4 inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
                     >
                       Download resource
-                    </button>
+                    </SubmitButton>
                   </form>
                 ) : null}
                 {record.accessType === "External Resource" ? (
@@ -156,13 +171,10 @@ async function LearningDetail({ params, searchParams }: Props) {
                       href="https://example.com/synthetic-learning-resource"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex min-h-12 items-center justify-center bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+                      className="mt-4 inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
                     >
                       Open external resource
-                      <span className="sr-only">
-                        {" "}
-                        (opens in a new tab; synthetic demonstration address)
-                      </span>
+                      <span className="sr-only"> (opens in a new tab, demonstration address)</span>
                     </a>
                   </div>
                 ) : null}
@@ -173,12 +185,12 @@ async function LearningDetail({ params, searchParams }: Props) {
                       <form action={downloadPreview} className="mt-4">
                         <input type="hidden" name="slug" value={record.slug} />
                         <input type="hidden" name="unlocked" value="yes" />
-                        <button
-                          type="submit"
-                          className="inline-flex min-h-12 items-center justify-center bg-primary px-6 text-sm font-semibold text-primary-foreground"
+                        <SubmitButton
+                          pendingLabel="Preparing…"
+                          className="inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground"
                         >
                           Download e-book
-                        </button>
+                        </SubmitButton>
                       </form>
                     ) : (
                       <form action={unlockEbookPreview} className="mt-4 space-y-4">
@@ -199,23 +211,26 @@ async function LearningDetail({ params, searchParams }: Props) {
                             />
                           )}
                         </Field>
-                        <button
-                          type="submit"
-                          className="inline-flex min-h-12 items-center justify-center bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+                        <SubmitButton
+                          pendingLabel="Checking code…"
+                          className="inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
                         >
                           Unlock e-book
-                        </button>
+                        </SubmitButton>
                       </form>
                     )}
                     {coupon && !coupon.error ? (
-                      <p role="status" className="mt-4 bg-surface-muted px-4 py-3 text-sm">
+                      <p
+                        role="status"
+                        className="mt-4 rounded-sm bg-surface-muted px-4 py-3 text-sm"
+                      >
                         {coupon.text}
                       </p>
                     ) : null}
                   </div>
                 ) : null}
                 {downloaded ? (
-                  <p role="status" className="mt-4 bg-surface-muted px-4 py-3 text-sm">
+                  <p role="status" className="mt-4 rounded-sm bg-surface-muted px-4 py-3 text-sm">
                     Demonstration only. No file download is provided in this preview.
                   </p>
                 ) : null}
@@ -224,64 +239,79 @@ async function LearningDetail({ params, searchParams }: Props) {
           </div>
         </Container>
       </header>
-      <Container className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-14">
-        <div lang={record.language}>
-          <DetailSection id="description" title="Description" language={record.language}>
-            <p>{record.summary}</p>
+      <DetailLayout
+        sidebar={
+          <>
+            <section aria-labelledby="details">
+              <h2 id="details" className="font-display text-2xl text-primary">
+                Details
+              </h2>
+              <div className="mt-3">
+                <Facts
+                  items={[
+                    { label: "Type", value: record.type },
+                    { label: "Access", value: learningAccessLabel(record) },
+                    { label: "Language", value: record.language === "bn" ? "Bangla" : "English" },
+                    ...(external
+                      ? [
+                          { label: "Platform", value: record.platform ?? "Unknown" },
+                          { label: "Cost", value: costLabels[record.cost] },
+                          { label: "Certificate", value: certificateLabels[record.certificate] },
+                        ]
+                      : []),
+                    { label: "Category", value: record.category },
+                    { label: "Published", value: formatDate(record.publishedAt) ?? "Unknown" },
+                  ]}
+                />
+              </div>
+            </section>
+            <RailAdvertisement advertisement={sidebarAdvertisement} context="detail" />
+          </>
+        }
+      >
+        <DetailSection
+          id="description"
+          title={record.language === "bn" ? "পরিচিতি" : "About this resource"}
+          language={record.language}
+        >
+          {(record.overview ?? [record.summary]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </DetailSection>
+        {record.contents ? (
+          <DetailSection
+            id="contents"
+            title={record.language === "bn" ? "যা থাকছে" : "What is inside"}
+            language={record.language}
+          >
+            <Steps items={record.contents} />
+          </DetailSection>
+        ) : null}
+        {event?.state === "found" ? (
+          <DetailSection id="related-event" title="The webinar behind it">
             <p>
-              {record.language === "bn"
-                ? "এই বিষয়বস্তু উন্নয়ন পর্যালোচনার জন্য তৈরি একটি নমুনা।"
-                : "This learning resource is synthetic content prepared for development review."}
+              Participants of{" "}
+              <Link
+                prefetch={false}
+                href={`/events/${event.record.slug}`}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                {event.record.title}
+              </Link>{" "}
+              receive a coupon code for this resource.
             </p>
           </DetailSection>
-          {record.accessType === "External Resource" ||
-          record.type === "Course" ||
-          record.type === "Platform" ? (
-            <DetailSection id="external" title="External course information">
-              <p>Platform: {record.platform ?? "Unknown"}.</p>
-              <p>Cost: {costLabels[record.cost]}.</p>
-              <p>Certificate: {certificateLabels[record.certificate]}.</p>
-            </DetailSection>
-          ) : null}
-          {event?.state === "found" ? (
-            <DetailSection id="related-event" title="Related event">
-              <p>Available for Webinar Participants</p>
-              <p>
-                <Link
-                  prefetch={false}
-                  href={`/events/${event.record.slug}`}
-                  className="font-semibold text-primary underline underline-offset-4"
-                >
-                  {event.record.title}
-                </Link>
-              </p>
-            </DetailSection>
-          ) : null}
-          <DetailAdvertisement advertisement={advertisement} />
-        </div>
-        <aside aria-label="Resource details" className="h-fit bg-surface-muted p-6">
-          <h2 className="font-heading text-xl font-bold text-primary">Details</h2>
-          <div className="mt-3">
-            <Facts
-              items={[
-                { label: "Type", value: record.type },
-                { label: "Category", value: record.category },
-                { label: "Author or publisher", value: record.authorPublisher ?? "Unknown" },
-                { label: "Access", value: learningAccessLabel(record) },
-                { label: "Language", value: record.language === "bn" ? "Bangla" : "English" },
-                { label: "Published", value: formatDate(record.publishedAt) ?? "Unknown" },
-              ]}
-            />
-          </div>
-        </aside>
-      </Container>
+        ) : null}
+        <DetailAdvertisement advertisement={advertisement} />
+      </DetailLayout>
       <RelatedContent
         title="Related resources"
         items={relatedItems.map((item) => ({
           id: item.id,
           href: item.href,
           title: item.title,
-          meta: `${item.type} · ${item.accessLabel}`,
+          meta: `${item.type}. ${item.accessLabel}.`,
+          cover: usesBookCover(item.type) ? { author: item.author } : undefined,
           image: item.image,
           language: item.language,
         }))}

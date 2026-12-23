@@ -17,7 +17,7 @@ export const buttonVariants = cva(
         ghost: "border-transparent bg-transparent text-primary hover:bg-surface-muted",
         inverse:
           "border-foreground-inverse bg-transparent text-foreground-inverse hover:bg-inverse-hover",
-        link: "min-h-0 border-transparent bg-transparent px-0 text-link underline decoration-accent decoration-2 underline-offset-4 hover:decoration-primary",
+        link: "min-h-0 border-transparent bg-transparent px-0 text-link underline decoration-1 underline-offset-4 hover:decoration-2",
         danger: "border-danger bg-danger text-danger-foreground hover:opacity-90",
       },
       size: {

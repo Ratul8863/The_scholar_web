@@ -92,6 +92,9 @@ export type ScholarshipRecord = PublicRecordBase & {
   nationalities: string[];
   ielts: { requirement: IeltsRequirement; minBand?: number };
   eligibility: string;
+  overview?: string[];
+  documents?: string[];
+  process?: string[];
   deadline: PublicDeadline;
   officialUrl: string;
   sourceUrl: string;
@@ -109,6 +112,9 @@ export type OpportunityRecord = PublicRecordBase & {
   fundingType: FundingType;
   benefits?: string;
   eligibility: string;
+  overview?: string[];
+  documents?: string[];
+  process?: string[];
   deadline: PublicDeadline;
   officialUrl: string;
   sourceUrl: string;
@@ -127,6 +133,8 @@ export type EventRecord = PublicRecordBase & {
   format: "ONLINE" | "OFFLINE" | "HYBRID";
   venue?: string;
   organizer: string;
+  overview?: string[];
+  agenda?: string[];
   speakers: { name: string; designation?: string }[];
   registrationDeadline?: string;
   registrationUrl?: string;
@@ -144,6 +152,8 @@ export type LearningRecord = PublicRecordBase & {
   certificate: "YES" | "NO" | "UNKNOWN";
   language: "en" | "bn";
   eventSlug?: string;
+  overview?: string[];
+  contents?: string[];
 };
 
 export type ArticleRecord = PublicRecordBase & {
@@ -205,6 +215,8 @@ export type HeroSlide = {
   subtitle: string;
   desktopImage: PublicImage;
   mobileImage: PublicImage;
+  /** Photographs for the hero composition, in display order. */
+  gallery?: PublicImage[];
   ctaLabel?: string;
   ctaUrl?: string;
   priority: number;
@@ -223,6 +235,8 @@ export type Advertisement = {
   description: string;
   actionLabel: string;
   image?: PublicImage;
+  /** Advertiser colors. They stay separate from The Scholar palette. */
+  theme: { surface: string; ink: string; accent: string };
   enabled: boolean;
   synthetic: true;
 };

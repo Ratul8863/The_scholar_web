@@ -1,26 +1,39 @@
+import { detailOpenGraph } from "@/shared/content/open-graph";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
-import { DetailAdvertisement } from "@/shared/ui/listing";
+import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import {
+  BulletList,
   DetailIntro,
+  DetailLayout,
   DetailSection,
   ExternalAction,
   Facts,
   formatDate,
   RelatedContent,
+  Requirements,
   selectRelated,
+  SourceLink,
+  Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import {
   applicationStatus,
   deadlineLabel,
   statusLabels,
 } from "@/modules/catalog/application/visibility";
+import { fundingLabel } from "@/shared/domain/taxonomy";
 import { countryByIso2 } from "@/modules/taxonomy/mock/taxonomy-data";
 import { getPublicContentQueries } from "@/server/public-content";
 import { Container } from "@/shared/ui/layout";
 import { advertisementScenario, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
+
+const verificationLabels = {
+  VERIFIED: "Verified",
+  NEEDS_REVIEW: "Needs review",
+  UNVERIFIED: "Unverified",
+} as const;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -37,6 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: result.record.title,
     description: result.record.summary,
     alternates: { canonical: `/scholarships/${result.record.slug}` },
+    openGraph: detailOpenGraph(result.record.image),
   };
 }
 
@@ -48,10 +62,12 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
   if (result.state === "not-found") notFound();
   const record = result.record;
   const status = applicationStatus(record.deadline, new Date());
-  const [related, moreScholarships, advertisement] = await Promise.all([
+  const scenario = mock ? advertisementScenario(query) : "inactive";
+  const [related, moreScholarships, advertisement, sidebarAdvertisement] = await Promise.all([
     queries.listScholarships({ country: record.country.iso2, limit: 6 }),
     queries.listScholarships({ limit: 12 }),
-    queries.getAdvertisement("detail-banner", mock ? advertisementScenario(query) : "inactive"),
+    queries.getAdvertisement("detail-banner", scenario),
+    queries.getAdvertisement("right-rail", scenario),
   ]);
   const relatedItems = selectRelated(record.slug, [related, moreScholarships]);
   const ielts =
@@ -62,144 +78,119 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
         : "Unknown";
   const nationality =
     record.nationalities.length === 0
-      ? "No nationality restriction is listed in this synthetic record."
+      ? "No restriction listed"
       : record.nationalities.map((code) => countryByIso2(code)?.name ?? code).join(", ");
 
   return (
     <>
       <DetailIntro
+        variant="split"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Scholarships", href: "/scholarships" },
           { label: record.title },
         ]}
-        label={`${record.organization.name} · ${record.country.name}`}
+        label={`${record.organization.name}, ${record.country.name}`}
         title={record.title}
         summary={record.summary}
         image={record.image}
       />
-      <Container className="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-14">
-        <div className="min-w-0">
-          <DetailSection id="overview" title="Overview">
-            <p>{record.summary}</p>
-            <p>
-              This is a synthetic scholarship record prepared for development review. It does not
-              describe a verified scholarship or an official university partnership.
-            </p>
-          </DetailSection>
-          <DetailSection id="eligibility" title="Eligibility">
-            <p>{record.eligibility}</p>
-          </DetailSection>
-          <DetailSection id="nationality" title="Nationality requirements">
-            <p>{nationality}</p>
-          </DetailSection>
-          <DetailSection id="academic" title="Academic requirements">
-            <p>
-              Academic level: {record.academicLevels.join(", ") || "Unknown"}. Degree type:{" "}
-              {record.degreeTypes.join(", ") || "Unknown"}.
-            </p>
-            <p>
-              Subjects: {record.subjects.map((subject) => subject.name).join(", ") || "Unknown"}.
-            </p>
-          </DetailSection>
-          <DetailSection id="language" title="Language and IELTS requirements">
-            <p>IELTS requirement: {ielts}.</p>
-          </DetailSection>
-          <DetailSection id="funding" title="Funding information">
-            <p>Funding type: {record.fundingType}.</p>
-            <p>Coverage: {record.coverage ?? "Unknown"}.</p>
-            <p>
-              Tuition, living allowance and accommodation details are not provided in this synthetic
-              record.
-            </p>
-          </DetailSection>
-          <DetailSection id="documents" title="Required documents">
-            <p>
-              Document requirements are not specified in this synthetic record. Check the official
-              source for any requirements.
-            </p>
-          </DetailSection>
-          <DetailSection id="process" title="Application process">
-            <p>
-              Applications for this example would be submitted through the official website. This
-              preview does not submit an application.
-            </p>
-          </DetailSection>
-          <DetailSection id="dates" title="Opening date and application deadline">
-            <p>Opening date: {formatDate(record.deadline.opensAt) ?? "Unknown"}.</p>
-            <p>Application deadline: {deadlineLabel(record.deadline)}.</p>
-            <p>Timezone: {record.deadline.timezone}.</p>
-          </DetailSection>
-          <DetailSection id="source" title="Official source and verification">
-            <p>
-              Verification status:{" "}
-              {record.verification.status === "VERIFIED"
-                ? "Verified"
-                : record.verification.status === "NEEDS_REVIEW"
-                  ? "Needs review"
-                  : "Unverified"}
-              .
-            </p>
-            {record.verification.verifiedAt ? (
-              <p>Last verified: {formatDate(record.verification.verifiedAt)}.</p>
-            ) : (
-              <p>Last verified: Unknown.</p>
-            )}
-            <p>
-              <a
-                href={record.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-primary underline underline-offset-4"
-              >
-                Official source
-                <span className="sr-only">
-                  {" "}
-                  (opens in a new tab; synthetic demonstration address)
-                </span>
-              </a>
-            </p>
-          </DetailSection>
-          <DetailAdvertisement advertisement={advertisement} />
-        </div>
-        <aside
-          aria-label="Key facts and application"
-          className="h-fit bg-surface-muted p-6 lg:sticky lg:top-6"
-        >
-          <h2 className="font-heading text-xl font-bold text-primary">Key facts</h2>
-          <div className="mt-3">
-            <Facts
-              items={[
-                { label: "Organization", value: record.organization.name },
-                { label: "Country", value: record.country.name },
-                { label: "Academic level", value: record.academicLevels.join(", ") || "Unknown" },
-                { label: "Degree type", value: record.degreeTypes.join(", ") || "Unknown" },
-                {
-                  label: "Subjects",
-                  value: record.subjects.map((subject) => subject.name).join(", ") || "Unknown",
-                },
-                { label: "Funding", value: record.fundingType },
-                { label: "Status", value: statusLabels[status] },
-                { label: "Deadline", value: deadlineLabel(record.deadline) },
-              ]}
-            />
-          </div>
-          <div className="mt-6">
-            <ExternalAction
-              href={record.officialUrl}
-              label="Apply Through Official Website"
-              disabledMessage={status === "closed" ? "Applications are closed" : undefined}
-            />
-          </div>
-        </aside>
-      </Container>
+      <DetailLayout
+        sidebar={
+          <>
+            <section aria-labelledby="key-facts" className="rounded-lg bg-surface-muted p-6 md:p-7">
+              <h2 id="key-facts" className="font-display text-2xl text-primary">
+                Key facts
+              </h2>
+              <div className="mt-3">
+                <Facts
+                  items={[
+                    { label: "Funding", value: fundingLabel(record.fundingType) },
+                    { label: "Deadline", value: deadlineLabel(record.deadline) },
+                    { label: "Status", value: statusLabels[status] },
+                    { label: "Organization", value: record.organization.name },
+                    { label: "Country", value: record.country.name },
+                    {
+                      label: "Academic level",
+                      value: record.academicLevels.join(", ") || "Unknown",
+                    },
+                    { label: "Degree type", value: record.degreeTypes.join(", ") || "Unknown" },
+                  ]}
+                />
+              </div>
+              <div className="mt-5">
+                <ExternalAction
+                  href={record.officialUrl}
+                  label="Apply Through Official Website"
+                  disabledMessage={status === "closed" ? "Applications are closed" : undefined}
+                />
+              </div>
+            </section>
+            <RailAdvertisement advertisement={sidebarAdvertisement} context="detail" />
+          </>
+        }
+      >
+        <DetailSection id="overview" title="Overview">
+          {(record.overview ?? [record.summary]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </DetailSection>
+        <DetailSection id="eligibility" title="Who can apply">
+          <p>{record.eligibility}</p>
+          <Requirements
+            items={[
+              { label: "Nationality", value: nationality },
+              {
+                label: "Subjects",
+                value: record.subjects.map((subject) => subject.name).join(", ") || "Unknown",
+              },
+              { label: "IELTS", value: ielts },
+            ]}
+          />
+        </DetailSection>
+        <DetailSection id="funding" title="What the funding covers">
+          <p>
+            {record.coverage ??
+              "The coverage is unknown. Ask the organization before you plan a budget."}
+          </p>
+        </DetailSection>
+        <DetailSection id="documents" title="Required documents">
+          {record.documents ? <BulletList items={record.documents} /> : <p>Unknown</p>}
+        </DetailSection>
+        <DetailSection id="process" title="How to apply">
+          {record.process ? <Steps items={record.process} /> : <p>Unknown</p>}
+        </DetailSection>
+        <DetailSection id="dates" title="Dates">
+          <Requirements
+            items={[
+              {
+                label: "Applications open",
+                value: formatDate(record.deadline.opensAt) ?? "Unknown",
+              },
+              { label: "Application deadline", value: deadlineLabel(record.deadline) },
+              { label: "Time zone", value: record.deadline.timezone },
+            ]}
+          />
+        </DetailSection>
+        <DetailSection id="source" title="Source and verification">
+          <p>
+            {verificationLabels[record.verification.status]}. Last verified:{" "}
+            {formatDate(record.verification.verifiedAt) ?? "Unknown"}.
+          </p>
+          <p>
+            Always confirm eligibility, funding and dates with the{" "}
+            <SourceLink href={record.sourceUrl} /> before you apply.
+          </p>
+        </DetailSection>
+        <DetailAdvertisement advertisement={advertisement} />
+      </DetailLayout>
       <RelatedContent
         title="Related scholarships"
         items={relatedItems.map((item) => ({
           id: item.id,
           href: item.href,
           title: item.title,
-          meta: `${item.organization} · ${item.country}`,
+          meta: `${item.organization}, ${item.country}`,
           image: item.image,
         }))}
       />

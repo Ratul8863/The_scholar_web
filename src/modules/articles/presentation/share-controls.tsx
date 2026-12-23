@@ -3,7 +3,7 @@
 import { Check, Link2 } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 
-export function ShareControls({ title }: { title: string }) {
+export function ShareControls({ title, path }: { title: string; path: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [url, setUrl] = useState("");
 
@@ -37,12 +37,12 @@ export function ShareControls({ title }: { title: string }) {
     "inline-flex min-h-11 items-center px-3 text-sm font-semibold text-primary underline underline-offset-4";
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <span className="text-sm font-semibold text-primary">Share this article</span>
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-11 items-center gap-2 border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
       >
         {status === "copied" ? (
           <Check aria-hidden="true" className="size-4" />
@@ -51,7 +51,11 @@ export function ShareControls({ title }: { title: string }) {
         )}
         Copy link
       </button>
-      <a href="mailto:" onClick={(event) => openShare(event, "email")} className={linkClass}>
+      <a
+        href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(path)}`}
+        onClick={(event) => openShare(event, "email")}
+        className={linkClass}
+      >
         Email
       </a>
       <a

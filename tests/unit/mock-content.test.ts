@@ -94,7 +94,7 @@ describe("cursor pagination lookahead", () => {
 
 describe("mock public search", () => {
   it("returns up to three results per content type on the All tab", async () => {
-    const result = await mockPublicContentQueries.searchPublicContent({ q: "sample" });
+    const result = await mockPublicContentQueries.searchPublicContent({ q: "scholarship" });
     expect(result.state).toBe("grouped");
     if (result.state !== "grouped") return;
     expect(result.groups.map((group) => group.type)).toEqual([...searchContentTypes]);
@@ -112,7 +112,7 @@ describe("mock public search", () => {
 
   it("paginates an individual type tab with a cursor", async () => {
     const first = await mockPublicContentQueries.searchPublicContent({
-      q: "sample",
+      q: "scholarship",
       type: "scholarship",
       limit: 2,
     });
@@ -121,7 +121,7 @@ describe("mock public search", () => {
     expect(first.page.items).toHaveLength(2);
     expect(first.page.hasMore).toBe(true);
     const second = await mockPublicContentQueries.searchPublicContent({
-      q: "sample",
+      q: "scholarship",
       type: "scholarship",
       limit: 2,
       cursor: first.page.nextCursor!,

@@ -86,9 +86,7 @@ export function toEventCard(record: EventRecord): EventCardDto {
   const month = new Intl.DateTimeFormat("en-GB", {
     month: "short",
     timeZone: record.timezone,
-  })
-    .format(start)
-    .toUpperCase();
+  }).format(start);
   const date = new Intl.DateTimeFormat("en-GB", {
     weekday: "short",
     day: "numeric",

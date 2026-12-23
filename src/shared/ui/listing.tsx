@@ -1,4 +1,4 @@
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,8 +10,9 @@ import type {
   ScholarshipCardDto,
 } from "@/modules/catalog/application/public-queries";
 import { statusLabels } from "@/modules/catalog/application/visibility";
-import type { Advertisement } from "@/shared/domain/public-content";
 import { Breadcrumb, type BreadcrumbItem } from "@/shared/ui/breadcrumb";
+import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
+import { GetForm } from "@/shared/ui/get-form";
 import { Container } from "@/shared/ui/layout";
 import { cn } from "@/shared/ui/lib/cn";
 import { Pagination } from "@/shared/ui/pagination";
@@ -32,32 +33,76 @@ export function ListingHeader({
   image?: { src: string; alt: string };
 }) {
   return (
-    <header className="bg-surface-muted">
-      <Container
-        className={cn(
-          "grid gap-8 py-8 md:py-12",
-          image && "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end",
-        )}
-      >
-        <div className="min-w-0">
-          <Breadcrumb items={breadcrumbs} />
-          <h1 className="mt-3 max-w-[18ch] font-display text-[clamp(2.5rem,1.6rem+3vw,4.25rem)] leading-[1.02] text-primary">
+    <header className="on-inverse relative bg-surface-inverse text-foreground-inverse">
+      <Container className="relative z-10">
+        <div
+          className={cn(
+            "flex flex-col justify-center py-8 md:py-12 lg:min-h-[26rem]",
+            image && "lg:w-[55%] lg:pr-12",
+          )}
+        >
+          <Breadcrumb items={breadcrumbs} inverse />
+          <h1 className="mt-3 max-w-[14ch] font-display text-[clamp(2.75rem,1.7rem+4.2vw,5.5rem)] leading-[0.98] tracking-[-0.02em]">
             {title}
           </h1>
           {description ? (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground-muted">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground-muted-inverse">
               {description}
             </p>
           ) : null}
           {children ? <div className="mt-7">{children}</div> : null}
         </div>
-        {image ? (
-          <div className="relative hidden aspect-[16/10] overflow-hidden lg:block">
-            <Image src={image.src} alt={image.alt} fill sizes="416px" className="object-cover" />
-          </div>
-        ) : null}
       </Container>
+      {image ? (
+        <div className="relative h-44 overflow-hidden sm:h-60 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            fetchPriority="high"
+            quality={60}
+            sizes="(min-width: 1024px) 42vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
     </header>
+  );
+}
+
+/** Text tabs for categories and views. The current item carries a gold rule as its state. */
+export function SectionTabs({
+  label,
+  items,
+}: {
+  label: string;
+  items: { label: string; href: string; current: boolean }[];
+}) {
+  return (
+    <nav aria-label={label} className="border-b border-border">
+      <Container>
+        <ul className="-mx-4 flex gap-x-7 overflow-x-auto px-4 md:-mx-6 md:px-6">
+          {items.map((item) => (
+            <li key={item.label} className="shrink-0">
+              <Link
+                prefetch={false}
+                href={item.href}
+                aria-current={item.current ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-14 items-center border-b-[3px] text-[0.9375rem] font-medium transition-colors duration-150",
+                  item.current
+                    ? "border-accent text-primary"
+                    : "border-transparent text-foreground-muted hover:text-primary",
+                )}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </nav>
   );
 }
 
@@ -79,11 +124,11 @@ export function ListingSearch({
       role="search"
       action={action}
       method="get"
-      className="flex max-w-xl border border-border-strong bg-surface p-1.5"
+      className="flex max-w-xl rounded-sm border border-border-strong bg-surface p-1.5"
     >
       {hidden
         ? Object.entries(hidden).flatMap(([key, item]) =>
-            item === undefined || key === "q" || key === "cursor"
+            !item || key === "q" || key === "cursor"
               ? []
               : (Array.isArray(item) ? item : [item]).map((entry, index) => (
                   <input key={`${key}-${index}`} type="hidden" name={key} value={entry} />
@@ -104,7 +149,7 @@ export function ListingSearch({
       />
       <button
         type="submit"
-        className="inline-flex min-h-11 items-center justify-center bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+        className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-5 text-[0.9375rem] font-semibold text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
       >
         Search
       </button>
@@ -153,10 +198,10 @@ export function FilterFields({
         const selected = selectedValues(params, definition.name);
         if (definition.type === "date") {
           return (
-            <div key={definition.name} className="border-t border-border py-4">
+            <div key={definition.name} className="border-b border-border pt-1 pb-5 [&+*]:pt-5">
               <label
                 htmlFor={`${idPrefix}-${definition.name}`}
-                className="font-heading text-sm font-bold text-primary"
+                className="text-[0.9375rem] font-semibold text-primary"
               >
                 {definition.label}
               </label>
@@ -165,17 +210,17 @@ export function FilterFields({
                 type="date"
                 name={definition.name}
                 defaultValue={selected[0]}
-                className="mt-2 min-h-11 w-full border border-border-strong bg-surface px-3 text-sm"
+                className="mt-2 min-h-11 w-full rounded-sm border border-border-strong bg-surface px-3 text-[0.9375rem]"
               />
             </div>
           );
         }
         if (definition.type === "select") {
           return (
-            <div key={definition.name} className="border-t border-border py-4">
+            <div key={definition.name} className="border-b border-border pt-1 pb-5 [&+*]:pt-5">
               <label
                 htmlFor={`${idPrefix}-${definition.name}`}
-                className="font-heading text-sm font-bold text-primary"
+                className="text-[0.9375rem] font-semibold text-primary"
               >
                 {definition.label}
               </label>
@@ -183,7 +228,7 @@ export function FilterFields({
                 id={`${idPrefix}-${definition.name}`}
                 name={definition.name}
                 defaultValue={selected[0] ?? ""}
-                className="mt-2 min-h-11 w-full border border-border-strong bg-surface px-3 text-sm"
+                className="mt-2 min-h-11 w-full rounded-sm border border-border-strong bg-surface px-3 text-[0.9375rem]"
               >
                 <option value="">Any</option>
                 {definition.options.map((option) => (
@@ -196,8 +241,8 @@ export function FilterFields({
           );
         }
         return (
-          <fieldset key={definition.name} className="border-t border-border py-4">
-            <legend className="pr-3 font-heading text-sm font-bold text-primary">
+          <fieldset key={definition.name} className="border-b border-border pt-1 pb-5 [&+*]:pt-5">
+            <legend className="pr-3 text-[0.9375rem] font-semibold text-primary">
               {definition.label}
             </legend>
             <div className="mt-2 max-h-56 space-y-0.5 overflow-y-auto">
@@ -241,24 +286,24 @@ export function FilterForm({
   label: string;
 }) {
   return (
-    <form method="get" action={action} aria-label={label}>
+    <GetForm action={action} label={label}>
       {children}
       <div className="mt-5 flex gap-3">
         <button
           type="submit"
-          className="inline-flex min-h-11 flex-1 items-center justify-center bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-sm bg-primary px-3 text-sm whitespace-nowrap font-semibold text-primary-foreground hover:bg-primary-hover"
         >
           Apply filters
         </button>
         <Link
           prefetch={false}
           href={clearHref}
-          className="inline-flex min-h-11 flex-1 items-center justify-center border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
+          className="inline-flex min-h-11 flex-1 items-center justify-center rounded-sm border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
         >
           Clear
         </Link>
       </div>
-    </form>
+    </GetForm>
   );
 }
 
@@ -288,7 +333,7 @@ export function ActiveFilters({
             key={`${item.name}-${item.value}`}
             prefetch={false}
             href={buildHref(path, params, { [item.name]: remaining.length ? remaining : null })}
-            className="inline-flex min-h-10 items-center gap-2 bg-surface-muted px-3 text-sm text-primary hover:bg-border"
+            className="inline-flex min-h-10 items-center gap-2 rounded-sm bg-surface-cool px-3 text-sm text-primary hover:bg-border"
           >
             {item.text}
             <X aria-hidden="true" className="size-3.5" />
@@ -323,11 +368,11 @@ export function ResultsToolbar({
   currentSort?: string;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-foreground-muted" role="status" aria-live="polite">
+    <div className="mb-7 flex flex-col gap-3 sm:min-h-11 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-foreground-muted" role="status" aria-live="polite">
         {count === undefined ? null : (
           <>
-            <span className="font-heading text-lg font-bold text-primary">{count}</span>{" "}
+            <span className="text-lg font-semibold text-primary">{count}</span>{" "}
             {count === 1
               ? noun === "opportunities"
                 ? "opportunity"
@@ -339,7 +384,7 @@ export function ResultsToolbar({
       {sorts ? (
         <form method="get" action={path} className="flex items-center gap-2">
           {Object.entries(params).flatMap(([key, value]) =>
-            value === undefined || key === "sort" || key === "cursor"
+            !value || key === "sort" || key === "cursor"
               ? []
               : (Array.isArray(value) ? value : [value]).map((item, index) => (
                   <input key={`${key}-${index}`} type="hidden" name={key} value={item} />
@@ -352,7 +397,7 @@ export function ResultsToolbar({
             id={`${path}-sort`}
             name="sort"
             defaultValue={currentSort}
-            className="min-h-11 border border-border-strong bg-surface px-3 text-sm"
+            className="min-h-11 min-w-0 flex-1 rounded-sm border border-border-strong bg-surface px-3 text-[0.9375rem]"
           >
             {sorts.map((sort) => (
               <option key={sort.value} value={sort.value}>
@@ -362,7 +407,7 @@ export function ResultsToolbar({
           </select>
           <button
             type="submit"
-            className="min-h-11 border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
+            className="min-h-11 rounded-sm border border-border-strong px-4 text-sm font-semibold text-primary hover:bg-surface-muted"
           >
             Sort
           </button>
@@ -408,7 +453,7 @@ export function ListingState({
     <Link
       prefetch={false}
       href={href}
-      className="inline-flex min-h-11 items-center bg-primary px-5 text-sm font-semibold text-primary-foreground"
+      className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-[0.9375rem] font-semibold text-primary-foreground"
     >
       {label}
     </Link>
@@ -455,6 +500,9 @@ export function ListingState({
   );
 }
 
+const resultLink =
+  "after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4";
+
 function Thumb({
   image,
   className,
@@ -464,31 +512,36 @@ function Thumb({
   className?: string;
   sizes: string;
 }) {
+  if (!image)
+    return (
+      <div
+        className={cn(
+          "flex items-center justify-center rounded-md bg-surface-sand p-2 text-center text-xs text-foreground-muted",
+          className,
+        )}
+      >
+        Image unavailable
+      </div>
+    );
   return (
-    <div className={cn("relative overflow-hidden bg-surface-muted", className)}>
-      {image ? (
-        <Image
-          src={image.src}
-          alt=""
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
-        />
-      ) : (
-        <div className="flex size-full items-center justify-center bg-surface-muted px-3 text-center text-xs text-foreground-muted ring-1 ring-border ring-inset">
-          Image unavailable
-        </div>
-      )}
+    <div className={cn("relative overflow-hidden rounded-md bg-surface-sand", className)}>
+      <Image
+        src={image.src}
+        alt=""
+        fill
+        sizes={sizes}
+        className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none"
+      />
     </div>
   );
 }
 
 function Meta({ items }: { items: { label: string; value: string }[] }) {
   return (
-    <dl className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2 text-sm">
+    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[0.9375rem] sm:flex sm:flex-wrap sm:gap-x-8">
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <dt className="text-xs text-foreground-muted">{item.label}</dt>
+          <dt className="text-sm text-foreground-muted">{item.label}</dt>
           <dd className="font-medium break-words text-foreground">{item.value}</dd>
         </div>
       ))}
@@ -496,28 +549,37 @@ function Meta({ items }: { items: { label: string; value: string }[] }) {
   );
 }
 
+/** Wide rows, because readers compare scholarships fact by fact. */
 export function ScholarshipResult({ item }: { item: ScholarshipCardDto }) {
   return (
-    <article className="group relative grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+    <article className="group relative grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-4 border-b border-border py-7 first:pt-0 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-7">
       <Thumb
         image={item.image}
-        className="aspect-[4/3] w-full self-start"
-        sizes="(min-width: 640px) 176px, 104px"
+        className="aspect-square w-full self-start sm:aspect-[4/5]"
+        sizes="(min-width: 640px) 176px, 88px"
       />
       <div className="min-w-0">
-        <p className="text-sm text-foreground-muted">
-          {item.organization} · {item.country}
+        <p className="text-[0.9375rem] text-foreground-muted">
+          {item.organization}, {item.country}
         </p>
-        <h2 className="mt-1 font-heading text-xl leading-snug font-bold text-primary md:text-2xl">
-          <Link
-            prefetch={false}
-            href={item.href}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
-          >
+        <h2 className="mt-1 text-xl leading-snug font-semibold text-primary md:text-2xl md:leading-snug">
+          <Link prefetch={false} href={item.href} className={resultLink}>
             {item.title}
           </Link>
         </h2>
         <p className="mt-2 hidden text-foreground-muted sm:block">{item.summary}</p>
+        <div className="hidden sm:block">
+          <Meta
+            items={[
+              { label: "Academic level", value: item.academicLevels.join(", ") || "Unknown" },
+              { label: "Funding", value: item.funding },
+              { label: "Deadline", value: item.deadline },
+              { label: "Status", value: statusLabels[item.status] },
+            ]}
+          />
+        </div>
+      </div>
+      <div className="col-span-2 sm:hidden">
         <Meta
           items={[
             { label: "Academic level", value: item.academicLevels.join(", ") || "Unknown" },
@@ -531,38 +593,34 @@ export function ScholarshipResult({ item }: { item: ScholarshipCardDto }) {
   );
 }
 
+/** Photo tiles aligned with subgrid so titles and facts share the same lines. */
 export function OpportunityResult({ item }: { item: OpportunityCardDto }) {
   return (
-    <article className="group relative grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-6 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+    <article className="group relative grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0">
       <Thumb
         image={item.image}
-        className="aspect-[4/3] w-full self-start"
-        sizes="(min-width: 640px) 176px, 104px"
+        className="row-span-2 aspect-[4/5] w-full self-start sm:row-span-1 sm:aspect-[3/2]"
+        sizes="(min-width: 1280px) 420px, (min-width: 640px) 45vw, 112px"
       />
-      <div className="min-w-0">
-        <p className="text-sm font-semibold text-primary">
-          {item.category}
-          <span className="font-normal text-foreground-muted"> · {item.location}</span>
+      <div className="min-w-0 sm:pt-4">
+        <p className="text-sm text-foreground-muted">
+          {item.category}, {item.location}
         </p>
-        <h2 className="mt-1 font-heading text-xl leading-snug font-bold text-primary md:text-2xl">
-          <Link
-            prefetch={false}
-            href={item.href}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
-          >
+        <h2 className="mt-1 text-lg leading-snug font-semibold text-primary sm:text-xl sm:leading-snug">
+          <Link prefetch={false} href={item.href} className={resultLink}>
             {item.title}
           </Link>
         </h2>
-        <p className="mt-1 text-sm text-foreground-muted">{item.organization}</p>
-        <Meta
-          items={[
-            { label: "Academic level", value: item.levels.join(", ") || "Unknown" },
-            { label: "Funding", value: item.funding },
-            { label: "Deadline", value: item.deadline },
-            { label: "Status", value: statusLabels[item.status] },
-          ]}
-        />
+        <p className="mt-1 text-[0.9375rem]">{item.organization}</p>
       </div>
+      <p className="mt-2 text-sm text-foreground-muted sm:mt-3 sm:text-[0.9375rem]">
+        {[
+          item.funding === "Unknown" ? "Funding unknown" : item.funding,
+          ...(statusLabels[item.status] === item.deadline ? [] : [statusLabels[item.status]]),
+          `Deadline: ${item.deadline}`,
+        ].join(". ")}
+        .
+      </p>
     </article>
   );
 }
@@ -576,228 +634,98 @@ const eventStatusLabels: Record<EventCardDto["status"], string> = {
   cancelled: "Cancelled",
 };
 
+/** Agenda rows led by the date. */
 export function EventResult({ item }: { item: EventCardDto }) {
   return (
-    <article className="group relative grid grid-cols-[4rem_minmax(0,1fr)] gap-4 border-b border-border py-6 md:grid-cols-[5rem_minmax(0,1fr)_14rem] md:gap-6">
-      <time
-        dateTime={item.startsAt}
-        className="flex h-[4.5rem] flex-col items-center justify-center bg-surface-inverse text-foreground-inverse"
-      >
-        <span className="text-xs font-semibold text-accent">{item.month}</span>
-        <span className="font-heading text-2xl font-bold">{item.day}</span>
+    <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-border py-8 first:pt-0 md:grid-cols-[6rem_minmax(0,1fr)_12rem] md:gap-x-7">
+      <time dateTime={item.startsAt} className="text-primary">
+        <span className="block font-display text-[3rem] leading-[0.9] md:text-[4.25rem]">
+          {Number(item.day)}
+        </span>
+        <span className="mt-2 block text-[0.9375rem]">{item.month}</span>
       </time>
       <div className="min-w-0">
-        <p className="text-sm text-foreground-muted">
-          <span className="font-semibold text-primary">{item.category}</span> · {item.format}
-          {item.status === "cancelled" ? (
-            <span className="ml-2 font-semibold text-danger">Cancelled</span>
-          ) : null}
+        <p className="text-[0.9375rem] text-foreground-muted">
+          {item.category}, {item.format.toLowerCase()}
         </p>
-        <h2 className="mt-1 font-heading text-xl leading-snug font-bold text-primary md:text-2xl">
-          <Link
-            prefetch={false}
-            href={item.href}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
-          >
+        <h2 className="mt-1 text-xl leading-snug font-semibold text-primary md:text-2xl md:leading-snug">
+          <Link prefetch={false} href={item.href} className={resultLink}>
             {item.title}
           </Link>
         </h2>
         <p className="mt-2 text-foreground-muted">{item.summary}</p>
-        <p className="mt-3 text-sm text-foreground">{item.dateTimeLabel}</p>
-        <p className="mt-1 text-sm text-foreground-muted">
+        <p className="mt-3 text-[0.9375rem] text-foreground">{item.dateTimeLabel}</p>
+        <p
+          className={cn(
+            "mt-1 text-[0.9375rem]",
+            item.status === "cancelled" ? "font-semibold text-danger" : "text-foreground-muted",
+          )}
+        >
           {eventStatusLabels[item.status]}
-          {item.registrationDeadline ? ` · Registration closes ${item.registrationDeadline}` : ""}
+          {item.registrationDeadline ? `, closes ${item.registrationDeadline}` : ""}
         </p>
       </div>
-      <Thumb image={item.image} className="hidden aspect-[16/10] md:block" sizes="224px" />
+      <Thumb image={item.image} className="hidden aspect-[4/3] self-start md:block" sizes="192px" />
     </article>
   );
 }
 
+/** A shelf: written resources use typographic covers, courses use photography. */
 export function LearningResult({ item }: { item: LearningCardDto }) {
   return (
-    <article className="group relative flex h-full flex-col">
-      <Thumb
-        image={item.image}
-        className="aspect-[4/3] w-full"
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-      />
-      <div className="flex flex-1 flex-col pt-4">
-        <p className="text-sm text-foreground-muted">
-          <span className="font-semibold text-primary">{item.type}</span> · {item.accessLabel}
-        </p>
-        <h2
-          lang={item.language}
-          className="mt-1 font-heading text-xl leading-snug font-bold text-primary"
-        >
-          <Link
-            prefetch={false}
-            href={item.href}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
-          >
-            {item.title}
-          </Link>
-        </h2>
-        {item.author ? <p className="mt-1 text-sm text-foreground-muted">{item.author}</p> : null}
-        <p lang={item.language} className="mt-2 line-clamp-3 text-sm text-foreground-muted">
-          {item.summary}
-        </p>
-        <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-primary">
-          View resource <ArrowUpRight aria-hidden="true" className="size-4" />
-        </span>
-      </div>
+    <article className="group relative flex flex-col">
+      {usesBookCover(item.type) || !item.image ? (
+        <BookCover id={item.id} title={item.title} author={item.author} language={item.language} />
+      ) : (
+        <Thumb
+          image={item.image}
+          className="aspect-[2/3] w-full"
+          sizes="(min-width: 1280px) 260px, (min-width: 640px) 28vw, 45vw"
+        />
+      )}
+      <h2
+        lang={item.language}
+        className="mt-4 text-[1.0625rem] leading-snug font-semibold text-primary"
+      >
+        <Link prefetch={false} href={item.href} className={resultLink}>
+          {item.title}
+        </Link>
+      </h2>
+      {item.author ? <p className="mt-1 text-[0.9375rem]">{item.author}</p> : null}
+      <p className="mt-1 text-sm text-foreground-muted">
+        {item.type}. {item.accessLabel}.
+      </p>
     </article>
   );
 }
 
+/** Magazine rows with the text first and the photograph at the end. */
 export function ArticleResult({ item }: { item: ArticleCardDto }) {
   return (
-    <article className="group relative grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-t border-border py-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-7">
-      <Thumb
-        image={item.image}
-        className="aspect-[4/3] w-full self-start"
-        sizes="(min-width: 640px) 224px, 96px"
-      />
+    <article className="group relative grid grid-cols-[minmax(0,1fr)_6.5rem] gap-x-5 border-b border-border py-7 first:pt-0 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-x-10">
       <div className="min-w-0">
-        <p className="text-sm text-foreground-muted">
-          <span className="font-semibold text-primary">{item.category}</span> ·{" "}
-          <time dateTime={item.publishedAt}>{item.dateLabel}</time>
+        <p className="text-[0.9375rem] text-foreground-muted">
+          {item.category}, <time dateTime={item.publishedAt}>{item.dateLabel}</time>
         </p>
         <h2
           lang={item.language}
-          className="mt-1 font-heading text-xl leading-snug font-bold text-primary md:text-2xl"
+          className="mt-1 text-xl leading-snug font-semibold text-primary md:text-2xl md:leading-snug"
         >
-          <Link
-            prefetch={false}
-            href={item.href}
-            className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4"
-          >
+          <Link prefetch={false} href={item.href} className={resultLink}>
             {item.title}
           </Link>
         </h2>
         <p lang={item.language} className="mt-2 text-foreground-muted">
           {item.summary}
         </p>
-        <p className="mt-2 text-sm text-foreground-muted">By {item.author}</p>
+        <p className="mt-3 text-[0.9375rem]">{item.author}</p>
       </div>
+      <Thumb
+        image={item.image}
+        className="aspect-square w-full self-start sm:aspect-[4/3]"
+        sizes="(min-width: 640px) 224px, 104px"
+      />
     </article>
-  );
-}
-
-export function RailAdvertisement({ advertisement }: { advertisement: Advertisement | null }) {
-  if (!advertisement) return null;
-  return (
-    <aside
-      aria-label="Advertisement, right rail"
-      data-placement="right-rail"
-      className="on-inverse sticky top-6 hidden overflow-hidden bg-surface-inverse xl:block"
-    >
-      <div className="relative">
-        {advertisement.image ? (
-          <div className="relative aspect-[4/3]">
-            <Image
-              src={advertisement.image.src}
-              alt=""
-              fill
-              sizes="240px"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
-        <div className="px-5 pt-5 pb-6 text-foreground-inverse">
-          <p className="text-xs font-semibold text-foreground-muted-inverse">Advertisement</p>
-          <p className="mt-3 text-xs text-foreground-muted-inverse">
-            {advertisement.advertiser} · Synthetic creative
-          </p>
-          <p className="mt-2 font-heading text-xl leading-snug font-bold">
-            {advertisement.headline}
-          </p>
-          <p className="mt-2 text-sm text-foreground-muted-inverse">{advertisement.description}</p>
-          <span
-            aria-disabled="true"
-            className="mt-5 inline-flex min-h-11 items-center bg-accent px-4 text-sm font-semibold text-accent-foreground"
-          >
-            {advertisement.actionLabel}
-          </span>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-export function InlineAdvertisement({ advertisement }: { advertisement: Advertisement | null }) {
-  if (!advertisement) return null;
-  return (
-    <aside
-      aria-label="Advertisement, inline"
-      data-placement="inline-mobile"
-      className="on-inverse relative my-6 overflow-hidden bg-surface-inverse"
-    >
-      <div className="grid grid-cols-[minmax(0,1fr)] text-foreground-inverse sm:grid-cols-[minmax(0,1fr)_11rem]">
-        <div className="px-5 py-5">
-          <p className="text-xs font-semibold text-foreground-muted-inverse">Advertisement</p>
-          <p className="text-xs text-foreground-muted-inverse">
-            {advertisement.advertiser} · Synthetic creative
-          </p>
-          <p className="mt-1 font-heading text-lg font-bold">{advertisement.headline}</p>
-          <p className="mt-1 text-sm text-foreground-muted-inverse">{advertisement.description}</p>
-        </div>
-        {advertisement.image ? (
-          <div className="relative hidden min-h-32 sm:block">
-            <Image
-              src={advertisement.image.src}
-              alt=""
-              fill
-              sizes="176px"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
-      </div>
-    </aside>
-  );
-}
-
-export function DetailAdvertisement({ advertisement }: { advertisement: Advertisement | null }) {
-  if (!advertisement) return null;
-  return (
-    <aside
-      aria-label="Advertisement, detail page"
-      data-placement="detail-banner"
-      className="on-inverse relative my-12 overflow-hidden bg-surface-inverse"
-    >
-      <div className="grid text-foreground-inverse md:grid-cols-[minmax(0,1fr)_14rem]">
-        <div className="flex flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div>
-            <p className="text-xs font-semibold text-foreground-muted-inverse">Advertisement</p>
-            <p className="text-xs text-foreground-muted-inverse">
-              {advertisement.advertiser} · Synthetic creative
-            </p>
-            <p className="mt-1 font-heading text-xl font-bold">{advertisement.headline}</p>
-            <p className="mt-1 text-sm text-foreground-muted-inverse">
-              {advertisement.description}
-            </p>
-          </div>
-          <span
-            aria-disabled="true"
-            className="inline-flex min-h-11 w-fit items-center border border-foreground-inverse/40 px-5 text-sm font-semibold"
-          >
-            {advertisement.actionLabel}
-          </span>
-        </div>
-        {advertisement.image ? (
-          <div className="relative hidden min-h-36 md:block">
-            <Image
-              src={advertisement.image.src}
-              alt=""
-              fill
-              sizes="224px"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
-      </div>
-    </aside>
   );
 }
 
@@ -813,10 +741,10 @@ export function ListingShell({
   children: ReactNode;
 }) {
   return (
-    <Container className="py-8 md:py-12">
+    <Container className="py-10 md:py-14">
       <div
         className={cn(
-          "grid gap-8 lg:gap-10",
+          "grid gap-8 lg:gap-12",
           filters && rail
             ? "lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_15rem]"
             : filters
@@ -845,13 +773,14 @@ export function withInlineAd<T>(
   items: T[],
   render: (item: T, index: number) => ReactNode,
   ad: ReactNode,
+  className?: string,
 ) {
   const position = items.length > 6 ? 6 : items.length;
   return items.flatMap((item, index) => {
     const nodes = [render(item, index)];
     if (ad && index + 1 === position) {
       nodes.push(
-        <div key="inline-advertisement" className="xl:hidden">
+        <div key="inline-advertisement" className={cn("xl:hidden", className)}>
           {ad}
         </div>,
       );
