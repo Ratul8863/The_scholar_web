@@ -53,6 +53,16 @@ export function deadlineLabel(deadline: PublicDeadline): string {
   return dateFormatter.format(new Date(deadline.deadlineAt));
 }
 
+/** Whole days until a deadline, for records that are closing soon. */
+export function daysLeftLabel(deadlineAt: string | undefined, now: Date): string | undefined {
+  if (!deadlineAt) return undefined;
+  const remaining = Date.parse(deadlineAt) - now.getTime();
+  if (!(remaining >= 0)) return undefined;
+  const days = Math.floor(remaining / DAY);
+  if (days === 0) return "Less than a day left";
+  return days === 1 ? "1 day left" : `${days} days left`;
+}
+
 export const statusLabels: Record<ApplicationStatus, string> = {
   open: "Open",
   "closing-soon": "Closing soon",

@@ -59,7 +59,8 @@ Some browser checks ran in full on the preceding redesign build, `ahmohf55LTXW2g
 | Event registration | Simulated | Success and failure states |
 | E-book coupon and download | Simulated | Unlocked, invalid, expired, inactive, exhausted, wrong book and empty states |
 | Newsletter and contact forms | Simulated | Validation, success and failure states; nothing is sent or stored |
-| Globe | Complete as static SVG | Category filters and 14-country accessible list. The interactive 3D enhancement permitted by P02B-06 was not added |
+| Globe | Complete as interactive SVG | Turns to the selected country and can be dragged. Category filters, named markers and a 14-country accessible list. No WebGL or globe library was added |
+| Homepage opportunities | Complete, mock | Magazine layout with six opportunities. Checked in Chromium at 1440, 1024, 768 and 390 px |
 | Advertisements | Complete, mock | Homepage primary and secondary, listing rail, mobile inline, detail banner and detail sidebar placements; inactive placements leave no space |
 | Mobile navigation and filter drawers | Complete | Keyboard focus is contained and returned on close |
 | Operation without JavaScript | Complete | Content, GET filters, search and form submissions work |
@@ -164,7 +165,7 @@ The preview notice was placed after the footer for full-page captures. On the si
 - Lab LCP, as reported in section 6.
 - Owner approval is pending for the preview photographs. They can be downloaded by direct URL in every environment.
 - Privacy and Terms text, official contact details, social links, and the mission and vision copy are pending.
-- The globe is a static SVG. The optional interactive version was not added.
+- The globe is an SVG drawing that turns. A WebGL version was not added.
 - Without JavaScript, the mobile menu does not open, LinkedIn sharing lacks the article address, and empty filter values stay in the address. The footer provides the same destinations as the menu.
 - The error boundary was not triggered in a browser test.
 - The Vercel deployment was not checked for this report and predates the final build.

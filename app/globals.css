@@ -335,6 +335,8 @@
   }
 
   [data-rail-active] [data-rail-track] {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
     overflow: visible !important;
     scroll-snap-type: none !important;
     will-change: transform;

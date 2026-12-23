@@ -218,7 +218,9 @@ The owner approved GSAP with ScrollTrigger and Lenis on 23 December 2026. This r
 - The engine is `src/shared/ui/motion/engine.ts`. It loads on the first pointer, touch, key or scroll input, so it does not compete with the first page load.
 - `data-reveal` ("text", "photo" or "group") plays one entrance. Content already on screen is never hidden.
 - `data-parallax` moves the homepage hero photographs at different speeds.
-- `data-rail` turns the homepage categories sideways while the page scrolls, on large screens with a mouse. Elsewhere the row is swiped.
+- `data-rail` turns the homepage categories sideways while the page scrolls, on large screens with a mouse. Elsewhere the row is swiped. The browser scrollbar is hidden; `RailControls` adds previous and next buttons from 768px, and a gold line shows the position.
+- `ScrollRow` holds tabs and other sideways rows. It replaces the browser scrollbar with edge fades, adds arrows for a mouse, and keeps the current item in view.
+- The homepage opportunities are a magazine spread: photographs of different sizes and two text entries on large screens, and one large photograph above a thumbnail list on smaller ones.
 - Lenis smooths wheel scrolling with a mouse or trackpad. Touch scrolling stays native.
 - With reduced motion requested, none of this loads.
 - CSS still handles color transitions, the 3% photo scale on hover, menus, dialogs and skeletons.

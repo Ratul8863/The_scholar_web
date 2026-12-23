@@ -18,6 +18,7 @@ import { cn } from "@/shared/ui/lib/cn";
 import { Pagination } from "@/shared/ui/pagination";
 import { buildHref, type SearchParams } from "@/shared/ui/query-params";
 import { EmptyState, ErrorState } from "@/shared/ui/states";
+import { ScrollRow } from "@/shared/ui/scroll-row";
 
 export function ListingHeader({
   title,
@@ -82,7 +83,11 @@ export function SectionTabs({
   return (
     <nav aria-label={label} className="border-b border-border">
       <Container>
-        <ul className="-mx-4 flex gap-x-7 overflow-x-auto px-4 md:-mx-6 md:px-6">
+        <ScrollRow
+          current={items.find((item) => item.current)?.label}
+          className="-mx-4 md:mx-0"
+          listClassName="gap-x-7 px-4 md:px-0"
+        >
           {items.map((item) => (
             <li key={item.label} className="shrink-0">
               <Link
@@ -100,7 +105,7 @@ export function SectionTabs({
               </Link>
             </li>
           ))}
-        </ul>
+        </ScrollRow>
       </Container>
     </nav>
   );

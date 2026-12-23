@@ -12,6 +12,7 @@ import {
   DrawerContent,
 } from "@/shared/ui/dialog";
 import { cn } from "@/shared/ui/lib/cn";
+import { ScrollRow } from "@/shared/ui/scroll-row";
 
 export function FilterGroup({
   title,
@@ -122,7 +123,11 @@ export function Tabs({
 }) {
   return (
     <nav aria-label={label} className="border-b border-border">
-      <ul className="-mb-px flex gap-1 overflow-x-auto">
+      <ScrollRow
+        current={items.find((item) => item.current)?.label}
+        className="-mb-px"
+        listClassName="gap-1"
+      >
         {items.map((item) => (
           <li key={item.href}>
             <a
@@ -139,7 +144,7 @@ export function Tabs({
             </a>
           </li>
         ))}
-      </ul>
+      </ScrollRow>
     </nav>
   );
 }

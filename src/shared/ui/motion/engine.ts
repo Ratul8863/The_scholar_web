@@ -111,10 +111,8 @@ export function createMotionEngine(): MotionEngine {
   function rail(section: HTMLElement) {
     const row = section.querySelector<HTMLElement>("[data-rail-track]");
     if (!row) return;
-    const media = gsap.matchMedia();
-    media.add("(min-width: 1024px) and (min-height: 640px) and (hover: hover)", () => {
-      // Activating changes the page height, so it only happens before the reader arrives.
-      if (section.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+    // Activating changes the page height, so it only happens while the section is out of the way.
+    const activate = () => {
       row.scrollLeft = 0;
       section.dataset.railActive = "";
       const distance = () => Math.max(0, row.scrollWidth - row.clientWidth);
@@ -146,9 +144,30 @@ export function createMotionEngine(): MotionEngine {
       return () => {
         row.removeEventListener("focusin", onFocus);
         ScrollTrigger.removeEventListener("refreshInit", size);
+        tween.scrollTrigger?.kill();
+        tween.kill();
         delete section.dataset.railActive;
         section.style.removeProperty("--rail-distance");
         gsap.set(row, { clearProps: "transform" });
+      };
+    };
+    const media = gsap.matchMedia();
+    media.add("(min-width: 1024px) and (min-height: 640px) and (hover: hover)", () => {
+      if (section.getBoundingClientRect().top >= window.innerHeight * 0.5) return activate();
+      // The reader is already here or further down. Until the section is below the screen again,
+      // it stays an ordinary sideways scroller with its buttons.
+      let deactivate: (() => void) | undefined;
+      const waiting = new IntersectionObserver(([entry]) => {
+        if (!entry || entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight)
+          return;
+        waiting.disconnect();
+        deactivate = activate();
+        ScrollTrigger.refresh();
+      });
+      waiting.observe(section);
+      return () => {
+        waiting.disconnect();
+        deactivate?.();
       };
     });
     cleanups.set(section, () => media.revert());

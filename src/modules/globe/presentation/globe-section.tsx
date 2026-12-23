@@ -1,8 +1,11 @@
-import Link from "next/link";
+import { GlobeExplorer, GlobeFilterLink } from "@/modules/globe/presentation/globe-explorer";
+import { landPath, viewFor } from "@/modules/globe/presentation/globe-projection";
 import { landPoints } from "@/modules/globe/presentation/land-rings";
 import type { GlobeCountry, GlobeResponse } from "@/shared/domain/public-content";
+import { researchOpportunityLabel, slugForLabel } from "@/shared/domain/query-slugs";
 import { Container, SectionHeading } from "@/shared/ui/layout";
 import { cn } from "@/shared/ui/lib/cn";
+import { ScrollRow } from "@/shared/ui/scroll-row";
 
 const filters = [
   { value: "ALL", label: "All" },
@@ -23,187 +26,26 @@ function globeHref(params: Params, changes: { country?: string | undefined; glob
   }
   const globe = changes.globe ?? params.globe;
   if (globe && globe !== "ALL") search.set("globe", globe);
-  const country = "country" in changes ? changes.country : params.country;
-  if (country) search.set("country", country);
+  if (changes.country) search.set("country", changes.country);
   const query = search.toString();
   return `${query ? `/?${query}` : "/"}#globe`;
 }
 
-function listingLinks(country: GlobeCountry, filter: string) {
-  const code = country.iso2;
-  const links: { label: string; href: string }[] = [];
-  const has = (name: string) => country.categories.includes(name);
-  if (filter === "ALL" || filter === "scholarships") {
-    if (has("Scholarships")) {
-      links.push({
-        label: `Scholarships in ${country.name}`,
-        href: `/scholarships?country=${code}`,
-      });
+/** One listing link for each category the country has. The event listing has no country filter. */
+function listingLinks(country: GlobeCountry) {
+  return country.categories.map((category) => {
+    if (category === "Scholarships") {
+      return { label: category, href: `/scholarships?country=${country.iso2}` };
     }
-  }
-  if (filter === "events") {
-    links.push({ label: "View events", href: "/events" });
-  } else if (filter !== "scholarships") {
-    const category =
-      filter === "internships"
-        ? "internships"
-        : filter === "fellowships"
-          ? "fellowships"
-          : filter === "research"
-            ? "research-grants"
-            : undefined;
-    const opportunityCategories = country.categories.filter(
-      (name) => name !== "Scholarships" && name !== "Events",
-    );
-    if (opportunityCategories.length > 0 || filter === "other") {
-      links.push({
-        label: `Opportunities in ${country.name}`,
-        href: `/opportunities?country=${code}${category ? `&category=${category}` : ""}`,
-      });
-    }
-    if (filter === "ALL" && has("Events")) {
-      links.push({ label: "View events", href: "/events" });
-    }
-  }
-  if (links.length === 0) {
-    links.push({ label: `Scholarships in ${country.name}`, href: `/scholarships?country=${code}` });
-  }
-  return links;
-}
-
-const RADIUS = 170;
-const CENTER = 200;
-const VIEW_LNG = 30;
-const VIEW_LAT = 22;
-const toRad = (degrees: number) => (degrees * Math.PI) / 180;
-
-function project(lat: number, lng: number) {
-  const phi = toRad(lat);
-  const lambda = toRad(lng - VIEW_LNG);
-  const phi0 = toRad(VIEW_LAT);
-  const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lambda);
-  const x = CENTER + RADIUS * Math.cos(phi) * Math.sin(lambda);
-  const y =
-    CENTER -
-    RADIUS * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lambda));
-  return { x, y, visible: cosC >= 0 };
-}
-
-function landDots() {
-  let d = "";
-  for (const [lng, lat] of landPoints) {
-    const point = project(lat, lng);
-    if (!point.visible) continue;
-    d += `M${point.x.toFixed(1)} ${point.y.toFixed(1)}h0.01 `;
-  }
-  return d;
-}
-
-function GlobeGraphic({
-  countries,
-  selected,
-}: {
-  countries: GlobeCountry[];
-  selected: string | undefined;
-}) {
-  const origin = countries.find((country) => country.iso2 === "BD");
-  const originPoint = origin ? project(origin.lat, origin.lng) : null;
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 400"
-      className="mx-auto h-auto w-full max-w-[42rem] lg:-ml-10 lg:w-[calc(100%+2.5rem)]"
-      focusable="false"
-    >
-      <defs>
-        <radialGradient id="globe-sphere" cx="36%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#46579a" />
-          <stop offset="55%" stopColor="#26356d" />
-          <stop offset="100%" stopColor="#10183a" />
-        </radialGradient>
-        <radialGradient id="globe-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="72%" stopColor="#f2aa1d" stopOpacity="0" />
-          <stop offset="88%" stopColor="#f2aa1d" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#f2aa1d" stopOpacity="0" />
-        </radialGradient>
-        <clipPath id="globe-clip">
-          <circle cx={CENTER} cy={CENTER} r={RADIUS} />
-        </clipPath>
-      </defs>
-      <circle cx={CENTER} cy={CENTER} r={RADIUS + 28} fill="url(#globe-halo)" />
-      <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="url(#globe-sphere)" />
-      <g
-        clipPath="url(#globe-clip)"
-        fill="none"
-        stroke="#aeb9dc"
-        strokeOpacity="0.16"
-        strokeWidth="0.8"
-      >
-        <ellipse cx={CENTER} cy={CENTER} rx={RADIUS * 0.33} ry={RADIUS} />
-        <ellipse cx={CENTER} cy={CENTER} rx={RADIUS * 0.68} ry={RADIUS} />
-        <ellipse cx={CENTER} cy={CENTER} rx={RADIUS} ry={RADIUS * 0.33} />
-        <ellipse cx={CENTER} cy={CENTER - 55} rx={RADIUS * 0.95} ry={RADIUS * 0.25} />
-        <ellipse cx={CENTER} cy={CENTER + 55} rx={RADIUS * 0.95} ry={RADIUS * 0.25} />
-        <path d={`M${CENTER - RADIUS} ${CENTER}H${CENTER + RADIUS}`} />
-      </g>
-      <path
-        d={landDots()}
-        fill="none"
-        stroke="#d7def2"
-        strokeOpacity="0.72"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {originPoint?.visible
-        ? countries
-            .filter((country) => country.iso2 !== "BD")
-            .map((country) => {
-              const point = project(country.lat, country.lng);
-              if (!point.visible) return null;
-              const mx = (originPoint.x + point.x) / 2;
-              const my =
-                (originPoint.y + point.y) / 2 -
-                Math.hypot(point.x - originPoint.x, point.y - originPoint.y) * 0.22;
-              return (
-                <path
-                  key={`arc-${country.iso2}`}
-                  d={`M${originPoint.x.toFixed(1)} ${originPoint.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`}
-                  fill="none"
-                  stroke="#f2aa1d"
-                  strokeOpacity={selected && selected !== country.iso2 ? 0.25 : 0.7}
-                  strokeWidth={selected === country.iso2 ? 1.8 : 1}
-                />
-              );
-            })
-        : null}
-      {countries.map((country) => {
-        const point = project(country.lat, country.lng);
-        if (!point.visible) return null;
-        const active = selected === country.iso2 || country.iso2 === "BD";
-        return (
-          <g key={country.iso2}>
-            {active ? (
-              <circle cx={point.x} cy={point.y} r="10" fill="#f2aa1d" fillOpacity="0.25" />
-            ) : null}
-            <circle
-              cx={point.x}
-              cy={point.y}
-              r={country.iso2 === "BD" ? 5.5 : 4}
-              fill={active ? "#f2aa1d" : "#ffffff"}
-              stroke="#1f2b5b"
-              strokeWidth="1"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
+    if (category === "Events") return { label: "Browse all events", href: "/events" };
+    const slug = category === researchOpportunityLabel ? "research-grants" : slugForLabel(category);
+    return { label: category, href: `/opportunities?country=${country.iso2}&category=${slug}` };
+  });
 }
 
 /**
- * Globe section with a static map illustration and an accessible country list.
- * Country selection and filters use links, so they work without client JavaScript.
- * A three-dimensional enhancement from ADR-14 is not part of this build.
+ * Country discovery. The server renders the first view, the filters and the country list as links,
+ * so the section works without client JavaScript. GlobeExplorer adds turning and instant selection.
  */
 export function GlobeSection({
   globe,
@@ -216,10 +58,12 @@ export function GlobeSection({
   selectedIso2: string | undefined;
   params: Params;
 }) {
+  const origin = globe.countries.find((country) => country.iso2 === "BD");
   const selected =
     globe.countries.find((country) => country.iso2 === selectedIso2?.toUpperCase()) ??
-    globe.countries.find((country) => country.iso2 === "BD") ??
+    origin ??
     globe.countries[0];
+  const view = selected ? viewFor(selected, origin) : { lng: 90, lat: 14 };
 
   return (
     <section
@@ -228,125 +72,50 @@ export function GlobeSection({
       className="on-inverse scroll-mt-6 overflow-hidden bg-surface-midnight py-16 text-foreground-inverse md:py-24"
     >
       <Container>
-        <div className="">
-          <SectionHeading
-            id="globe-heading"
-            inverse
-            title="Discover opportunities around the globe"
-            description="Explore scholarships, programs and events by country."
-            className="md:flex-col md:items-start"
-          />
-          <nav aria-label="Globe category filters" className="mt-8">
-            <ul className="-mx-4 flex gap-x-6 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-              {filters.map((item) => {
-                const current = item.value === filter;
-                return (
-                  <li key={item.value} className="shrink-0">
-                    <Link
-                      prefetch={false}
-                      href={globeHref(params, { globe: item.value, country: undefined })}
-                      aria-current={current ? "true" : undefined}
-                      className={cn(
-                        "inline-flex min-h-11 items-center text-[0.9375rem] font-medium decoration-2 underline-offset-8 transition-colors duration-150",
-                        current
-                          ? "text-accent underline"
-                          : "text-foreground-muted-inverse hover:text-foreground-inverse",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-          <div>
-            <GlobeGraphic countries={globe.countries} selected={selected?.iso2} />
-            <p className="mx-auto mt-2 max-w-sm text-center text-xs text-foreground-muted-inverse">
-              Markers show countries with preview listings.
-            </p>
-          </div>
-          <div>
-            {selected ? (
-              <div
-                className="rounded-lg bg-surface-inverse px-6 py-6 sm:px-8 sm:py-7"
-                aria-live="polite"
-              >
-                <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-6">
-                  <p className="font-display text-[2.5rem] leading-tight text-foreground-inverse">
-                    {selected.name}
-                  </p>
-                  <p className="text-foreground-inverse">
-                    <span className="text-2xl font-semibold text-accent">{selected.count}</span>{" "}
-                    active {selected.count === 1 ? "opportunity" : "opportunities"} in this preview
-                  </p>
-                </div>
-                {selected.categories.length > 0 ? (
-                  <p className="mt-1 text-sm text-foreground-muted-inverse">
-                    {selected.categories.join(", ")}
-                  </p>
-                ) : null}
-                <ul className="mt-3 flex flex-wrap gap-x-6">
-                  {listingLinks(selected, filter).map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        prefetch={false}
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-foreground-inverse underline underline-offset-[6px]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <p className="rounded-lg bg-surface-inverse px-6 py-5 text-foreground-muted-inverse">
-                No countries have matching opportunities for this selection.
-              </p>
-            )}
-
-            <h3 className="mt-8 text-lg font-semibold text-foreground-inverse">Countries</h3>
-            {globe.countries.length === 0 ? (
-              <p className="mt-3 text-foreground-muted-inverse">
-                No countries are available for this category.
-              </p>
-            ) : (
-              <ul className="mt-2 grid grid-cols-2 gap-x-4 sm:gap-x-8">
-                {globe.countries.map((country) => {
-                  const current = selected?.iso2 === country.iso2;
-                  return (
-                    <li key={country.iso2}>
-                      <Link
-                        prefetch={false}
-                        href={globeHref(params, { country: country.iso2 })}
-                        aria-current={current ? "true" : undefined}
-                        className={cn(
-                          "flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 text-[0.9375rem] transition-colors duration-150",
-                          current
-                            ? "bg-inverse-hover font-semibold text-foreground-inverse"
-                            : "text-foreground-muted-inverse hover:bg-inverse-hover hover:text-foreground-inverse",
-                        )}
-                      >
-                        <span>{country.name}</span>
-                        <span className={current ? "text-accent" : "text-foreground-muted-inverse"}>
-                          {country.count}
-                          <span className="sr-only">
-                            {" "}
-                            active {country.count === 1 ? "opportunity" : "opportunities"}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-        </div>
+        <SectionHeading
+          id="globe-heading"
+          inverse
+          title="Discover opportunities around the globe"
+          description="Choose a country to see what is open there."
+          className="md:flex-col md:items-start"
+        />
+        <nav aria-label="Globe category filters" className="mt-8">
+          <ScrollRow
+            current={filter}
+            className="-mx-4 md:mx-0"
+            listClassName="gap-x-6 px-4 md:flex-wrap md:px-0"
+          >
+            {filters.map((item) => {
+              const current = item.value === filter;
+              return (
+                <li key={item.value} className="shrink-0">
+                  <GlobeFilterLink
+                    href={globeHref(params, { globe: item.value })}
+                    aria-current={current ? "true" : undefined}
+                    className={cn(
+                      "inline-flex min-h-11 items-center text-base font-medium decoration-2 underline-offset-8 transition-colors duration-150",
+                      current
+                        ? "text-accent underline"
+                        : "text-foreground-muted-inverse hover:text-foreground-inverse",
+                    )}
+                  >
+                    {item.label}
+                  </GlobeFilterLink>
+                </li>
+              );
+            })}
+          </ScrollRow>
+        </nav>
+        <GlobeExplorer
+          countries={globe.countries.map((country) => ({
+            ...country,
+            href: globeHref(params, { country: country.iso2 }),
+            links: listingLinks(country),
+          }))}
+          initialIso2={selected?.iso2}
+          initialView={view}
+          initialLand={landPath(landPoints, view)}
+        />
       </Container>
     </section>
   );

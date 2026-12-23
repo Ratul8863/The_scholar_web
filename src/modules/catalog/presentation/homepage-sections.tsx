@@ -8,6 +8,7 @@ import type {
   OpportunityCardDto,
   ScholarshipCardDto,
 } from "@/modules/catalog/application/public-queries";
+import { daysLeftLabel } from "@/modules/catalog/application/visibility";
 import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
 import { discoveryDestinations, learningCategoryDestinations } from "@/shared/domain/query-slugs";
 import {
@@ -17,8 +18,10 @@ import {
 } from "@/shared/domain/taxonomy";
 import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
 import { Container, Section, SectionHeading } from "@/shared/ui/layout";
+import { RailControls } from "@/shared/ui/motion/rail-controls";
 import { SectionLink } from "@/shared/ui/section-link";
 import { cn } from "@/shared/ui/lib/cn";
+import { ScrollRow } from "@/shared/ui/scroll-row";
 
 type DiscoveryCategory = (typeof discoveryCategories)[number];
 
@@ -139,20 +142,23 @@ export function DiscoverySection() {
             >
               Find the right opportunity for you
             </h2>
-            <p className="mt-5 max-w-sm text-lg text-foreground-muted lg:mb-1">
-              Start with the kind of experience you are looking for, then narrow it by country,
-              level and funding.
-            </p>
+            <div className="mt-5 max-w-sm lg:mt-0">
+              <p className="text-lg text-foreground-muted">
+                Start with the kind of experience you are looking for, then narrow it by country,
+                level and funding.
+              </p>
+              <RailControls label="Browse categories" className="mt-5 hidden md:flex" />
+            </div>
           </div>
           <nav aria-label="Explore by category" className="mt-9 lg:mt-10">
             <ul
               data-rail-track=""
-              className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6 lg:mx-0 lg:gap-6 lg:px-0 lg:pb-12"
+              className="mx-[calc(50%-50vw)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[calc(50vw-50%)] pb-6 [scrollbar-width:none] lg:snap-none lg:gap-6 lg:pb-14"
             >
               {railCategories.map((item) => (
                 <li
                   key={item.category}
-                  className="w-[72vw] max-w-72 shrink-0 snap-center lg:w-[22rem] lg:max-w-none lg:snap-start"
+                  className="w-[72vw] max-w-72 shrink-0 snap-center lg:w-[22rem] lg:max-w-none"
                 >
                   <Link
                     prefetch={false}
@@ -192,6 +198,9 @@ export function DiscoverySection() {
                 </li>
               ))}
             </ul>
+            <div aria-hidden="true" className="h-0.5 overflow-hidden rounded-full bg-primary/15">
+              <div data-rail-progress="" className="h-full origin-left scale-x-[0.3] bg-accent" />
+            </div>
           </nav>
         </Container>
       </div>
@@ -199,87 +208,133 @@ export function DiscoverySection() {
   );
 }
 
+/** Keeps faces in view when upright photographs are cropped. */
+const opportunityCrop: Record<string, string> = {
+  [previewImages.studentStaircase.src]: "object-[50%_18%]",
+  [previewImages.speakerOnStage.src]: "object-[50%_15%]",
+  [previewImages.laboratorySamples.src]: "object-top",
+};
+
+function OpportunityMeta({ item }: { item: OpportunityCardDto }) {
+  const daysLeft =
+    item.status === "closing-soon" ? daysLeftLabel(item.deadlineAt, new Date()) : undefined;
+  return (
+    <>
+      {item.category}, {item.location}.{" "}
+      {item.funding === "Unknown" ? "Funding unknown" : item.funding}.{" "}
+      <span className="lg:block">
+        {item.deadline === "Rolling" ? "Rolling applications." : `Closes ${item.deadline}.`}
+        {daysLeft ? <span className="font-semibold text-primary"> {daysLeft}.</span> : null}
+      </span>
+    </>
+  );
+}
+
+/** Small screens show a thumbnail beside the text. Large screens use the given photograph shape. */
+function OpportunityEntry({
+  item,
+  photoClassName,
+  className,
+}: {
+  item: OpportunityCardDto;
+  /** Leave out to show text only on large screens. */
+  photoClassName?: string;
+  className?: string;
+}) {
+  return (
+    <article
+      className={cn(
+        "group relative grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-4 lg:block",
+        !photoClassName && "lg:border-t lg:border-primary lg:pt-4",
+        className,
+      )}
+    >
+      <Photo
+        image={item.image}
+        sizes="(min-width: 1024px) 38vw, 104px"
+        className={cn("aspect-[4/5]", photoClassName ? cn("lg:mb-4", photoClassName) : "lg:hidden")}
+        position={item.image ? opportunityCrop[item.image.src] : undefined}
+      />
+      <div className="col-start-2 min-w-0">
+        <h3 className="font-display text-[1.375rem] leading-[1.14] font-normal text-primary xl:text-[1.625rem]">
+          <Link prefetch={false} href={item.href} className={cardLink}>
+            {item.title}
+          </Link>
+        </h3>
+        <p className="mt-2 text-[0.9375rem] text-foreground-muted xl:text-base">
+          <OpportunityMeta item={item} />
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** A magazine spread: photographs of different sizes, with two entries set as text. */
 export function FeaturedOpportunities({ items }: { items: OpportunityCardDto[] }) {
-  const [lead, second, ...rest] = items;
+  const [lead, second, third, fourth, ...rest] = items;
   if (!lead) return null;
   return (
     <Section aria-labelledby="opportunities-heading">
       <Container>
-        <SectionHeading
-          id="opportunities-heading"
-          title="Opportunities beyond the classroom"
-          action={<SectionLink href="/opportunities">View all opportunities</SectionLink>}
-        />
-        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          <article className="group relative">
+        <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-10">
+          <div className="lg:col-span-5 lg:col-start-8 lg:pl-6">
+            <h2
+              id="opportunities-heading"
+              className="text-[clamp(2.25rem,1.5rem+2.6vw,4rem)] leading-[1.04] tracking-[-0.01em] text-primary"
+            >
+              Opportunities beyond the classroom
+            </h2>
+            <div className="mt-4">
+              <SectionLink href="/opportunities">View all opportunities</SectionLink>
+            </div>
+          </div>
+          <article className="group relative lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <Photo
               image={lead.image}
-              sizes="(min-width: 1760px) 820px, (min-width: 1024px) 54vw, 100vw"
-              className="aspect-[4/3]"
+              sizes="(min-width: 1760px) 940px, (min-width: 1024px) 57vw, 100vw"
+              className="aspect-[3/2]"
+              position={(lead.image && opportunityCrop[lead.image.src]) ?? "object-[50%_60%]"}
             />
-            <p className="mt-6 text-[0.9375rem] text-foreground-muted">
-              {lead.category}, {lead.location}
-            </p>
-            <h3 className="mt-1 font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)] leading-[1.08] font-normal text-primary">
+            <h3 className="mt-5 max-w-[24ch] font-display text-[clamp(1.75rem,1.2rem+1.6vw,2.625rem)] leading-[1.08] font-normal text-primary">
               <Link prefetch={false} href={lead.href} className={cardLink}>
                 {lead.title}
               </Link>
             </h3>
-            <p className="mt-3 max-w-xl text-lg text-foreground-muted">{lead.summary}</p>
-            <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-3 text-[0.9375rem]">
-              <div>
-                <dt className="text-foreground-muted">Organization</dt>
-                <dd className="font-semibold">{lead.organization}</dd>
-              </div>
-              <div>
-                <dt className="text-foreground-muted">Funding</dt>
-                <dd className="font-semibold">{fundingLabel(lead.funding)}</dd>
-              </div>
-              <div>
-                <dt className="text-foreground-muted">Deadline</dt>
-                <dd className="font-semibold">{lead.deadline}</dd>
-              </div>
-            </dl>
+            <p className="mt-3 max-w-xl text-lg">{lead.summary}</p>
+            <p className="mt-2 text-foreground-muted">
+              <OpportunityMeta item={lead} />
+            </p>
           </article>
-          <div>
-            {second ? (
-              <article className="group relative grid grid-cols-[minmax(0,1fr)_7.5rem] gap-5 rounded-lg bg-surface-muted p-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:p-6">
-                <div className="min-w-0">
-                  <p className="text-sm text-foreground-muted">
-                    {second.category}, {second.location}
-                  </p>
-                  <h3 className="mt-1 text-xl leading-snug font-semibold text-primary sm:text-2xl sm:leading-snug">
-                    <Link prefetch={false} href={second.href} className={cardLink}>
-                      {second.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-[0.9375rem]">{second.organization}</p>
-                  <p className="mt-3 text-[0.9375rem] text-foreground-muted">
-                    {fundingLabel(second.funding)}. Closes {second.deadline}.
-                  </p>
-                </div>
-                <Photo image={second.image} sizes="176px" className="min-h-36 rounded-md" />
-              </article>
-            ) : null}
-            <ul data-reveal="group" className="mt-6 divide-y divide-border">
+          {second ? (
+            <OpportunityEntry
+              item={second}
+              photoClassName="lg:aspect-[4/5] lg:w-[72%]"
+              className="lg:col-span-5 lg:col-start-8 lg:pl-6"
+            />
+          ) : null}
+        </div>
+        <div className="mt-8 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-x-6">
+          {third ? (
+            <OpportunityEntry
+              item={third}
+              photoClassName="lg:aspect-[6/7]"
+              className="lg:col-span-3"
+            />
+          ) : null}
+          {fourth ? (
+            <OpportunityEntry
+              item={fourth}
+              photoClassName="lg:aspect-[7/4]"
+              className="lg:col-span-5 lg:pt-14"
+            />
+          ) : null}
+          {rest.length > 0 ? (
+            <div className="grid content-start gap-8 lg:col-span-4 lg:pl-6">
               {rest.map((item) => (
-                <li key={item.id} className="group relative py-5">
-                  <h3 className="text-lg leading-snug font-semibold text-primary">
-                    <Link prefetch={false} href={item.href} className={cardLink}>
-                      {item.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-[0.9375rem]">
-                    {item.organization}, {item.location}
-                  </p>
-                  <p className="mt-1 text-sm text-foreground-muted">
-                    {item.funding === "Unknown" ? "Funding unknown" : item.funding}. Deadline:{" "}
-                    {item.deadline}.
-                  </p>
-                </li>
+                <OpportunityEntry key={item.id} item={item} />
               ))}
-            </ul>
-          </div>
+            </div>
+          ) : null}
         </div>
       </Container>
     </Section>
@@ -454,7 +509,10 @@ export function FreeLearningSection({ items }: { items: LearningCardDto[] }) {
             description="E-books, guides, courses and study materials you can use at your own pace."
           />
           {items.length > 0 ? (
-            <ul className="-mx-4 mt-10 flex gap-5 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+            <ScrollRow
+              className="-mx-4 mt-10 md:-mx-6 lg:mx-0"
+              listClassName="gap-5 px-4 md:px-6 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0"
+            >
               {items.map((item) => (
                 <li key={item.id} className="group relative w-36 shrink-0 sm:w-44 lg:w-auto">
                   {usesBookCover(item.type) || !item.image ? (
@@ -488,7 +546,7 @@ export function FreeLearningSection({ items }: { items: LearningCardDto[] }) {
                   <p className="mt-1 text-sm text-foreground-muted-inverse">{item.type}</p>
                 </li>
               ))}
-            </ul>
+            </ScrollRow>
           ) : null}
           <nav aria-label="Free learning resources" className="mt-10 lg:mt-14">
             <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
