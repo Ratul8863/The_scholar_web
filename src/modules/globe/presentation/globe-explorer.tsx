@@ -399,7 +399,9 @@ export function GlobeExplorer({
           </>
         ) : null}
 
-        <p className="mt-8 text-sm text-foreground-muted-inverse">Details for the country you chose</p>
+        <p className="mt-8 text-sm text-foreground-muted-inverse">
+          Details for the country you chose
+        </p>
         {selected ? (
           <div
             data-globe-panel=""

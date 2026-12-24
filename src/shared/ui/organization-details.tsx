@@ -41,7 +41,9 @@ export function OrganizationDetails({
           </li>
         ))}
       </ul>
-      <p className={cn("mt-2", inverse ? "text-foreground-muted-inverse" : "text-foreground-muted")}>
+      <p
+        className={cn("mt-2", inverse ? "text-foreground-muted-inverse" : "text-foreground-muted")}
+      >
         ESTD {organization.established}
       </p>
     </div>

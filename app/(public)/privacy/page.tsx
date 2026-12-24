@@ -59,8 +59,7 @@ export default function PrivacyPage() {
         {
           id: "contact",
           title: "Contact",
-          description:
-            "For privacy questions, write to thescholarbd@gmail.com.",
+          description: "For privacy questions, write to thescholarbd@gmail.com.",
         },
       ]}
       links={[

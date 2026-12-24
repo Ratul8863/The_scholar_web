@@ -58,8 +58,7 @@ export default function TermsPage() {
         {
           id: "contact",
           title: "Contact",
-          description:
-            "For questions about these terms, write to thescholarbd@gmail.com.",
+          description: "For questions about these terms, write to thescholarbd@gmail.com.",
         },
       ]}
       links={[
