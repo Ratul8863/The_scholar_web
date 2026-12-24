@@ -3,7 +3,7 @@ import { landPath, viewFor } from "@/modules/globe/presentation/globe-projection
 import { landPoints } from "@/modules/globe/presentation/land-rings";
 import type { GlobeCountry, GlobeResponse } from "@/shared/domain/public-content";
 import { researchOpportunityLabel, slugForLabel } from "@/shared/domain/query-slugs";
-import { Container, SectionHeading } from "@/shared/ui/layout";
+import { Container, SectionHeading, TitleMark } from "@/shared/ui/layout";
 import { cn } from "@/shared/ui/lib/cn";
 import { ScrollRow } from "@/shared/ui/scroll-row";
 
@@ -75,9 +75,14 @@ export function GlobeSection({
         <SectionHeading
           id="globe-heading"
           inverse
-          title="Discover opportunities around the globe"
+          title={
+            <>
+              Discover opportunities around the <TitleMark>globe</TitleMark>
+            </>
+          }
           description="Choose a country to see what is open there."
           className="md:flex-col md:items-start"
+          contentClassName="max-w-none lg:[&_h2]:whitespace-nowrap"
         />
         <nav aria-label="Globe category filters" className="mt-8">
           <ScrollRow

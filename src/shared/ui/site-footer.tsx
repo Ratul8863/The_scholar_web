@@ -5,6 +5,7 @@ import { messages } from "@/shared/content/messages";
 import { discoveryDestinations } from "@/shared/domain/query-slugs";
 import { discoveryCategories } from "@/shared/domain/taxonomy";
 import { BrandLogo } from "@/shared/ui/brand-logo";
+import { OrganizationDetails } from "@/shared/ui/organization-details";
 
 const exploreLinks = [
   { label: "Scholarships", href: "/scholarships" },
@@ -53,10 +54,6 @@ function FooterLinks({
   );
 }
 
-/**
- * Social links and contact details are omitted until approved values are supplied.
- * They become editable settings in a later phase.
- */
 async function CopyrightYear() {
   "use cache";
   cacheLife("days");
@@ -91,6 +88,7 @@ export function SiteFooter() {
         <div className="mt-14 grid gap-12 border-t border-border-inverse pt-10 md:mt-20 md:pt-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
             <BrandLogo surface="dark" />
+            <OrganizationDetails inverse className="mt-6" />
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
             <FooterLinks title={messages.footer.explore} links={exploreLinks} />

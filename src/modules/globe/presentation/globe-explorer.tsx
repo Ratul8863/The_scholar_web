@@ -224,7 +224,7 @@ export function GlobeExplorer({
     origin && selected && origin.iso2 !== selected.iso2 ? routePath(origin, selected, view) : "";
 
   return (
-    <div className="mt-8 grid items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+    <div className="mt-8 grid items-start gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <div
           ref={stage}
@@ -342,46 +342,9 @@ export function GlobeExplorer({
       </div>
 
       <div>
-        {selected ? (
-          <div
-            data-globe-panel=""
-            aria-live="polite"
-            className="rounded-lg bg-surface-inverse px-6 py-6 sm:px-8 sm:py-7 lg:min-h-[16.5rem]"
-          >
-            <h3 className="font-display text-[2.25rem] leading-tight font-normal text-foreground-inverse sm:text-[2.75rem]">
-              {selected.name}
-            </h3>
-            <p className="mt-1 text-lg text-foreground-inverse">
-              <span className="font-semibold text-accent">{selected.count}</span> active{" "}
-              {opportunities(selected.count)}
-            </p>
-            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
-              {selected.links.map((link) => (
-                <li key={link.href} className="border-t border-border-inverse">
-                  <Link
-                    prefetch={false}
-                    href={link.href}
-                    className="group flex min-h-12 items-center justify-between gap-3 font-semibold text-foreground-inverse hover:text-accent"
-                  >
-                    {link.label}
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="size-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <p className="rounded-lg bg-surface-inverse px-6 py-5 text-foreground-muted-inverse">
-            No countries have matching opportunities for this selection.
-          </p>
-        )}
-
         {countries.length > 0 ? (
           <>
-            <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 className="text-lg font-semibold text-foreground-inverse">Choose a country</h3>
               <p className="text-sm text-foreground-muted-inverse">
                 Number of active opportunities
@@ -435,6 +398,44 @@ export function GlobeExplorer({
             </ul>
           </>
         ) : null}
+
+        <p className="mt-8 text-sm text-foreground-muted-inverse">Details for the country you chose</p>
+        {selected ? (
+          <div
+            data-globe-panel=""
+            aria-live="polite"
+            className="mt-3 rounded-lg bg-surface-inverse px-6 py-6 sm:px-8 sm:py-7"
+          >
+            <h3 className="font-display text-[2.25rem] leading-tight font-normal text-foreground-inverse sm:text-[2.75rem]">
+              {selected.name}
+            </h3>
+            <p className="mt-1 text-lg text-foreground-inverse">
+              <span className="font-semibold text-accent">{selected.count}</span> active{" "}
+              {opportunities(selected.count)}
+            </p>
+            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
+              {selected.links.map((link) => (
+                <li key={link.href} className="border-t border-border-inverse">
+                  <Link
+                    prefetch={false}
+                    href={link.href}
+                    className="group flex min-h-12 items-center justify-between gap-3 font-semibold text-foreground-inverse hover:text-accent"
+                  >
+                    {link.label}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p className="mt-3 rounded-lg bg-surface-inverse px-6 py-5 text-foreground-muted-inverse">
+            No countries have matching opportunities for this selection.
+          </p>
+        )}
       </div>
     </div>
   );

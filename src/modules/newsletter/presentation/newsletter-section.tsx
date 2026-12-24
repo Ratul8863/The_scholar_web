@@ -2,7 +2,7 @@ import {
   NewsletterForm,
   type NewsletterStatus,
 } from "@/modules/newsletter/presentation/newsletter-form";
-import { Container } from "@/shared/ui/layout";
+import { Container, TitleMark } from "@/shared/ui/layout";
 
 export function NewsletterSection({
   policyVersion,
@@ -23,7 +23,7 @@ export function NewsletterSection({
             id="newsletter-heading"
             className="max-w-[14ch] text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06] text-primary"
           >
-            Stay updated with new opportunities
+            Stay updated with new <TitleMark>opportunities</TitleMark>
           </h2>
           <p className="mt-4 max-w-md text-lg text-foreground">
             Updates about scholarships, events and learning resources.

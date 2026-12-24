@@ -17,7 +17,7 @@ import {
   type discoveryCategories,
 } from "@/shared/domain/taxonomy";
 import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
-import { Container, Section, SectionHeading } from "@/shared/ui/layout";
+import { Container, Section, SectionHeading, TitleMark } from "@/shared/ui/layout";
 import { RailControls } from "@/shared/ui/motion/rail-controls";
 import { SectionLink } from "@/shared/ui/section-link";
 import { cn } from "@/shared/ui/lib/cn";
@@ -230,14 +230,13 @@ function OpportunityMeta({ item }: { item: OpportunityCardDto }) {
   );
 }
 
-/** Small screens show a thumbnail beside the text. Large screens use the given photograph shape. */
+/** Small screens show a thumbnail beside the text. Large screens use one 3:2 photograph. */
 function OpportunityEntry({
   item,
   photoClassName,
   className,
 }: {
   item: OpportunityCardDto;
-  /** Leave out to show text only on large screens. */
   photoClassName?: string;
   className?: string;
 }) {
@@ -245,14 +244,13 @@ function OpportunityEntry({
     <article
       className={cn(
         "group relative grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-4 lg:block",
-        !photoClassName && "lg:border-t lg:border-primary lg:pt-4",
         className,
       )}
     >
       <Photo
         image={item.image}
-        sizes="(min-width: 1024px) 38vw, 104px"
-        className={cn("aspect-[4/5]", photoClassName ? cn("lg:mb-4", photoClassName) : "lg:hidden")}
+        sizes="(min-width: 1024px) 22vw, 104px"
+        className={cn("aspect-[4/5] lg:mb-4 lg:aspect-[3/2]", photoClassName)}
         position={item.image ? opportunityCrop[item.image.src] : undefined}
       />
       <div className="col-start-2 min-w-0">
@@ -269,20 +267,20 @@ function OpportunityEntry({
   );
 }
 
-/** A magazine spread: photographs of different sizes, with two entries set as text. */
+/** The first photograph is larger. Every photograph uses the same 3:2 frame. */
 export function FeaturedOpportunities({ items }: { items: OpportunityCardDto[] }) {
-  const [lead, second, third, fourth, ...rest] = items;
+  const [lead, second, ...rest] = items;
   if (!lead) return null;
   return (
     <Section aria-labelledby="opportunities-heading">
       <Container>
-        <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-10">
+        <div className="grid gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-8">
           <div className="lg:col-span-5 lg:col-start-8 lg:pl-6">
             <h2
               id="opportunities-heading"
-              className="text-[clamp(2.25rem,1.5rem+2.6vw,4rem)] leading-[1.04] tracking-[-0.01em] text-primary"
+              className="text-[clamp(2.5rem,1.45rem+3.2vw,4.5rem)] leading-[1.02] tracking-[-0.01em] text-primary"
             >
-              Opportunities beyond the classroom
+              <TitleMark>Opportunities</TitleMark> beyond the classroom
             </h2>
             <div className="mt-4">
               <SectionLink href="/opportunities">View all opportunities</SectionLink>
@@ -308,34 +306,18 @@ export function FeaturedOpportunities({ items }: { items: OpportunityCardDto[] }
           {second ? (
             <OpportunityEntry
               item={second}
-              photoClassName="lg:aspect-[4/5] lg:w-[72%]"
+              photoClassName="lg:w-[78%]"
               className="lg:col-span-5 lg:col-start-8 lg:pl-6"
             />
           ) : null}
         </div>
-        <div className="mt-8 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-x-6">
-          {third ? (
-            <OpportunityEntry
-              item={third}
-              photoClassName="lg:aspect-[6/7]"
-              className="lg:col-span-3"
-            />
-          ) : null}
-          {fourth ? (
-            <OpportunityEntry
-              item={fourth}
-              photoClassName="lg:aspect-[7/4]"
-              className="lg:col-span-5 lg:pt-14"
-            />
-          ) : null}
-          {rest.length > 0 ? (
-            <div className="grid content-start gap-8 lg:col-span-4 lg:pl-6">
-              {rest.map((item) => (
-                <OpportunityEntry key={item.id} item={item} />
-              ))}
-            </div>
-          ) : null}
-        </div>
+        {rest.length > 0 ? (
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-x-6">
+            {rest.map((item) => (
+              <OpportunityEntry key={item.id} item={item} />
+            ))}
+          </div>
+        ) : null}
       </Container>
     </Section>
   );
@@ -360,7 +342,11 @@ export function UpcomingEvents({ items }: { items: EventCardDto[] }) {
       <Container>
         <SectionHeading
           id="events-heading"
-          title="Join events and learning sessions"
+          title={
+            <>
+              Join <TitleMark>events</TitleMark> and learning sessions
+            </>
+          }
           action={<SectionLink href="/events">View all events</SectionLink>}
         />
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -445,7 +431,11 @@ export function ScholarshipHighlights({ items }: { items: ScholarshipCardDto[] }
       <Container>
         <SectionHeading
           id="scholarships-heading"
-          title="Handpicked scholarships"
+          title={
+            <>
+              Handpicked <TitleMark>scholarships</TitleMark>
+            </>
+          }
           description="A selection across countries, levels and types of funding."
           action={<SectionLink href="/scholarships">View all scholarships</SectionLink>}
         />
@@ -505,7 +495,11 @@ export function FreeLearningSection({ items }: { items: LearningCardDto[] }) {
           <SectionHeading
             id="learning-heading"
             inverse
-            title="A free library for ambitious learners"
+            title={
+              <>
+                A free <TitleMark>library</TitleMark> for ambitious learners
+              </>
+            }
             description="E-books, guides, courses and study materials you can use at your own pace."
           />
           {items.length > 0 ? (
@@ -584,7 +578,11 @@ export function LatestResources({ items }: { items: ArticleCardDto[] }) {
       <Container>
         <SectionHeading
           id="resources-heading"
-          title="Guides and articles for your next step"
+          title={
+            <>
+              <TitleMark>Guides</TitleMark> and articles for your next step
+            </>
+          }
           action={<SectionLink href="/resources">View all resources</SectionLink>}
         />
         <article className="group relative mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-14">
@@ -614,15 +612,12 @@ export function LatestResources({ items }: { items: ArticleCardDto[] }) {
           </div>
         </article>
         <ul className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10 lg:mt-20">
-          {rest.map((item, index) => (
-            <li key={item.id} className={cn("group relative", index === 1 && "md:pt-14")}>
+          {rest.map((item) => (
+            <li key={item.id} className="group relative">
               <Photo
                 image={item.image}
                 sizes="(min-width: 768px) 30vw, 100vw"
-                className={cn(
-                  "mb-4 hidden md:block",
-                  index === 0 ? "aspect-[4/5]" : index === 1 ? "aspect-[4/3]" : "aspect-square",
-                )}
+                className="mb-4 hidden aspect-[3/2] md:block"
               />
               <div>
                 <p className="text-sm text-foreground-muted">

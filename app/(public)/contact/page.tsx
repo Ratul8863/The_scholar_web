@@ -8,6 +8,7 @@ import { previewImages } from "@/shared/content/preview-images";
 import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Field, Input, Textarea } from "@/shared/ui/form-controls";
 import { Container } from "@/shared/ui/layout";
+import { OrganizationDetails } from "@/shared/ui/organization-details";
 import { firstParam, paramValues, type SearchParams } from "@/shared/ui/query-params";
 
 export const metadata: Metadata = {
@@ -33,26 +34,21 @@ async function ContactContent({ searchParams }: { searchParams: Promise<SearchPa
             Ask about a listing, tell us about something that looks wrong, or suggest a resource we
             should know about.
           </p>
+          <section aria-labelledby="contact-details" className="mt-8">
+            <h2 id="contact-details" className="text-lg font-semibold text-primary">
+              Contact information
+            </h2>
+            <OrganizationDetails className="mt-2" />
+          </section>
           <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-lg lg:block">
             <Image
               src={previewImages.seminarListening.src}
               alt={previewImages.seminarListening.alt}
               fill
-              priority
-              fetchPriority="high"
               sizes="560px"
               className="object-cover"
             />
           </div>
-          <section aria-labelledby="contact-details" className="mt-8">
-            <h2 id="contact-details" className="text-lg font-semibold text-primary">
-              Contact information
-            </h2>
-            <p className="mt-1 max-w-md">
-              Official contact details will be published when they are approved. Until then, use
-              this form to see how messages will work.
-            </p>
-          </section>
         </div>
         <section
           id="contact-form"

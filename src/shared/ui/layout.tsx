@@ -49,6 +49,11 @@ export function SkipLink() {
   );
 }
 
+/** Gold mark on the main word of a homepage section title. */
+export function TitleMark({ children }: { children: ReactNode }) {
+  return <span className="bg-accent px-[0.12em] text-primary">{children}</span>;
+}
+
 type SectionHeadingProps = {
   title: ReactNode;
   description?: ReactNode | undefined;
@@ -57,7 +62,10 @@ type SectionHeadingProps = {
   inverse?: boolean;
   id?: string | undefined;
   className?: string | undefined;
+  contentClassName?: string | undefined;
   align?: "start" | "center";
+  /** Homepage section titles are a step larger than titles on inner pages. */
+  size?: "default" | "large";
 };
 
 export function SectionHeading({
@@ -68,7 +76,9 @@ export function SectionHeading({
   inverse = false,
   id,
   className,
+  contentClassName,
   align = "start",
+  size = "default",
 }: SectionHeadingProps) {
   return (
     <div
@@ -79,14 +89,22 @@ export function SectionHeading({
         className,
       )}
     >
-      <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
+      <div
+        className={cn(
+          size === "large" ? "max-w-4xl" : "max-w-3xl",
+          align === "center" && "mx-auto",
+          contentClassName,
+        )}
+      >
         <Heading
           id={id}
           className={cn(
             "font-display font-normal tracking-[-0.01em]",
-            Heading === "h1"
-              ? "text-[clamp(2.25rem,1.5rem+2.6vw,3.75rem)] leading-[1.06]"
-              : "text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06]",
+            size === "large"
+              ? "text-[clamp(2.75rem,1.35rem+3.8vw,5rem)] leading-[1]"
+              : Heading === "h1"
+                ? "text-[clamp(2.25rem,1.5rem+2.6vw,3.75rem)] leading-[1.06]"
+                : "text-[clamp(2.125rem,1.5rem+2.4vw,3.75rem)] leading-[1.06]",
             inverse ? "text-foreground-inverse" : "text-primary",
           )}
         >
