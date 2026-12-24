@@ -29,6 +29,11 @@ describe("migration definitions", () => {
       allowProduction: false,
       confirmDatabase: "the_scholar_test",
     });
+    expect(parseMigrationArgs(["--dry-run", "--", "--confirm-db", "the_scholar_test"])).toEqual({
+      dryRun: true,
+      allowProduction: false,
+      confirmDatabase: "the_scholar_test",
+    });
     expect(() => parseMigrationArgs(["--unknown"])).toThrow(/Unknown argument/);
   });
 });

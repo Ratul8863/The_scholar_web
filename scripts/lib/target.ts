@@ -11,7 +11,9 @@ export function parseMigrationArgs(argv: string[]): MigrationArgs {
   const args: MigrationArgs = { dryRun: false, allowProduction: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === "--dry-run") {
+    if (arg === "--") {
+      continue;
+    } else if (arg === "--dry-run") {
       args.dryRun = true;
     } else if (arg === "--allow-production") {
       args.allowProduction = true;
