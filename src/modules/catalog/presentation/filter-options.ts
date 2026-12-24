@@ -1,4 +1,5 @@
 import "server-only";
+import listings from "@/modules/catalog/content/owner-listings.json";
 import { countries, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 import {
   academicLevelSlugs,
@@ -22,10 +23,28 @@ function fromMap(
 }
 
 const countryOptions = countries.map((country) => ({ value: country.iso2, label: country.name }));
-const organizationOptions = organizations.map((organization) => ({
-  value: organization.slug,
-  label: organization.name,
-}));
+const ownerOrganizations = [
+  ...listings.scholarships.map((item) => ({
+    slug: item.organizationSlug,
+    name: item.organization,
+  })),
+  ...listings.internships.map((item) => ({
+    slug: item.organizationSlug,
+    name: item.organization,
+  })),
+].filter(
+  (organization, index, all) => all.findIndex((item) => item.slug === organization.slug) === index,
+);
+const organizationOptions = [
+  ...organizations.map((organization) => ({
+    value: organization.slug,
+    label: organization.name,
+  })),
+  ...ownerOrganizations.map((organization) => ({
+    value: organization.slug,
+    label: organization.name,
+  })),
+];
 const subjectOptions = subjects.map((subject) => ({ value: subject.slug, label: subject.name }));
 
 export const scholarshipFilters: FilterDefinition[] = [

@@ -116,9 +116,15 @@ async function OpportunityDetail({ params, searchParams }: Props) {
               </div>
               <div className="mt-5">
                 <ExternalAction
-                  href={record.officialUrl}
+                  href={record.officialUrl || undefined}
                   label="Apply Through Official Website"
-                  disabledMessage={status === "closed" ? "Applications are closed" : undefined}
+                  disabledMessage={
+                    status === "closed"
+                      ? "Applications are closed"
+                      : record.officialUrl
+                        ? undefined
+                        : "The source notes name the official route, but they do not include an application link."
+                  }
                 />
               </div>
             </section>
@@ -160,6 +166,9 @@ async function OpportunityDetail({ params, searchParams }: Props) {
                 value: formatDate(record.deadline.opensAt) ?? "Unknown",
               },
               { label: "Deadline", value: deadlineLabel(record.deadline) },
+              ...(record.deadline.note
+                ? [{ label: "Deadline note", value: record.deadline.note }]
+                : []),
               { label: "Time zone", value: record.deadline.timezone },
             ]}
           />
@@ -171,7 +180,11 @@ async function OpportunityDetail({ params, searchParams }: Props) {
           </p>
           <p>
             Always confirm eligibility, funding and dates with the{" "}
-            <SourceLink href={record.sourceUrl} /> before you apply.
+            <SourceLink
+              href={record.sourceUrl}
+              {...(record.sourceLabel ? { label: record.sourceLabel } : {})}
+            />{" "}
+            before you apply.
           </p>
         </DetailSection>
         <DetailAdvertisement advertisement={advertisement} />

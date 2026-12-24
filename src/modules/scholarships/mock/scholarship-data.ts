@@ -9,6 +9,7 @@ import type {
   Visibility,
 } from "@/shared/domain/public-content";
 import type { FundingType } from "@/shared/domain/taxonomy";
+import { ownerScholarshipRecords } from "@/modules/catalog/content/owner-listings";
 import { scholarshipCoverage, scholarshipDetail } from "@/modules/catalog/mock/detail-content";
 import { countryByIso2, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 
@@ -444,7 +445,7 @@ function subjectRefs(slugs: string[]) {
   });
 }
 
-export const scholarshipRecords: ScholarshipRecord[] = seeds.map((seed, index) => {
+const syntheticScholarshipRecords: ScholarshipRecord[] = seeds.map((seed, index) => {
   const country = countryByIso2(seed.country) ?? countryByIso2("BD")!;
   const organization = organizationRef(seed.organization);
   const subjectList = subjectRefs(seed.subjects);
@@ -486,3 +487,9 @@ export const scholarshipRecords: ScholarshipRecord[] = seeds.map((seed, index) =
     verification: { status: "UNVERIFIED" },
   };
 });
+
+/** Owner scholarship notes replace the fictional published scholarships. Hidden fixtures stay for tests. */
+export const scholarshipRecords: ScholarshipRecord[] = [
+  ...ownerScholarshipRecords,
+  ...syntheticScholarshipRecords.filter((record) => record.visibility !== "PUBLISHED"),
+];

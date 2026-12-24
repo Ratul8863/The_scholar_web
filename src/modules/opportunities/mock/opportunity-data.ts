@@ -8,6 +8,7 @@ import type {
   Visibility,
 } from "@/shared/domain/public-content";
 import { opportunityCategories, type FundingType } from "@/shared/domain/taxonomy";
+import { ownerInternshipRecords } from "@/modules/catalog/content/owner-listings";
 import { opportunityDetail } from "@/modules/catalog/mock/detail-content";
 import { countryByIso2, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 
@@ -430,7 +431,7 @@ for (let index = 0; index < 20; index++) {
   });
 }
 
-export const opportunityRecords: OpportunityRecord[] = seeds.map((seed, index) => {
+const syntheticOpportunityRecords: OpportunityRecord[] = seeds.map((seed, index) => {
   const organization =
     organizations.find((item) => item.slug === seed.organization) ?? organizations[0];
   const country = seed.country ? countryByIso2(seed.country) : undefined;
@@ -480,3 +481,11 @@ export const opportunityRecords: OpportunityRecord[] = seeds.map((seed, index) =
     verification: { status: "UNVERIFIED" },
   };
 });
+
+/** Owner internship notes replace fictional published internships. Other opportunity categories stay as preview fixtures. */
+export const opportunityRecords: OpportunityRecord[] = [
+  ...ownerInternshipRecords,
+  ...syntheticOpportunityRecords.filter(
+    (record) => record.category !== "Internships" || record.visibility !== "PUBLISHED",
+  ),
+];

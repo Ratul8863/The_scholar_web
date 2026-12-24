@@ -33,7 +33,7 @@ export function toScholarshipCard(record: ScholarshipRecord, now: Date): Scholar
     title: record.title,
     summary: record.summary,
     organization: record.organization.name,
-    country: record.country.name,
+    country: record.country.name || "Multiple countries",
     countryIso2: record.country.iso2,
     academicLevels: record.academicLevels,
     degreeTypes: record.degreeTypes,

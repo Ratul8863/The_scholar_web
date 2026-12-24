@@ -307,7 +307,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
-      countryName: record.country.name,
+      ...(record.country.iso2 ? { countryName: record.country.name } : {}),
       text: [record.title, record.summary, record.organization.name, record.country.name].join(" "),
     })),
     opportunity: publicOpportunities(now).map((record) => ({

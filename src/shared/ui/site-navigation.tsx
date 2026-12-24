@@ -128,7 +128,7 @@ export function DesktopNavigation({ menus }: { menus: Record<string, NavigationM
   return (
     <nav
       aria-label={messages.navigation.primaryLabel}
-      className="hidden lg:block"
+      className="hidden h-full lg:block"
       onBlur={onBlur}
       onKeyDown={onKeyDown}
     >
@@ -268,11 +268,18 @@ export function MobileNavigation() {
   );
 }
 
-export function SearchEntry() {
+export function SearchEntry({ onOpen }: { onOpen?: () => void }) {
   return (
     <Link
       prefetch={false}
       href="/search"
+      aria-expanded={onOpen ? false : undefined}
+      aria-controls={onOpen ? "header-search-panel" : undefined}
+      onClick={(event) => {
+        if (!onOpen) return;
+        event.preventDefault();
+        onOpen();
+      }}
       className="inline-flex size-11 items-center justify-center self-center rounded-sm text-foreground-inverse transition-colors duration-150 hover:bg-inverse-hover hover:text-accent"
     >
       <Search aria-hidden="true" className="size-5" />

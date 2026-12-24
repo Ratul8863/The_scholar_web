@@ -41,6 +41,8 @@ export type PublicDeadline = {
   deadlineAt?: string;
   datePrecision: "DATE" | "DATETIME";
   timezone: string;
+  /** Source wording when the listing does not reduce to one exact date. */
+  note?: string;
 };
 
 export type ApplicationStatus =
@@ -77,7 +79,7 @@ type PublicRecordBase = {
   publishedAt: string;
   image?: PublicImage;
   /** Internal marker. Synthetic records are development content. */
-  synthetic: true;
+  synthetic: boolean;
   oldSlugs?: string[];
 };
 
@@ -98,6 +100,7 @@ export type ScholarshipRecord = PublicRecordBase & {
   deadline: PublicDeadline;
   officialUrl: string;
   sourceUrl: string;
+  sourceLabel?: string;
   verification: { status: VerificationStatus; verifiedAt?: string };
 };
 
@@ -118,6 +121,7 @@ export type OpportunityRecord = PublicRecordBase & {
   deadline: PublicDeadline;
   officialUrl: string;
   sourceUrl: string;
+  sourceLabel?: string;
   verification: { status: VerificationStatus; verifiedAt?: string };
 };
 

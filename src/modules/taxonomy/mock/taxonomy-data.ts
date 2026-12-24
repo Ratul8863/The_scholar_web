@@ -24,6 +24,20 @@ export const countries: CountryRecord[] = [
   { iso2: "MY", name: "Malaysia", lat: 4.21, lng: 101.98, active: true },
   { iso2: "IN", name: "India", lat: 20.59, lng: 78.96, active: true },
   { iso2: "NZ", name: "New Zealand", lat: -40.9, lng: 174.89, active: true },
+  { iso2: "CN", name: "China", lat: 35.86, lng: 104.2, active: true },
+  { iso2: "TW", name: "Taiwan", lat: 23.7, lng: 120.96, active: true },
+  { iso2: "HK", name: "Hong Kong", lat: 22.32, lng: 114.17, active: true },
+  { iso2: "TH", name: "Thailand", lat: 15.87, lng: 100.99, active: true },
+  { iso2: "BN", name: "Brunei", lat: 4.54, lng: 114.73, active: true },
+  { iso2: "TR", name: "Türkiye", lat: 38.96, lng: 35.24, active: true },
+  { iso2: "HU", name: "Hungary", lat: 47.16, lng: 19.5, active: true },
+  { iso2: "CH", name: "Switzerland", lat: 46.82, lng: 8.23, active: true },
+  { iso2: "BE", name: "Belgium", lat: 50.5, lng: 4.47, active: true },
+  { iso2: "IT", name: "Italy", lat: 41.87, lng: 12.57, active: true },
+  { iso2: "RO", name: "Romania", lat: 45.94, lng: 24.97, active: true },
+  { iso2: "SG", name: "Singapore", lat: 1.35, lng: 103.82, active: true },
+  { iso2: "SA", name: "Saudi Arabia", lat: 23.89, lng: 45.08, active: true },
+  { iso2: "IL", name: "Israel", lat: 31.05, lng: 34.85, active: true },
 ];
 
 export function countryByIso2(iso2: string): CountryRecord | undefined {
@@ -76,4 +90,8 @@ export const subjects = [
   { slug: "social-sciences", name: "Social Sciences" },
   { slug: "arts-and-humanities", name: "Arts and Humanities" },
   { slug: "education", name: "Education" },
+  { slug: "physics", name: "Physics" },
+  { slug: "mathematics", name: "Mathematics" },
+  { slug: "biology", name: "Biology" },
+  { slug: "chemistry", name: "Chemistry" },
 ] as const;

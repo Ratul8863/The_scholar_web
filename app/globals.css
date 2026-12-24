@@ -318,6 +318,15 @@
     animation: panel-in 260ms var(--ease-standard);
   }
 
+  .search-field {
+    animation: search-field-in 320ms var(--ease-standard);
+  }
+
+  .search-field input[type="search"]::-webkit-search-decoration,
+  .search-field input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
   /* The category rail. Without the motion engine it is an ordinary sideways scroller. */
   [data-rail-active] {
     height: calc(100vh + var(--rail-distance, 0px));
@@ -358,6 +367,17 @@
   }
   to {
     clip-path: inset(0 0 -4rem 0);
+  }
+}
+
+@keyframes search-field-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 

@@ -78,7 +78,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
         : "Unknown";
   const nationality =
     record.nationalities.length === 0
-      ? "No restriction listed"
+      ? "See eligibility"
       : record.nationalities.map((code) => countryByIso2(code)?.name ?? code).join(", ");
 
   return (
@@ -90,7 +90,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           { label: "Scholarships", href: "/scholarships" },
           { label: record.title },
         ]}
-        label={`${record.organization.name}, ${record.country.name}`}
+        label={`${record.organization.name}, ${record.country.name || "Multiple countries"}`}
         title={record.title}
         summary={record.summary}
         image={record.image}
@@ -109,7 +109,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
                     { label: "Deadline", value: deadlineLabel(record.deadline) },
                     { label: "Status", value: statusLabels[status] },
                     { label: "Organization", value: record.organization.name },
-                    { label: "Country", value: record.country.name },
+                    { label: "Country", value: record.country.name || "Multiple countries" },
                     {
                       label: "Academic level",
                       value: record.academicLevels.join(", ") || "Unknown",
@@ -120,9 +120,15 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
               </div>
               <div className="mt-5">
                 <ExternalAction
-                  href={record.officialUrl}
+                  href={record.officialUrl || undefined}
                   label="Apply Through Official Website"
-                  disabledMessage={status === "closed" ? "Applications are closed" : undefined}
+                  disabledMessage={
+                    status === "closed"
+                      ? "Applications are closed"
+                      : record.officialUrl
+                        ? undefined
+                        : "The source notes name the official route, but they do not include an application link."
+                  }
                 />
               </div>
             </section>
@@ -168,6 +174,9 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
                 value: formatDate(record.deadline.opensAt) ?? "Unknown",
               },
               { label: "Application deadline", value: deadlineLabel(record.deadline) },
+              ...(record.deadline.note
+                ? [{ label: "Deadline note", value: record.deadline.note }]
+                : []),
               { label: "Time zone", value: record.deadline.timezone },
             ]}
           />
@@ -179,7 +188,11 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           </p>
           <p>
             Always confirm eligibility, funding and dates with the{" "}
-            <SourceLink href={record.sourceUrl} /> before you apply.
+            <SourceLink
+              href={record.sourceUrl}
+              {...(record.sourceLabel ? { label: record.sourceLabel } : {})}
+            />{" "}
+            before you apply.
           </p>
         </DetailSection>
         <DetailAdvertisement advertisement={advertisement} />

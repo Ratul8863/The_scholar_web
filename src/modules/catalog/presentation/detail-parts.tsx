@@ -247,7 +247,12 @@ export function Requirements({ items }: { items: { label: string; value: ReactNo
   );
 }
 
-export function SourceLink({ href }: { href: string }) {
+export function SourceLink({ href, label }: { href: string; label?: string }) {
+  if (!href) {
+    return (
+      <span className="font-semibold text-primary">{label || "the named official source"}</span>
+    );
+  }
   return (
     <a
       href={href}

@@ -167,7 +167,14 @@ describe("mock listings and visibility", () => {
   it("hides draft and archived records from slug lookup and redirects old slugs", async () => {
     expect(
       (await mockPublicContentQueries.getScholarshipBySlug("sample-closing-scholarship-old")).state,
-    ).toBe("redirect");
+    ).toBe("not-found");
+    expect(
+      (
+        await mockPublicContentQueries.getScholarshipBySlug(
+          "japanese-government-mext-scholarship-monbukagakusho-scholarship",
+        )
+      ).state,
+    ).toBe("found");
     const list = await mockPublicContentQueries.listScholarships({ limit: 24 });
     if (list.state !== "ok") throw new Error("Expected scholarship list");
     const slugs = list.page.items.map((item) => item.slug);
