@@ -9,9 +9,7 @@ export const primaryNavigation = [
   { label: "Home", href: "/" },
   { label: "Scholarships", href: "/scholarships" },
   { label: "Opportunities", href: "/opportunities" },
-  { label: "Events", href: "/events" },
-  { label: "Free Learning", href: "/learning" },
-  { label: "Resources", href: "/resources" },
+  { label: "Learn", href: "/learning" },
   { label: "About", href: "/about" },
 ] as const;
 
@@ -94,13 +92,31 @@ export const learningTypes = [
 
 export const learningAccessTypes = ["Public", "Webinar Exclusive", "External Resource"] as const;
 
-/** Initial article categories follow the resource content named in brief section 12. */
+/**
+ * Initial article categories follow the resource content named in brief section 12.
+ * News was added in Phase 02E. News articles use the same article record and
+ * are published under /news instead of /resources.
+ */
 export const articleCategories = [
   "Articles",
   "Guides",
   "Announcements",
   "Educational Resources",
+  "News",
 ] as const;
+
+export const newsCategory = "News" satisfies (typeof articleCategories)[number];
+
+export type ArticleSection = "news" | "resources";
+
+/** Each article has one canonical detail URL, chosen by its category. */
+export function articleSection(category: string): ArticleSection {
+  return category === newsCategory ? "news" : "resources";
+}
+
+export function articlePath(slug: string, category: string): string {
+  return `/${articleSection(category)}/${slug}`;
+}
 
 export function fundingLabel(value: FundingType | undefined): FundingType {
   return value ?? "Unknown";

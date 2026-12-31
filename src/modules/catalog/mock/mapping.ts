@@ -15,6 +15,7 @@ import type {
   ScholarshipRecord,
 } from "@/shared/domain/public-content";
 import { opportunityCategoryDisplayLabel } from "@/shared/domain/query-slugs";
+import { articlePath } from "@/shared/domain/taxonomy";
 
 export function byFeaturedOrder<T extends { featured: boolean; sortPriority: number; id: string }>(
   a: T,
@@ -48,11 +49,12 @@ export function toScholarshipCard(record: ScholarshipRecord, now: Date): Scholar
 
 export function toOpportunityCard(record: OpportunityRecord, now: Date): OpportunityCardDto {
   const location =
-    record.locationType === "COUNTRY"
+    record.location ||
+    (record.locationType === "COUNTRY"
       ? (record.country?.name ?? "Unknown")
       : record.locationType === "ONLINE"
         ? "Online"
-        : "Global";
+        : "Global");
   return {
     id: record.id,
     slug: record.slug,
@@ -97,14 +99,14 @@ export function toEventCard(record: EventRecord): EventCardDto {
           day: "2-digit",
           timeZone: timezone,
         }).format(start)
-      : "—";
+      : "";
   const month =
     start && timezone
       ? new Intl.DateTimeFormat("en-GB", {
           month: "short",
           timeZone: timezone,
         }).format(start)
-      : "Date";
+      : "Date not listed";
   const date =
     start && timezone
       ? new Intl.DateTimeFormat("en-GB", {
@@ -183,10 +185,11 @@ export function toArticleCard(record: ArticleRecord): ArticleCardDto {
   return {
     id: record.id,
     slug: record.slug,
-    href: `/resources/${record.slug}`,
+    href: articlePath(record.slug, record.category),
     title: record.title,
     summary: record.summary,
     category: record.category,
+    tags: record.tags,
     author: record.authorName,
     publishedAt: record.publishedAt,
     dateLabel: new Intl.DateTimeFormat("en-GB", {

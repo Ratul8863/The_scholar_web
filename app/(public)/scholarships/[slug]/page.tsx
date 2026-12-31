@@ -11,12 +11,14 @@ import {
   ExternalAction,
   Facts,
   formatDate,
+  Paragraphs,
   RelatedContent,
   Requirements,
   selectRelated,
   SourceAndVerification,
   Steps,
 } from "@/modules/catalog/presentation/detail-parts";
+import { organizationWithPlace } from "@/shared/domain/labels";
 import {
   applicationStatus,
   deadlineLabel,
@@ -84,7 +86,10 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           { label: "Scholarships", href: "/scholarships" },
           { label: record.title },
         ]}
-        label={`${record.organization.name}, ${record.country.name || "Multiple countries"}`}
+        label={organizationWithPlace(
+          record.organization.name,
+          record.country.name || "Multiple countries",
+        )}
         title={record.title}
         summary={record.summary}
         image={record.image}
@@ -143,7 +148,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           ))}
         </DetailSection>
         <DetailSection id="eligibility" title="Who can apply">
-          <p>{record.eligibility}</p>
+          <Paragraphs text={record.eligibility} />
           <Requirements
             items={[
               {
@@ -187,7 +192,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
               ...(record.deadline.note
                 ? [{ label: "Deadline note", value: record.deadline.note }]
                 : []),
-              { label: "Time zone", value: record.deadline.timezone },
+              { label: "Time zone", value: record.deadline.timezone || "Unknown" },
             ]}
           />
         </DetailSection>
@@ -215,7 +220,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           id: item.id,
           href: item.href,
           title: item.title,
-          meta: `${item.organization}, ${item.country}`,
+          meta: organizationWithPlace(item.organization, item.country),
           image: item.image,
         }))}
       />

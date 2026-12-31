@@ -4,30 +4,52 @@
       "id": "evt-real-001",
       "slug": "career-readiness-and-linkedin-mastery-webinar-2026",
       "title": "Career Readiness & LinkedIn Mastery Webinar 2026",
-      "summary": "Aitijya Sarkar shares practical insights on building a professional LinkedIn profile, organizing and showcasing GitHub projects, writing professional emails, highlighting skills, and finding job opportunities.",
+      "summary": "A Career Readiness and LinkedIn Mastery webinar with Aitijya Sarkar and Shraboni Das Shormi, covering LinkedIn, GitHub, professional communication, and career opportunities.",
       "category": "Webinars",
       "organizer": "The Scholar",
       "overview": [
         "Career Readiness & LinkedIn Mastery Webinar 2026 | The Scholar",
         "In this session, Aitijya Sarkar, Full Stack Developer at T-Axis IT, shares practical insights on building a professional LinkedIn profile, organizing and showcasing your GitHub projects, writing professional emails, highlighting your skills, and finding job opportunities.",
+        "The second speaker named in the event posts is Shraboni Das Shormi. Her session covers why communication matters for career growth, how English proficiency affects professional opportunities, how communication can help with new opportunities and job offers, and how to introduce yourself and connect with new people.",
+        "The event posts say the webinar was held on Friday, 18 December 2026, at 8:00 PM BST, on Google Meet.",
         "Learn how to strengthen your professional online presence, showcase your work effectively, and take the first steps toward building a successful career.",
-        "Build Your Profile. Showcase Your Skills. Discover Opportunities."
+        "Build Your Profile. Showcase Your Skills. Discover Opportunities.",
+        "Build Your Profile. Strengthen Your Connections. Discover Opportunities."
+      ],
+      "agenda": [
+        "How to create and optimize a professional LinkedIn profile.",
+        "How to showcase your projects and skills through GitHub.",
+        "Professional email writing and communication.",
+        "How to showcase your skills effectively.",
+        "Strategies for finding jobs and career opportunities.",
+        "Why effective communication is essential for career growth.",
+        "How English language proficiency impacts professional opportunities.",
+        "How strong communication skills can help you access new opportunities and job offers.",
+        "How to introduce yourself and connect confidently with new people."
       ],
       "speakers": [
         {
           "name": "Aitijya Sarkar",
           "designation": "Full Stack Developer at T-Axis IT"
+        },
+        {
+          "name": "Shraboni Das Shormi"
         }
       ],
+      "startsAt": "2026-12-18T14:00:00Z",
+      "timezone": "Asia/Dhaka",
+      "format": "ONLINE",
+      "venue": "Google Meet",
+      "status": "completed",
       "recordingUrl": "https://youtu.be/RvPTJwrmLnQ?si=e8Xm6ytxbf3nmYVA&t=1647",
-      "scheduleNote": "The source notes do not include an event date, start time, end time or time zone.",
-      "formatNote": "The source notes do not state whether the session was online, in person or hybrid.",
-      "statusNote": "The source notes do not include an event status or registration window.",
-      "venueNote": "The source notes do not include a venue.",
+      "scheduleNote": "Friday, 18 December 2026, 8:00 PM BST. The posts do not include an end time.",
+      "formatNote": "The event posts say the platform was Google Meet.",
+      "statusNote": "The webinar date has passed. The posts say registered participants would receive the Google Meet joining link by email by 5:00 PM on the event day. The posts do not include the joining link.",
+      "venueNote": "The event posts name the platform as Google Meet.",
       "image": "speakerOnStage",
       "featured": true,
       "sortPriority": 1,
-      "sourceLabel": "Career Readiness & LinkedIn Mastery Webinar 2026 notes"
+      "sourceLabel": "Career Readiness & LinkedIn Mastery Webinar 2026 notes; The Scholar event posts"
     }
   ]
 }

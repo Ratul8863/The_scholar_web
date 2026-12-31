@@ -9,7 +9,9 @@ import type {
   ScholarshipCardDto,
 } from "@/modules/catalog/application/public-queries";
 import { daysLeftLabel } from "@/modules/catalog/application/visibility";
+import { showsFullEventPoster } from "@/shared/content/owner-event-images";
 import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
+import { organizationWithPlace } from "@/shared/domain/labels";
 import { discoveryDestinations, learningCategoryDestinations } from "@/shared/domain/query-slugs";
 import {
   fundingLabel,
@@ -51,8 +53,10 @@ function Photo({
         fill
         sizes={sizes}
         className={cn(
-          "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-          position,
+          showsFullEventPoster(image.src)
+            ? "object-contain"
+            : "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+          showsFullEventPoster(image.src) ? undefined : position,
         )}
       />
     </div>
@@ -332,6 +336,37 @@ function eventDayLabel(day: string) {
   return Number.isFinite(numeric) ? numeric : day;
 }
 
+function EventWhen({ event, tone }: { event: EventCardDto; tone: "feature" | "list" }) {
+  if (!event.startsAt) {
+    return (
+      <p
+        className={
+          tone === "feature"
+            ? "font-display text-3xl leading-none text-accent sm:text-4xl"
+            : "text-[0.9375rem] leading-snug font-semibold text-primary"
+        }
+      >
+        Date not listed
+      </p>
+    );
+  }
+  if (tone === "feature") {
+    return (
+      <time dateTime={event.startsAt} className="font-display text-4xl leading-none text-accent">
+        {eventDayLabel(event.day)} {event.month}
+      </time>
+    );
+  }
+  return (
+    <time dateTime={event.startsAt} className="text-primary">
+      <span className="block font-display text-[3rem] leading-[0.9] sm:text-[4rem]">
+        {eventDayLabel(event.day)}
+      </span>
+      <span className="mt-2 block text-[0.9375rem]">{event.month}</span>
+    </time>
+  );
+}
+
 function EventStatusLine({ event }: { event: EventCardDto }) {
   if (event.registrationDeadline) return <>Registration closes {event.registrationDeadline}</>;
   if (event.status === "registration-closed") return <>Registration closed</>;
@@ -343,91 +378,165 @@ function EventStatusLine({ event }: { event: EventCardDto }) {
   return <>Registration open</>;
 }
 
+function FeaturedEventCard({ event, sizes }: { event: EventCardDto; sizes: string }) {
+  return (
+    <article className="group on-inverse relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-lg bg-surface-inverse text-foreground-inverse lg:min-h-[32rem]">
+      {event.image ? (
+        <Image
+          src={event.image.src}
+          alt={event.image.alt}
+          fill
+          sizes={sizes}
+          className={showsFullEventPoster(event.image.src) ? "object-contain" : "object-cover"}
+        />
+      ) : null}
+      <div className="relative m-3 max-w-xl rounded-md bg-surface-inverse p-5 sm:p-6">
+        <EventWhen event={event} tone="feature" />
+        <h3 className="mt-3 text-xl leading-snug font-semibold sm:text-2xl sm:leading-snug">
+          <Link prefetch={false} href={event.href} className={cardLink}>
+            {event.title}
+          </Link>
+        </h3>
+        <p className="mt-2 text-[0.9375rem] text-foreground-muted-inverse">
+          {event.category}, {event.format.toLowerCase()}. <EventStatusLine event={event} />.
+        </p>
+        <p className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold">
+          {eventAction(event)} <ArrowUpRight aria-hidden="true" className="size-4" />
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function EventAgendaItem({ event }: { event: EventCardDto }) {
+  return (
+    <article
+      className={cn(
+        "group relative grid gap-x-5 py-7 sm:gap-x-7",
+        event.startsAt
+          ? "grid-cols-[4.25rem_minmax(0,1fr)] sm:grid-cols-[6rem_minmax(0,1fr)_11rem]"
+          : "grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem]",
+      )}
+    >
+      {event.startsAt ? <EventWhen event={event} tone="list" /> : null}
+      <div className="min-w-0">
+        <p className="text-sm text-foreground-muted">
+          {event.startsAt ? null : "Date not listed, "}
+          {event.category}, {event.format.toLowerCase()}
+        </p>
+        <h3 className="mt-1 text-xl leading-snug font-semibold text-primary">
+          <Link prefetch={false} href={event.href} className={cardLink}>
+            {event.title}
+          </Link>
+        </h3>
+        <p className="mt-2 text-[0.9375rem] text-foreground-muted">{event.dateTimeLabel}</p>
+        <p className="mt-1 text-[0.9375rem] text-foreground-muted">
+          <EventStatusLine event={event} />
+        </p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-primary">
+          {eventAction(event)} <ArrowUpRight aria-hidden="true" className="size-4" />
+        </p>
+      </div>
+      <Photo
+        image={event.image}
+        sizes="176px"
+        className={cn(
+          "hidden self-start sm:block",
+          showsFullEventPoster(event.image?.src) ? "aspect-[1672/941]" : "aspect-[4/3]",
+        )}
+      />
+    </article>
+  );
+}
+
 export function UpcomingEvents({ items }: { items: EventCardDto[] }) {
   const [lead, ...rest] = items;
   if (!lead) return null;
+  const paired = items.length <= 2;
+  const pastOnly = items.every((event) => event.status === "completed");
   return (
     <Section tone="muted" aria-labelledby="events-heading">
       <Container>
         <SectionHeading
           id="events-heading"
           title={
-            <>
-              Join <TitleMark>events</TitleMark> and learning sessions
-            </>
+            pastOnly ? (
+              <>
+                <TitleMark>Events</TitleMark> and learning sessions
+              </>
+            ) : (
+              <>
+                Join <TitleMark>events</TitleMark> and learning sessions
+              </>
+            )
           }
-          action={<SectionLink href="/events">View all events</SectionLink>}
+          action={
+            <SectionLink href={pastOnly ? "/events?tab=past" : "/events"}>
+              View all events
+            </SectionLink>
+          }
         />
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <article className="group on-inverse relative flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-lg bg-surface-inverse text-foreground-inverse lg:min-h-full">
-            {lead.image ? (
-              <Image
-                src={lead.image.src}
-                alt={lead.image.alt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-            ) : null}
-            <div className="relative m-3 rounded-md bg-surface-inverse p-5 sm:p-6">
-              <time
-                dateTime={lead.startsAt}
-                className="font-display text-4xl leading-none text-accent"
-              >
-                {eventDayLabel(lead.day)} {lead.month}
-              </time>
-              <h3 className="mt-3 text-xl leading-snug font-semibold sm:text-2xl sm:leading-snug">
+        {items.length === 1 ? (
+          <article className="group relative mt-10 grid overflow-hidden rounded-lg lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div
+              className={cn(
+                "relative bg-surface-inverse",
+                showsFullEventPoster(lead.image?.src)
+                  ? "aspect-[1672/941] bg-white"
+                  : "min-h-[18rem] sm:min-h-[22rem] lg:min-h-[32rem]",
+              )}
+            >
+              {lead.image ? (
+                <Image
+                  src={lead.image.src}
+                  alt={lead.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className={
+                    showsFullEventPoster(lead.image.src)
+                      ? "object-contain"
+                      : "object-cover object-[50%_18%]"
+                  }
+                />
+              ) : null}
+            </div>
+            <div className="on-inverse flex flex-col justify-end bg-surface-inverse p-6 text-foreground-inverse sm:p-8 lg:p-12">
+              <EventWhen event={lead} tone="feature" />
+              <h3 className="mt-4 max-w-[18ch] text-2xl leading-snug font-semibold sm:text-3xl sm:leading-snug">
                 <Link prefetch={false} href={lead.href} className={cardLink}>
                   {lead.title}
                 </Link>
               </h3>
-              <p className="mt-2 text-[0.9375rem] text-foreground-muted-inverse">
+              <p className="mt-3 max-w-md text-[0.9375rem] text-foreground-muted-inverse">
                 {lead.category}, {lead.format.toLowerCase()}. <EventStatusLine event={lead} />.
               </p>
-              <p className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold">
+              <p className="mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold">
                 {eventAction(lead)} <ArrowUpRight aria-hidden="true" className="size-4" />
               </p>
             </div>
           </article>
-          <ol className="divide-y divide-primary/15">
-            {rest.map((event) => (
-              <li key={event.id} className="first:[&>article]:pt-0 last:[&>article]:pb-0">
-                <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[6rem_minmax(0,1fr)_11rem] sm:gap-x-7">
-                  <time dateTime={event.startsAt} className="text-primary">
-                    <span className="block font-display text-[3rem] leading-[0.9] sm:text-[4rem]">
-                      {eventDayLabel(event.day)}
-                    </span>
-                    <span className="mt-2 block text-[0.9375rem]">{event.month}</span>
-                  </time>
-                  <div className="min-w-0">
-                    <p className="text-sm text-foreground-muted">
-                      {event.category}, {event.format.toLowerCase()}
-                    </p>
-                    <h3 className="mt-1 text-xl leading-snug font-semibold text-primary">
-                      <Link prefetch={false} href={event.href} className={cardLink}>
-                        {event.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-[0.9375rem] text-foreground-muted">
-                      {event.dateTimeLabel}
-                    </p>
-                    <p className="mt-1 text-[0.9375rem] text-foreground-muted">
-                      <EventStatusLine event={event} />
-                    </p>
-                    <p className="mt-3 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-primary">
-                      {eventAction(event)} <ArrowUpRight aria-hidden="true" className="size-4" />
-                    </p>
-                  </div>
-                  <Photo
-                    image={event.image}
-                    sizes="176px"
-                    className="hidden aspect-[4/3] self-start sm:block"
-                  />
-                </article>
-              </li>
+        ) : paired ? (
+          <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
+            {items.map((event) => (
+              <FeaturedEventCard
+                key={event.id}
+                event={event}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+              />
             ))}
-          </ol>
-        </div>
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <FeaturedEventCard event={lead} sizes="(min-width: 1024px) 40vw, 100vw" />
+            <ol className="divide-y divide-primary/15">
+              {rest.map((event) => (
+                <li key={event.id} className="first:[&>article]:pt-0 last:[&>article]:pb-0">
+                  <EventAgendaItem event={event} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </Container>
     </Section>
   );
@@ -459,7 +568,7 @@ export function ScholarshipHighlights({ items }: { items: ScholarshipCardDto[] }
                 />
                 <div className="sm:pt-5">
                   <p className="text-sm text-foreground-muted">
-                    {item.organization}, {item.country}
+                    {organizationWithPlace(item.organization, item.country)}
                   </p>
                   <h3 className="mt-1 text-lg leading-snug font-semibold text-primary sm:text-xl">
                     <Link prefetch={false} href={item.href} className={cardLink}>
@@ -493,8 +602,8 @@ export function FreeLearningSection({ items }: { items: LearningCardDto[] }) {
       <div className="lg:grid lg:grid-cols-[minmax(0,34%)_minmax(0,1fr)]">
         <div className="relative h-64 sm:h-80 lg:h-auto">
           <Image
-            src={previewImages.libraryDome.src}
-            alt={previewImages.libraryDome.alt}
+            src={previewImages.libraryLongAisle.src}
+            alt={previewImages.libraryLongAisle.alt}
             fill
             sizes="(min-width: 1024px) 34vw, 100vw"
             className="object-cover"

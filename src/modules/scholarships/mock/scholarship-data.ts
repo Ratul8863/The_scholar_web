@@ -1,5 +1,6 @@
 import "server-only";
-import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
+import { listingImage } from "@/shared/content/listing-images";
+import type { PreviewImageKey } from "@/shared/content/preview-images";
 import type {
   AcademicLevel,
   DegreeType,
@@ -468,7 +469,16 @@ const syntheticScholarshipRecords: ScholarshipRecord[] = seeds.map((seed, index)
     featured: seed.featured ?? false,
     sortPriority: seed.priority ?? 100 + index,
     publishedAt: seed.publishedAt ?? "2026-10-01T00:00:00Z",
-    ...(seed.image ? { image: previewImages[seed.image] } : {}),
+    ...(seed.image
+      ? {
+          image: listingImage({
+            kind: "scholarship",
+            index,
+            text: [seed.title, organization.name, seed.slug, country.name].join(" "),
+            preferred: seed.image,
+          }),
+        }
+      : {}),
     synthetic: true,
     ...(seed.oldSlugs ? { oldSlugs: seed.oldSlugs } : {}),
     country: { iso2: country.iso2, name: country.name },

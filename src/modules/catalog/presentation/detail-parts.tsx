@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { showsFullEventPoster } from "@/shared/content/owner-event-images";
 import type { PublicImage } from "@/shared/domain/public-content";
 import { Breadcrumb, type BreadcrumbItem } from "@/shared/ui/breadcrumb";
 import { BookCover } from "@/shared/ui/book-cover";
@@ -96,7 +97,7 @@ export function DetailIntro({
         <div
           className={cn(
             "flex flex-col justify-center py-5 pb-10 md:py-10 lg:min-h-[32rem]",
-            image && "lg:w-[56%] lg:pr-14",
+            image && !showsFullEventPoster(image.src) && "lg:w-[56%] lg:pr-14",
           )}
         >
           <Breadcrumb items={breadcrumbs} inverse={dark} />
@@ -137,18 +138,35 @@ export function DetailIntro({
         </div>
       </Container>
       {image ? (
-        <div className="relative h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            fetchPriority="high"
-            quality={60}
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        showsFullEventPoster(image.src) ? (
+          <Container className="relative z-10 pb-10 md:pb-14">
+            <div className="relative mx-auto aspect-[1672/941] w-full max-w-4xl overflow-hidden rounded-lg bg-white">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                priority
+                fetchPriority="high"
+                quality={75}
+                sizes="(min-width: 1024px) 56rem, calc(100vw - 2rem)"
+                className="object-contain"
+              />
+            </div>
+          </Container>
+        ) : (
+          <div className="relative h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              fetchPriority="high"
+              quality={60}
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )
       ) : null}
     </header>
   );
@@ -221,15 +239,47 @@ export function BulletList({ items }: { items: string[] }) {
   );
 }
 
+/**
+ * Numbered steps. An item ending with a colon, such as "University Recommendation:",
+ * introduces a separate route, so it is shown as a heading and numbering restarts.
+ */
 export function Steps({ items }: { items: string[] }) {
+  const isHeading = (item: string | undefined) => item?.endsWith(":") ?? false;
   return (
     <ol className="list-decimal space-y-3 pl-6 marker:font-display marker:text-primary">
-      {items.map((item) => (
-        <li key={item} className="pl-2">
-          {item}
-        </li>
-      ))}
+      {items.map((item, index) =>
+        isHeading(item) ? (
+          <li
+            key={`${index}-${item}`}
+            className={cn("-ml-6 block font-semibold", index > 0 && "pt-3")}
+          >
+            {item.slice(0, -1)}
+          </li>
+        ) : (
+          <li
+            key={`${index}-${item}`}
+            value={isHeading(items[index - 1]) ? 1 : undefined}
+            className="pl-2"
+          >
+            {item}
+          </li>
+        ),
+      )}
     </ol>
+  );
+}
+
+/** Text split into paragraphs at blank lines. */
+export function Paragraphs({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .split(/\n{2,}/)
+        .filter(Boolean)
+        .map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+    </>
   );
 }
 

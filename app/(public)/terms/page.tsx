@@ -18,7 +18,7 @@ export default function TermsPage() {
           id: "acceptance",
           title: "Use of the website",
           description:
-            "This preview is for private review. The scholarships, organizations, events and advertisers it shows are fictional and must not be relied on.",
+            "This preview is for private review and must not be relied on. Scholarship and internship listings repeat source notes supplied to The Scholar and have not yet been verified. Other listings, events, authors and advertisers are examples.",
         },
         {
           id: "content",
@@ -30,7 +30,7 @@ export default function TermsPage() {
           id: "external-links",
           title: "External links",
           description:
-            "Application, registration and course buttons lead to other websites. In this preview they open a reserved demonstration address. Outside providers are responsible for their own pages, prices and decisions.",
+            "Application, registration and course buttons lead to other websites. In this preview, example listings open a reserved demonstration address, and listings from the supplied source notes have no application link yet. Outside providers are responsible for their own pages, prices and decisions.",
         },
         {
           id: "learning",

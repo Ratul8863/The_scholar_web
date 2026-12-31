@@ -15,6 +15,7 @@ import {
   ExternalAction,
   Facts,
   formatDate,
+  Paragraphs,
   RelatedContent,
   Requirements,
   selectRelated,
@@ -148,7 +149,7 @@ async function OpportunityDetail({ params, searchParams }: Props) {
           </p>
         </DetailSection>
         <DetailSection id="eligibility" title="Who can take part">
-          <p>{record.eligibility}</p>
+          <Paragraphs text={record.eligibility} />
           <Requirements
             items={[
               { label: "Nationality", value: nationality },
@@ -177,7 +178,7 @@ async function OpportunityDetail({ params, searchParams }: Props) {
               ...(record.deadline.note
                 ? [{ label: "Deadline note", value: record.deadline.note }]
                 : []),
-              { label: "Time zone", value: record.deadline.timezone },
+              { label: "Time zone", value: record.deadline.timezone || "Unknown" },
             ]}
           />
         </DetailSection>

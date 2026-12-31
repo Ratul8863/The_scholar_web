@@ -7,12 +7,12 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { messages } from "@/shared/content/messages";
 import type { SearchContentType, SearchResult } from "@/shared/domain/public-content";
 
-const typeInfo: Record<SearchContentType, { label: string; path: string }> = {
-  scholarship: { label: "Scholarships", path: "/scholarships" },
-  opportunity: { label: "Opportunities", path: "/opportunities" },
-  event: { label: "Events", path: "/events" },
-  learning: { label: "Free Learning", path: "/learning" },
-  article: { label: "Resources", path: "/resources" },
+const typeInfo: Record<SearchContentType, { label: string }> = {
+  scholarship: { label: "Scholarships" },
+  opportunity: { label: "Opportunities" },
+  event: { label: "Events" },
+  learning: { label: "Free Learning" },
+  article: { label: "Resources and news" },
 };
 
 type SuggestionState =
@@ -53,7 +53,7 @@ export function HeaderSearch({
       action="/search"
       method="get"
       onSubmit={onSubmit}
-      className="search-field flex min-h-11 w-full min-w-0 items-center rounded-sm bg-surface"
+      className="search-field flex min-h-11 w-full min-w-0 items-center rounded-sm bg-surface has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus-inverse"
     >
       <label htmlFor={inputId} className="sr-only">
         {messages.navigation.searchLabel}
@@ -168,7 +168,7 @@ export function HeaderSearchPanel({ query }: { query: string }) {
                     <li key={`${item.type}-${item.id}`}>
                       <Link
                         prefetch={false}
-                        href={`${typeInfo[item.type].path}/${item.slug}`}
+                        href={item.href}
                         className="inline-flex min-h-11 items-center text-lg font-medium text-primary underline-offset-[6px] hover:underline"
                       >
                         {item.title}

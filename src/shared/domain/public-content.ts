@@ -203,6 +203,8 @@ export type SearchResult = {
   title: string;
   summary: string;
   slug: string;
+  /** Canonical public path. Articles resolve to /news or /resources by category. */
+  href: string;
   countryName?: string;
 };
 

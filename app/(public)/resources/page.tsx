@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Suspense } from "react";
+import { FeaturedArticle } from "@/modules/articles/presentation/featured-article";
 import { articleFilters, filterLabels } from "@/modules/catalog/presentation/filter-options";
 import { getPublicContentQueries } from "@/server/public-content";
 import { previewImages } from "@/shared/content/preview-images";
@@ -40,7 +39,7 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
   const { queries, mock } = await getPublicContentQueries();
   const scenario = mock ? advertisementScenario(params) : "inactive";
   const [result, rail, inline] = await Promise.all([
-    queries.listArticles(toListQuery(params)),
+    queries.listArticles({ ...toListQuery(params), section: "resources" }),
     queries.getAdvertisement("right-rail", scenario),
     queries.getAdvertisement("inline-mobile", scenario),
   ]);
@@ -74,46 +73,7 @@ async function ResourceListing({ searchParams }: { searchParams: Promise<SearchP
           hidden={params}
         />
       </ListingHeader>
-      {featured ? (
-        <Container className="pt-10 md:pt-14">
-          <article className="group relative grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-14">
-            {featured.image ? (
-              <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-surface-sand">
-                <Image
-                  src={featured.image.src}
-                  alt={featured.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            ) : null}
-            <div>
-              <h2
-                lang={featured.language}
-                className="font-display text-[clamp(2rem,1.4rem+2.2vw,3.5rem)] leading-[1.05] text-primary"
-              >
-                <Link
-                  prefetch={false}
-                  href={featured.href}
-                  className="after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
-                >
-                  {featured.title}
-                </Link>
-              </h2>
-              <p lang={featured.language} className="mt-4 text-lg text-foreground-muted">
-                {featured.summary}
-              </p>
-              <p className="mt-5 text-[0.9375rem]">
-                {featured.author},{" "}
-                <time dateTime={featured.publishedAt} className="text-foreground-muted">
-                  {featured.dateLabel}
-                </time>
-              </p>
-            </div>
-          </article>
-        </Container>
-      ) : null}
+      {featured ? <FeaturedArticle item={featured} /> : null}
       <ListingShell
         filters={
           <>

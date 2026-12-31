@@ -61,6 +61,7 @@ import {
   opportunityCategoryDisplayLabel,
   opportunityCategoryQuerySlugs,
 } from "@/shared/domain/query-slugs";
+import { articlePath, articleSection } from "@/shared/domain/taxonomy";
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const iso2Pattern = /^[A-Za-z]{2}$/;
@@ -289,18 +290,6 @@ function upcomingEvents(now: Date) {
     .sort((a, b) => eventStartTime(a) - eventStartTime(b) || a.id.localeCompare(b.id));
 }
 
-const searchTypePaths: Record<SearchContentType, string> = {
-  scholarship: "/scholarships",
-  opportunity: "/opportunities",
-  event: "/events",
-  learning: "/learning",
-  article: "/resources",
-};
-
-export function searchResultHref(result: SearchResult): string {
-  return `${searchTypePaths[result.type]}/${result.slug}`;
-}
-
 function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> {
   return {
     scholarship: publicScholarships(now).map((record) => ({
@@ -309,6 +298,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
+      href: `/scholarships/${record.slug}`,
       ...(record.country.iso2 ? { countryName: record.country.name } : {}),
       text: [
         record.title,
@@ -325,6 +315,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
+      href: `/opportunities/${record.slug}`,
       ...(record.country ? { countryName: record.country.name } : {}),
       text: [
         record.title,
@@ -342,6 +333,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
+      href: `/events/${record.slug}`,
       ...(record.country ? { countryName: record.country.name } : {}),
       text: [
         record.title,
@@ -358,6 +350,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
+      href: `/learning/${record.slug}`,
       text: [record.title, record.summary, record.category, record.authorPublisher].join(" "),
     })),
     article: publicArticles(now).map((record) => ({
@@ -366,6 +359,7 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       title: record.title,
       summary: record.summary,
       slug: record.slug,
+      href: articlePath(record.slug, record.category),
       text: [record.title, record.summary, record.category, record.tags.join(" ")].join(" "),
     })),
   } as unknown as Record<SearchContentType, SearchResult[]>;
@@ -398,11 +392,19 @@ export const mockPublicContentQueries: PublicContentQueries = {
       .slice(0, homepageLimits.scholarships)
       .map((record) => toScholarshipCard(record, now));
 
-    const events = upcomingEvents(now)
+    const upcoming = upcomingEvents(now)
       .sort((a, b) => byFeaturedOrder(a, b) || eventStartTime(a) - eventStartTime(b))
       .slice(0, homepageLimits.events)
-      .sort((a, b) => eventStartTime(a) - eventStartTime(b))
-      .map(toEventCard);
+      .sort((a, b) => eventStartTime(a) - eventStartTime(b));
+    const recentPast = publicEvents(now)
+      .filter(
+        (record) =>
+          record.status !== "cancelled" &&
+          (record.status === "completed" || eventHasEnded(record, now)),
+      )
+      .sort((a, b) => byFeaturedOrder(a, b) || eventStartTime(b) - eventStartTime(a))
+      .slice(0, homepageLimits.events);
+    const events = (upcoming.length > 0 ? upcoming : recentPast).map(toEventCard);
 
     const learning = publicLearning(now)
       .filter((record) => record.featured)
@@ -411,6 +413,7 @@ export const mockPublicContentQueries: PublicContentQueries = {
       .map(toLearningCard);
 
     const articles = publicArticles(now)
+      .filter((record) => articleSection(record.category) === "resources")
       .sort(
         (a, b) =>
           Number(b.featured) - Number(a.featured) ||
@@ -673,11 +676,16 @@ export const mockPublicContentQueries: PublicContentQueries = {
       issues,
     );
     const tag = values(query.tag);
+    const section = single(query.section);
+    if (section !== undefined && section !== "news" && section !== "resources") {
+      issues.push("section: unsupported value");
+    }
     const limit = limitOf(query, issues);
     if (issues.length > 0) return { state: "invalid-filter", issues };
     const records = publicArticles(now)
       .filter(
         (record) =>
+          (section === undefined || articleSection(record.category) === section) &&
           matchesText(q, [record.title, record.summary, ...record.tags, record.body.join(" ")]) &&
           (category.length === 0 ||
             category.some((slug) => articleCategoryQuerySlugs[slug] === record.category)) &&

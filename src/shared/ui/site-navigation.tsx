@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { messages } from "@/shared/content/messages";
-import type { NavigationMenu } from "@/shared/content/navigation-menus";
+import { navigationMenus, type NavigationMenu } from "@/shared/content/navigation-menus";
 import { primaryNavigation } from "@/shared/domain/taxonomy";
 import { BrandLogo } from "@/shared/ui/brand-logo";
 import {
@@ -20,9 +20,13 @@ import {
 import { clsx as cn } from "clsx";
 import { SearchForm } from "@/shared/ui/search-input";
 
-function isCurrent(pathname: string, href: string): boolean {
+function isCurrent(pathname: string, href: string, menu?: NavigationMenu): boolean {
   if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (pathname === href || pathname.startsWith(`${href}/`)) return true;
+  if (!menu) return false;
+  return menu.groups.some((group) =>
+    group.links.some((link) => pathname === link.href || pathname.startsWith(`${link.href}/`)),
+  );
 }
 
 function MenuPanel({
@@ -45,7 +49,15 @@ function MenuPanel({
     >
       <div className="container-content grid grid-cols-[minmax(0,1fr)_19rem] gap-12 py-10 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-20 xl:py-12">
         <div className="flex flex-col justify-between gap-8">
-          <div className="grid grid-cols-3 gap-8">
+          <div
+            className={
+              menu.groups.length === 1
+                ? "grid grid-cols-1 gap-8"
+                : menu.groups.length === 2
+                  ? "grid grid-cols-2 gap-8"
+                  : "grid grid-cols-3 gap-8"
+            }
+          >
             {menu.groups.map((group) => (
               <div key={group.title}>
                 <p className="text-sm text-foreground-muted">{group.title}</p>
@@ -134,8 +146,8 @@ export function DesktopNavigation({ menus }: { menus: Record<string, NavigationM
     >
       <ul className="flex h-full items-center">
         {primaryNavigation.map((item) => {
-          const current = isCurrent(pathname, item.href);
           const menu = menus[item.href];
+          const current = isCurrent(pathname, item.href, menu);
           const expanded = open === item.href;
           const id = `menu${item.href.replace("/", "-")}`;
           return (
@@ -235,7 +247,14 @@ export function MobileNavigation() {
         >
           <ul>
             {primaryNavigation.map((item, index) => {
-              const current = isCurrent(pathname, item.href);
+              const menu = navigationMenus[item.href];
+              const current = isCurrent(pathname, item.href, menu);
+              const childLinks =
+                menu && (item.href === "/learning" || item.href === "/about")
+                  ? menu.groups
+                      .flatMap((group) => group.links)
+                      .filter((link) => link.href !== item.href)
+                  : [];
               return (
                 <li
                   key={item.href}
@@ -246,7 +265,7 @@ export function MobileNavigation() {
                     <Link
                       prefetch={false}
                       href={item.href}
-                      aria-current={current ? "page" : undefined}
+                      aria-current={current && pathname === item.href ? "page" : undefined}
                       className={cn(
                         "flex min-h-14 items-center font-display text-[clamp(1.75rem,8vw,2.5rem)] leading-tight",
                         current ? "text-accent" : "text-foreground-inverse hover:text-accent",
@@ -255,6 +274,24 @@ export function MobileNavigation() {
                       {item.label}
                     </Link>
                   </DialogClose>
+                  {childLinks.length > 0 ? (
+                    <ul className="pb-3">
+                      {childLinks.map((link) => (
+                        <li key={link.href}>
+                          <DialogClose asChild>
+                            <Link
+                              prefetch={false}
+                              href={link.href}
+                              aria-current={pathname === link.href ? "page" : undefined}
+                              className="flex min-h-11 items-center text-base text-foreground-muted-inverse hover:text-accent"
+                            >
+                              {link.label}
+                            </Link>
+                          </DialogClose>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               );
             })}

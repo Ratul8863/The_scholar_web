@@ -6,6 +6,7 @@ import { learningRecords } from "@/modules/learning/mock/learning-data";
 import { opportunityRecords } from "@/modules/opportunities/mock/opportunity-data";
 import { scholarshipRecords } from "@/modules/scholarships/mock/scholarship-data";
 import { isMockContentAllowed } from "@/server/mock-content";
+import { articlePath } from "@/shared/domain/taxonomy";
 import {
   isDesignSystemPreviewAvailable,
   isDesignSystemPreviewPath,
@@ -20,7 +21,9 @@ import {
  * returns the not-found page with HTTP 404.
  *
  * Detail routes use the same rewrite for unknown, unpublished and unavailable
- * slugs. Explicit old-slug aliases receive a permanent redirect.
+ * slugs. Explicit old-slug aliases receive a permanent redirect. An article
+ * requested under the other article family (/news or /resources) receives a
+ * permanent redirect to its one canonical URL.
  */
 export function proxy(request: NextRequest) {
   if (
@@ -31,7 +34,7 @@ export function proxy(request: NextRequest) {
   }
 
   const match = request.nextUrl.pathname.match(
-    /^\/(scholarships|opportunities|events|learning|resources)\/([^/]+)\/?$/,
+    /^\/(scholarships|opportunities|events|learning|resources|news)\/([^/]+)\/?$/,
   );
   if (match) {
     const family = match[1]!;
@@ -56,14 +59,26 @@ export function proxy(request: NextRequest) {
               ? learningRecords
               : articleRecords;
     const now = new Date();
+    const canonicalPath = (record: (typeof records)[number]) =>
+      "category" in record && (family === "resources" || family === "news")
+        ? articlePath(record.slug, record.category)
+        : `/${family}/${record.slug}`;
+    const redirectTo = (pathname: string) => {
+      const destination = request.nextUrl.clone();
+      destination.pathname = pathname;
+      return NextResponse.redirect(destination, 308);
+    };
+
     const current = records.find((record) => record.slug === slug);
-    if (current && isPubliclyVisible(current, now)) return NextResponse.next();
+    if (current && isPubliclyVisible(current, now)) {
+      const canonical = canonicalPath(current);
+      if (canonical === `/${family}/${slug}`) return NextResponse.next();
+      return redirectTo(canonical);
+    }
 
     const alias = records.find((record) => record.oldSlugs?.includes(slug));
     if (alias && isPubliclyVisible(alias, now) && alias.slug !== slug) {
-      const destination = request.nextUrl.clone();
-      destination.pathname = `/${family}/${alias.slug}`;
-      return NextResponse.redirect(destination, 308);
+      return redirectTo(canonicalPath(alias));
     }
     return NextResponse.rewrite(new URL("/detail-not-found", request.url));
   }
@@ -80,5 +95,6 @@ export const config = {
     "/events/:slug",
     "/learning/:slug",
     "/resources/:slug",
+    "/news/:slug",
   ],
 };

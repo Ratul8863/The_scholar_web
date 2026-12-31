@@ -1,6 +1,7 @@
 import "server-only";
 import listings from "@/modules/catalog/content/owner-listings.json";
 import calendar from "@/modules/catalog/content/owner-calendar-2027.json";
+import ownerOpportunities from "@/modules/catalog/content/owner-opportunities.json";
 import { countries, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 import {
   academicLevelSlugs,
@@ -14,6 +15,7 @@ import {
   opportunityCategoryDisplayLabel,
   opportunityCategoryQuerySlugs,
 } from "@/shared/domain/query-slugs";
+import { articleSection } from "@/shared/domain/taxonomy";
 import type { FilterDefinition } from "@/shared/ui/listing";
 
 function fromMap(
@@ -34,6 +36,10 @@ const ownerOrganizations = [
     name: item.organization,
   })),
   ...listings.internships.map((item) => ({
+    slug: item.organizationSlug,
+    name: item.organization,
+  })),
+  ...ownerOpportunities.opportunities.map((item) => ({
     slug: item.organizationSlug,
     name: item.organization,
   })),
@@ -122,7 +128,13 @@ export const learningFilters: FilterDefinition[] = [
 ];
 
 export const articleFilters: FilterDefinition[] = [
-  { name: "category", label: "Category", options: fromMap(articleCategoryQuerySlugs) },
+  {
+    name: "category",
+    label: "Category",
+    options: fromMap(articleCategoryQuerySlugs).filter(
+      (option) => articleSection(option.label) === "resources",
+    ),
+  },
   {
     name: "tag",
     label: "Tag",
@@ -137,6 +149,14 @@ export const articleFilters: FilterDefinition[] = [
       "planning",
       "resources",
     ].map((tag) => ({ value: tag, label: tag })),
+  },
+];
+
+export const newsFilters: FilterDefinition[] = [
+  {
+    name: "tag",
+    label: "Topic",
+    options: ["Site updates", "Listings", "Community"].map((tag) => ({ value: tag, label: tag })),
   },
 ];
 

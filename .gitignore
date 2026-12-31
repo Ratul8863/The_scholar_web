@@ -14,6 +14,7 @@ playwright-report/
 spikes/output/
 tsconfig.tsbuildinfo
 .audit-tmp/
+/tmp/
 
 # Large local verification evidence; keep only the written records (image sources)
 docs/evidence/**

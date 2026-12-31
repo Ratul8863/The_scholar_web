@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const principles = [
   {
     title: "Start with the source",
-    text: "Every listing links to the place where the information came from, so you can check it yourself.",
+    text: "Each listing says where its information came from and when it was last checked. Listings still awaiting verification are marked as such.",
   },
   {
     title: "Say when we do not know",

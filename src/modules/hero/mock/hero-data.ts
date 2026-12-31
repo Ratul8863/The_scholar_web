@@ -31,7 +31,7 @@ export const heroSlides: HeroSlide[] = [
     emphasis: "wherever you are.",
     subtitle:
       "Read free e-books and guides, follow online courses and join live sessions that support your studies.",
-    desktopImage: previewImages.libraryDome,
+    desktopImage: previewImages.libraryLongAisle,
     mobileImage: previewImages.studentHoodie,
     gallery: [
       previewImages.libraryLongAisle,

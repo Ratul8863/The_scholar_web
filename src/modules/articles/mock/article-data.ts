@@ -1,5 +1,6 @@
 import "server-only";
-import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
+import { listingImage } from "@/shared/content/listing-images";
+import type { PreviewImageKey } from "@/shared/content/preview-images";
 import type { ArticleCategory, ArticleRecord, Visibility } from "@/shared/domain/public-content";
 
 /**
@@ -231,7 +232,8 @@ const seeds: Seed[] = [
   {
     slug: "how-we-label-example-content",
     title: "How we label example content in this preview",
-    summary: "Everything you see here is fictional. This note explains why, and what comes next.",
+    summary:
+      "Some of what you see here is example material. This note explains what is real, what is not and what comes next.",
     category: "Announcements",
     tags: ["resources"],
     author: "The Scholar editors",
@@ -239,8 +241,10 @@ const seeds: Seed[] = [
     image: "libraryShelves",
     body: [
       "This is a private preview of The Scholar. Its purpose is to show how the finished service will look and behave.",
-      "## What is fictional",
-      "The scholarships, opportunities, organizations, events, authors and advertisers are invented. Dates are examples. External buttons lead to a reserved demonstration address.",
+      "## What comes from source notes",
+      "Scholarship and internship listings repeat source notes supplied by The Scholar team. They have not yet been checked against official sources, so each one is marked as awaiting verification and has no application link.",
+      "## What is an example",
+      "Other opportunities, organizations, events, learning resources, authors and advertisers are examples. Their dates are examples too, and their external buttons lead to a reserved demonstration address.",
       "## What the forms do",
       "Forms check what you enter and show the next screen. They do not create an account, register you for an event, subscribe you to email or send a message.",
       "## What happens before launch",
@@ -394,6 +398,151 @@ const seeds: Seed[] = [
       "Prepare two questions you want answered. How the program supports students who struggle is a good one, and the answer tells you a great deal.",
     ],
   },
+  /*
+   * News items for the preview. They describe changes to this preview site,
+   * or show how a future announcement will look. They name no real program
+   * and add no facts to any listing.
+   */
+  {
+    slug: "a-news-section-for-the-scholar",
+    title: "A News section for updates from The Scholar",
+    summary:
+      "Changes to the site and to the listings will now be announced in one place, separate from guides and articles.",
+    category: "News",
+    tags: ["Site updates"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-27T06:00:00Z",
+    image: "libraryReadingRoom",
+    body: [
+      "The Scholar now has a News section. It is the place for short updates about the site: new listings, changes to how information is shown, and notices that affect people who use it.",
+      "## News and Resources",
+      "Resources holds guides and articles that stay useful for a long time, such as how to ask for a reference. News holds dated updates that matter now. Each item appears in one section only and has one address, so a shared link always opens the same page.",
+      "## During the preview",
+      "This site is still a preview. The news items here describe changes to the preview itself, or show how future announcements will look. None of them adds information to a scholarship or opportunity listing.",
+    ],
+  },
+  {
+    slug: "scholarship-listings-added-for-review",
+    title: "110 scholarship listings added for review",
+    summary:
+      "The scholarship section now shows the listings supplied by The Scholar team. Each one is marked as awaiting verification.",
+    category: "News",
+    tags: ["Listings"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-24T06:00:00Z",
+    featured: true,
+    image: "campusCourtyardLawn",
+    body: [
+      "The scholarship section of the preview now shows 110 listings from the source lists supplied by The Scholar team. They replace the invented examples that were there before.",
+      "## What each listing shows",
+      "Each listing repeats what the source list says about the program: the country, the host, the level of study, the funding and, where the list gives one, the deadline. When the list does not give a detail, the listing says so instead of guessing.",
+      "## What is still missing",
+      "The source lists do not include links to the official program pages, so the listings do not have them yet. Many deadlines are also marked as unknown for the same reason.",
+      "## Before you rely on a listing",
+      "Every listing is marked as awaiting verification. Before launch, each one will be checked against its official source. Until then, confirm the details with the program itself before you apply.",
+    ],
+  },
+  {
+    slug: "internship-listings-join-opportunities",
+    title: "Eight internship listings join Opportunities",
+    summary:
+      "Internships from the supplied source list now appear in the Opportunities section, with the same review notice as scholarships.",
+    category: "News",
+    tags: ["Listings"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-22T06:00:00Z",
+    image: "officeTeam",
+    body: [
+      "Eight internships from the source list supplied by The Scholar team are now in the Opportunities section. Choose Internships in the category filter to see them together.",
+      "## The same rules as scholarships",
+      "Like the scholarship listings, the internships repeat what the source list says and mark anything it leaves out as unknown. They have no official links yet, and each one is marked as awaiting verification.",
+      "## The other opportunities",
+      "Fellowships, competitions, exchange programs and the other opportunity categories still show invented examples. They will be replaced with reviewed listings before launch.",
+    ],
+  },
+  {
+    slug: "search-from-every-page",
+    title: "Search is now available from every page",
+    summary:
+      "The search button in the header shows matching scholarships, opportunities, events, learning resources and articles as you type.",
+    category: "News",
+    tags: ["Site updates"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-20T06:00:00Z",
+    image: "deskGlassesNotebook",
+    oldSlugs: ["header-search-launch"],
+    body: [
+      "You no longer need to open a section before you search. The search button in the header is on every page.",
+      "## How it works",
+      "Type at least two characters. Suggestions appear in groups, one for each kind of content, and each suggestion opens the page it names. Press Enter, or choose to view all results, to open the full search page with a tab for each content type.",
+      "## With a keyboard",
+      "The search field takes focus as soon as it opens, and Escape closes it. On a phone, you can also search from the bottom of the menu.",
+    ],
+  },
+  {
+    slug: "follow-the-scholar",
+    title: "Follow The Scholar on Facebook, Instagram, LinkedIn and YouTube",
+    summary:
+      "The official channels and email address are now listed on the contact page and in the footer of every page.",
+    category: "News",
+    tags: ["Community"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-18T06:00:00Z",
+    image: "studentsCollaborating",
+    body: [
+      "The Scholar has official pages on Facebook, Instagram, LinkedIn and YouTube. You can find the links on the contact page and at the bottom of every page on this site.",
+      "## Writing to us",
+      "The official email address is thescholarbd@gmail.com. It is the right place for questions about the site and for corrections to a listing.",
+      "## Checking a channel",
+      "If you are unsure whether a page or message really comes from The Scholar, compare it with the links on the contact page. Those are the only official channels.",
+    ],
+  },
+  {
+    slug: "reading-the-scholar-in-bangla",
+    title: "বাংলায় লেখা পড়ুন The Scholar-এ",
+    summary: "নির্দেশিকা ও প্রবন্ধ এখন বাংলাতেও প্রকাশ করা যায়। সাইটের মেনু ও বোতাম ইংরেজিতেই থাকবে।",
+    category: "News",
+    tags: ["Site updates"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-16T06:00:00Z",
+    language: "bn",
+    image: "studentBackpackSmile",
+    body: [
+      "The Scholar-এ এখন ইংরেজির পাশাপাশি বাংলাতেও লেখা প্রকাশ করা যায়। বাংলা লেখাগুলো বাংলা হরফের উপযোগী ফন্টে দেখানো হয়, যাতে পড়তে সুবিধা হয়।",
+      "## কী বদলাচ্ছে না",
+      "সাইটের মেনু, বোতাম ও ফিল্টার ইংরেজিতেই থাকবে। আলাদা করে ভাষা বদলানোর কোনো বোতাম এখন নেই।",
+      "## প্রিভিউ সম্পর্কে",
+      "এটি সাইটের একটি প্রিভিউ। এখানে দেখানো বাংলা লেখাগুলো উদাহরণ হিসেবে রাখা হয়েছে।",
+    ],
+  },
+  {
+    slug: "example-deadline-change-notice",
+    title: "Example: how a deadline change will be announced",
+    summary:
+      "An example notice. It shows the format The Scholar will use when a program changes a published date.",
+    category: "News",
+    tags: ["Listings"],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-12T06:00:00Z",
+    body: [
+      "This is an example notice. It does not describe a real change to any program.",
+      "## What a real notice will include",
+      "The name of the program, the old date, the new date and the time zone. A link to the official page where the change was published. The date we checked it.",
+      "## What we will not do",
+      "We will not announce a change that we could not confirm with the program. If a date is uncertain, the listing will say that the date is unknown until it is confirmed.",
+    ],
+  },
+  {
+    slug: "sample-draft-news",
+    title: "Draft news record",
+    summary: "A draft news item that must not appear publicly.",
+    category: "News",
+    tags: [],
+    author: "The Scholar editors",
+    publishedAt: "2026-12-10T06:00:00Z",
+    visibility: "DRAFT_ONLY",
+    body: ["Draft."],
+  },
 ];
 
 export const articleRecords: ArticleRecord[] = seeds.map((seed, index) => ({
@@ -406,7 +555,16 @@ export const articleRecords: ArticleRecord[] = seeds.map((seed, index) => ({
   featured: seed.featured ?? false,
   sortPriority: 100 + index,
   publishedAt: seed.publishedAt,
-  ...(seed.image ? { image: previewImages[seed.image] } : {}),
+  ...(seed.image
+    ? {
+        image: listingImage({
+          kind: "article",
+          index,
+          text: [seed.title, seed.summary, seed.slug].join(" "),
+          preferred: seed.image,
+        }),
+      }
+    : {}),
   synthetic: true,
   category: seed.category,
   tags: seed.tags,

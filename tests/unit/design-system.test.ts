@@ -103,14 +103,12 @@ describe("approved taxonomy", () => {
     expect(fundingTypes).toContain("Unknown");
   });
 
-  it("keeps the seven primary navigation links", () => {
+  it("keeps the grouped primary navigation links", () => {
     expect(primaryNavigation.map((item) => item.label)).toEqual([
       "Home",
       "Scholarships",
       "Opportunities",
-      "Events",
-      "Free Learning",
-      "Resources",
+      "Learn",
       "About",
     ]);
   });
@@ -123,6 +121,7 @@ describe("approved taxonomy", () => {
       "Guides",
       "Announcements",
       "Educational Resources",
+      "News",
     ]);
   });
 });

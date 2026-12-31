@@ -13,6 +13,7 @@ const exploreLinks = [
   { label: "Events", href: "/events" },
   { label: "Free Learning", href: "/learning" },
   { label: "Resources", href: "/resources" },
+  { label: "News", href: "/news" },
   { label: "Search", href: "/search" },
 ] as const;
 
@@ -22,6 +23,7 @@ const discoverLinks = discoveryCategories
 
 const organizationLinks = [
   { label: messages.footer.about, href: "/about" },
+  { label: "Our Team", href: "/team" },
   { label: messages.footer.contact, href: "/contact" },
   { label: messages.footer.privacy, href: "/privacy" },
   { label: messages.footer.terms, href: "/terms" },

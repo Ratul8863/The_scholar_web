@@ -1,5 +1,6 @@
 import "server-only";
-import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
+import { listingImage } from "@/shared/content/listing-images";
+import type { PreviewImageKey } from "@/shared/content/preview-images";
 import type {
   EventCategory,
   EventRecord,
@@ -252,7 +253,16 @@ const syntheticEventRecords: EventRecord[] = seeds.map((seed, index) => {
     featured: seed.featured ?? false,
     sortPriority: seed.priority ?? 100 + index,
     publishedAt: "2026-10-01T00:00:00Z",
-    ...(seed.image ? { image: previewImages[seed.image] } : {}),
+    ...(seed.image
+      ? {
+          image: listingImage({
+            kind: "event",
+            index,
+            text: [seed.title, seed.summary, seed.slug].join(" "),
+            preferred: seed.image,
+          }),
+        }
+      : {}),
     synthetic: true,
     category: seed.category,
     ...(country ? { country: { iso2: country.iso2, name: country.name } } : {}),

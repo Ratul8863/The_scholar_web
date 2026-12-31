@@ -1,13 +1,14 @@
 import "server-only";
+import { organization } from "@/shared/content/organization";
 
-/** Public settings projection for the private frontend preview. Contact and social values are absent until approved. */
+/** Public settings projection for the private frontend preview. Contacts are the owner-supplied official details. */
 export const publicSettings = {
   brand: {
     name: "The Scholar",
     tagline: "Discover Your Global Future.",
   },
-  contactEmail: null,
-  socialLinks: [] as { label: string; url: string }[],
+  contactEmail: organization.email,
+  socialLinks: organization.social.map(({ label, href }) => ({ label, url: href })),
   adsEnabled: true,
   newsletterEnabled: true,
   /** Demonstration policy version for the newsletter consent control. Final wording depends on D10. */

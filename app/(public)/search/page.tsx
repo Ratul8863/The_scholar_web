@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const typeInfo: Record<SearchContentType, { label: string; path: string }> = {
-  scholarship: { label: "Scholarships", path: "/scholarships" },
-  opportunity: { label: "Opportunities", path: "/opportunities" },
-  event: { label: "Events", path: "/events" },
-  learning: { label: "Learning", path: "/learning" },
-  article: { label: "Articles", path: "/resources" },
+const typeInfo: Record<SearchContentType, { label: string }> = {
+  scholarship: { label: "Scholarships" },
+  opportunity: { label: "Opportunities" },
+  event: { label: "Events" },
+  learning: { label: "Learning" },
+  article: { label: "Articles" },
 };
 
 const browseLinks = [
@@ -29,6 +29,7 @@ const browseLinks = [
   { label: "Events", href: "/events" },
   { label: "Free Learning", href: "/learning" },
   { label: "Resources", href: "/resources" },
+  { label: "News", href: "/news" },
 ];
 
 function ResultItem({ item }: { item: SearchResult }) {
@@ -36,13 +37,13 @@ function ResultItem({ item }: { item: SearchResult }) {
   return (
     <li className="border-b border-border py-6">
       <p className="text-[0.9375rem] text-foreground-muted">
-        {info.label}
+        {item.href.startsWith("/news/") ? "News" : info.label}
         {item.countryName ? `, ${item.countryName}` : null}
       </p>
       <h3 className="mt-1 text-xl leading-snug font-semibold text-primary">
         <Link
           prefetch={false}
-          href={`${info.path}/${item.slug}`}
+          href={item.href}
           className="hover:underline hover:underline-offset-4"
         >
           {item.title}

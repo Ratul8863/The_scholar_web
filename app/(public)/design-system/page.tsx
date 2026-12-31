@@ -182,7 +182,7 @@ export default async function DesignSystemPage() {
     <>
       <PageHeader
         title="Design system preview"
-        description="Internal reference for the interface. Listings, people and organizations are fictional."
+        description="Internal reference for the interface. Scholarships and internships come from unverified source notes. Other listings, people and organizations are examples."
         breadcrumbs={[
           { label: messages.common.home, href: "/" },
           { label: "Design system preview" },

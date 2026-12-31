@@ -1,5 +1,6 @@
 import "server-only";
-import { previewImages, type PreviewImageKey } from "@/shared/content/preview-images";
+import { listingImage } from "@/shared/content/listing-images";
+import type { PreviewImageKey } from "@/shared/content/preview-images";
 import type {
   AcademicLevel,
   OpportunityCategory,
@@ -8,7 +9,10 @@ import type {
   Visibility,
 } from "@/shared/domain/public-content";
 import { opportunityCategories, type FundingType } from "@/shared/domain/taxonomy";
-import { ownerInternshipRecords } from "@/modules/catalog/content/owner-listings";
+import {
+  ownerInternshipRecords,
+  ownerOpportunityRecords,
+} from "@/modules/catalog/content/owner-listings";
 import { opportunityDetail } from "@/modules/catalog/mock/detail-content";
 import { countryByIso2, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 
@@ -458,7 +462,21 @@ const syntheticOpportunityRecords: OpportunityRecord[] = seeds.map((seed, index)
     featured: seed.featured ?? false,
     sortPriority: seed.priority ?? 100 + index,
     publishedAt: seed.publishedAt ?? "2026-10-01T00:00:00Z",
-    ...(seed.image ? { image: previewImages[seed.image] } : {}),
+    ...(seed.image
+      ? {
+          image: listingImage({
+            kind: seed.category === "Internships" ? "internship" : "opportunity",
+            index,
+            text: [
+              seed.title,
+              organization.name,
+              seed.slug,
+              ...subjectList.map((subject) => subject.name),
+            ].join(" "),
+            preferred: seed.image,
+          }),
+        }
+      : {}),
     synthetic: true,
     ...(seed.oldSlugs ? { oldSlugs: seed.oldSlugs } : {}),
     category: seed.category,
@@ -482,10 +500,17 @@ const syntheticOpportunityRecords: OpportunityRecord[] = seeds.map((seed, index)
   };
 });
 
-/** Owner internship notes replace fictional published internships. Other opportunity categories stay as preview fixtures. */
+const ownerOpportunityCategories = new Set(
+  ownerOpportunityRecords.map((record) => record.category),
+);
+
+/** Owner notes replace fictional published internships, and fictional published listings in categories that now have owner opportunities. Other opportunity categories stay as preview fixtures. */
 export const opportunityRecords: OpportunityRecord[] = [
   ...ownerInternshipRecords,
+  ...ownerOpportunityRecords,
   ...syntheticOpportunityRecords.filter(
-    (record) => record.category !== "Internships" || record.visibility !== "PUBLISHED",
+    (record) =>
+      record.visibility !== "PUBLISHED" ||
+      (record.category !== "Internships" && !ownerOpportunityCategories.has(record.category)),
   ),
 ];

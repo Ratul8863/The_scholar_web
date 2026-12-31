@@ -76,4 +76,38 @@ export const navigationMenus: Record<string, NavigationMenu> = {
     all: { label: "View all opportunities", href: "/opportunities" },
     image: previewImages.studentsCollaborating,
   },
+  "/learning": {
+    summary: "Events, free learning, guides and news from The Scholar.",
+    groups: [
+      {
+        title: "Sessions",
+        links: [{ label: "Events", href: "/events" }],
+      },
+      {
+        title: "Reading and updates",
+        links: [
+          { label: "Free Learning", href: "/learning" },
+          { label: "Resources", href: "/resources" },
+          { label: "News", href: "/news" },
+        ],
+      },
+    ],
+    all: { label: "View free learning", href: "/learning" },
+    image: previewImages.libraryReadingRoom,
+  },
+  "/about": {
+    summary: "Who we are, the people behind The Scholar, and how to reach us.",
+    groups: [
+      {
+        title: "The Scholar",
+        links: [
+          { label: "About The Scholar", href: "/about" },
+          { label: "Our Team", href: "/team" },
+          { label: "Contact", href: "/contact" },
+        ],
+      },
+    ],
+    all: { label: "About The Scholar", href: "/about" },
+    image: previewImages.studentsCollaborating,
+  },
 };

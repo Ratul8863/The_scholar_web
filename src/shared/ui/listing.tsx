@@ -10,6 +10,8 @@ import type {
   ScholarshipCardDto,
 } from "@/modules/catalog/application/public-queries";
 import { statusLabels } from "@/modules/catalog/application/visibility";
+import { showsFullEventPoster } from "@/shared/content/owner-event-images";
+import { organizationWithPlace } from "@/shared/domain/labels";
 import { Breadcrumb, type BreadcrumbItem } from "@/shared/ui/breadcrumb";
 import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
 import { GetForm } from "@/shared/ui/get-form";
@@ -129,7 +131,7 @@ export function ListingSearch({
       role="search"
       action={action}
       method="get"
-      className="flex max-w-xl rounded-sm border border-border-strong bg-surface p-1.5"
+      className="flex max-w-xl rounded-sm border border-border-strong bg-surface p-1.5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-focus in-[.on-inverse]:has-[input:focus-visible]:outline-focus-inverse"
     >
       {hidden
         ? Object.entries(hidden).flatMap(([key, item]) =>
@@ -535,7 +537,11 @@ function Thumb({
         alt=""
         fill
         sizes={sizes}
-        className="object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none"
+        className={
+          showsFullEventPoster(image.src)
+            ? "object-contain"
+            : "object-cover transition-transform duration-700 ease-standard group-hover:scale-[1.03] motion-reduce:transition-none"
+        }
       />
     </div>
   );
@@ -565,7 +571,7 @@ export function ScholarshipResult({ item }: { item: ScholarshipCardDto }) {
       />
       <div className="min-w-0">
         <p className="text-[0.9375rem] text-foreground-muted">
-          {item.organization}, {item.country}
+          {organizationWithPlace(item.organization, item.country)}
         </p>
         <h2 className="mt-1 text-xl leading-snug font-semibold text-primary md:text-2xl md:leading-snug">
           <Link prefetch={false} href={item.href} className={resultLink}>
@@ -648,15 +654,25 @@ function eventDayLabel(day: string) {
 /** Agenda rows led by the date. */
 export function EventResult({ item }: { item: EventCardDto }) {
   return (
-    <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-border py-8 first:pt-0 md:grid-cols-[6rem_minmax(0,1fr)_12rem] md:gap-x-7">
-      <time dateTime={item.startsAt} className="text-primary">
-        <span className="block font-display text-[3rem] leading-[0.9] md:text-[4.25rem]">
-          {eventDayLabel(item.day)}
-        </span>
-        <span className="mt-2 block text-[0.9375rem]">{item.month}</span>
-      </time>
+    <article
+      className={cn(
+        "group relative grid gap-x-4 border-b border-border py-8 first:pt-0 md:gap-x-7",
+        item.startsAt
+          ? "grid-cols-[4.25rem_minmax(0,1fr)] md:grid-cols-[6rem_minmax(0,1fr)_12rem]"
+          : "grid-cols-1 md:grid-cols-[minmax(0,1fr)_12rem]",
+      )}
+    >
+      {item.startsAt ? (
+        <time dateTime={item.startsAt} className="text-primary">
+          <span className="block font-display text-[3rem] leading-[0.9] md:text-[4.25rem]">
+            {eventDayLabel(item.day)}
+          </span>
+          <span className="mt-2 block text-[0.9375rem]">{item.month}</span>
+        </time>
+      ) : null}
       <div className="min-w-0">
         <p className="text-[0.9375rem] text-foreground-muted">
+          {item.startsAt ? null : "Date not listed, "}
           {item.category}, {item.format.toLowerCase()}
         </p>
         <h2 className="mt-1 text-xl leading-snug font-semibold text-primary md:text-2xl md:leading-snug">
@@ -676,7 +692,14 @@ export function EventResult({ item }: { item: EventCardDto }) {
           {item.registrationDeadline ? `, closes ${item.registrationDeadline}` : ""}
         </p>
       </div>
-      <Thumb image={item.image} className="hidden aspect-[4/3] self-start md:block" sizes="192px" />
+      <Thumb
+        image={item.image}
+        className={cn(
+          "hidden self-start md:block",
+          showsFullEventPoster(item.image?.src) ? "aspect-[1672/941] w-48" : "aspect-[4/3]",
+        )}
+        sizes="192px"
+      />
     </article>
   );
 }
@@ -711,12 +734,12 @@ export function LearningResult({ item }: { item: LearningCardDto }) {
 }
 
 /** Magazine rows with the text first and the photograph at the end. */
-export function ArticleResult({ item }: { item: ArticleCardDto }) {
+export function ArticleResult({ item, label }: { item: ArticleCardDto; label?: string }) {
   return (
     <article className="group relative grid grid-cols-[minmax(0,1fr)_6.5rem] gap-x-5 border-b border-border py-7 first:pt-0 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-x-10">
       <div className="min-w-0">
         <p className="text-[0.9375rem] text-foreground-muted">
-          {item.category}, <time dateTime={item.publishedAt}>{item.dateLabel}</time>
+          {label ?? item.category}, <time dateTime={item.publishedAt}>{item.dateLabel}</time>
         </p>
         <h2
           lang={item.language}

@@ -13,12 +13,16 @@ import {
 import { searchContentTypes } from "../../src/shared/domain/public-content";
 import {
   academicLevels,
+  articlePath,
   degreeTypes,
+  newsCategory,
   opportunityCategories,
 } from "../../src/shared/domain/taxonomy";
+import { articleRecords } from "../../src/modules/articles/mock/article-data";
 import {
   ownerEventRecords,
   ownerInternshipRecords,
+  ownerOpportunityRecords,
   ownerScholarshipRecords,
 } from "../../src/modules/catalog/content/owner-listings";
 
@@ -108,7 +112,7 @@ describe("mock public search", () => {
       for (const item of group.items) {
         expect(item.type).toBe(group.type);
         expect(Object.keys(item).sort()).toEqual(
-          expect.arrayContaining(["id", "type", "title", "summary", "slug"]),
+          expect.arrayContaining(["id", "type", "title", "summary", "slug", "href"]),
         );
         expect(item).not.toHaveProperty("text");
       }
@@ -192,6 +196,11 @@ describe("mock listings and visibility", () => {
     expect(homepage.opportunities.length).toBeGreaterThan(0);
     expect(homepage.opportunities.length).toBeLessThanOrEqual(6);
     expect(homepage.events.length).toBeLessThanOrEqual(4);
+    expect(
+      homepage.events.some(
+        (event) => event.slug === "career-readiness-and-linkedin-mastery-webinar-2026",
+      ),
+    ).toBe(true);
     expect(homepage.scholarships.length).toBeLessThanOrEqual(6);
     expect(homepage.learning.length).toBeLessThanOrEqual(4);
     expect(homepage.articles.length).toBeLessThanOrEqual(4);
@@ -212,10 +221,85 @@ describe("mock listings and visibility", () => {
   });
 });
 
-describe("owner listing integrity", () => {
-  const owner = [...ownerScholarshipRecords, ...ownerInternshipRecords];
+describe("news and resources", () => {
+  async function articles(section?: string) {
+    const result = await mockPublicContentQueries.listArticles({
+      limit: 24,
+      ...(section ? { section } : {}),
+    });
+    if (result.state !== "ok") throw new Error("Expected article list");
+    return result.page.items;
+  }
 
-  it("keeps all 110 source scholarships, 16 calendar scholarships, 8 internships and 1 event", () => {
+  it("lists News articles only under /news and the other articles only under /resources", async () => {
+    const news = await articles("news");
+    const resources = await articles("resources");
+    expect(news.length).toBeGreaterThan(0);
+    expect(resources.length).toBeGreaterThan(0);
+    for (const item of news) {
+      expect(item.category).toBe(newsCategory);
+      expect(item.href).toBe(`/news/${item.slug}`);
+    }
+    for (const item of resources) {
+      expect(item.category).not.toBe(newsCategory);
+      expect(item.href).toBe(`/resources/${item.slug}`);
+    }
+    const all = await articles();
+    expect(all).toHaveLength(news.length + resources.length);
+    expect(new Set(all.map((item) => item.slug)).size).toBe(all.length);
+  });
+
+  it("gives every article record exactly one canonical path", () => {
+    for (const record of articleRecords) {
+      const path = articlePath(record.slug, record.category);
+      expect(path).toBe(
+        record.category === newsCategory ? `/news/${record.slug}` : `/resources/${record.slug}`,
+      );
+    }
+    const slugs = articleRecords.map((record) => record.slug);
+    const aliases = articleRecords.flatMap((record) => record.oldSlugs ?? []);
+    expect(new Set([...slugs, ...aliases]).size).toBe(slugs.length + aliases.length);
+  });
+
+  it("rejects an unsupported section and hides draft news", async () => {
+    expect((await mockPublicContentQueries.listArticles({ section: "blog" })).state).toBe(
+      "invalid-filter",
+    );
+    expect((await mockPublicContentQueries.getArticleBySlug("sample-draft-news")).state).toBe(
+      "not-found",
+    );
+    const news = await articles("news");
+    expect(news.map((item) => item.slug)).not.toContain("sample-draft-news");
+  });
+
+  it("redirects an old news slug to the current slug", async () => {
+    expect(await mockPublicContentQueries.getArticleBySlug("header-search-launch")).toEqual({
+      state: "redirect",
+      slug: "search-from-every-page",
+    });
+  });
+
+  it("links search results and homepage resources to canonical paths", async () => {
+    const search = await mockPublicContentQueries.searchPublicContent({
+      q: "listings",
+      type: "article",
+      limit: 24,
+    });
+    if (search.state !== "typed") throw new Error("Expected typed results");
+    expect(search.page.items.some((item) => item.href.startsWith("/news/"))).toBe(true);
+    for (const item of search.page.items) {
+      const record = articleRecords.find((candidate) => candidate.id === item.id)!;
+      expect(item.href).toBe(articlePath(record.slug, record.category));
+    }
+    const homepage = await mockPublicContentQueries.getHomepage();
+    for (const item of homepage.articles) expect(item.href.startsWith("/resources/")).toBe(true);
+  });
+});
+
+describe("owner listing integrity", () => {
+  const owner = [...ownerScholarshipRecords, ...ownerInternshipRecords, ...ownerOpportunityRecords];
+
+  it("keeps all 110 source scholarships, 16 calendar scholarships, 8 internships, 15 opportunities and 1 event", () => {
     expect(
       ownerScholarshipRecords.filter((record) => record.id.startsWith("sch-real-")),
     ).toHaveLength(110);
@@ -224,6 +308,7 @@ describe("owner listing integrity", () => {
     ).toHaveLength(16);
     expect(ownerScholarshipRecords).toHaveLength(126);
     expect(ownerInternshipRecords).toHaveLength(8);
+    expect(ownerOpportunityRecords).toHaveLength(15);
     expect(ownerEventRecords).toHaveLength(1);
     expect(new Set(owner.map((record) => record.slug)).size).toBe(owner.length);
     expect(new Set(ownerEventRecords.map((record) => record.slug)).size).toBe(1);
@@ -242,14 +327,77 @@ describe("owner listing integrity", () => {
         expect(record.sourceUrl).toBe("");
       }
     }
-    for (const record of ownerInternshipRecords) {
+    for (const record of [...ownerInternshipRecords, ...ownerOpportunityRecords]) {
       expect(record.fundingDetails).toBeTruthy();
       expect(record.host).toBeTruthy();
       expect(record.duration).toBeTruthy();
       expect(record.nationalityNote).toBeTruthy();
     }
+    expect(
+      ownerOpportunityRecords.find((record) => record.slug === "hansen-leadership-institute-2027")
+        ?.fundingType,
+    ).toBe("Fully Funded");
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "global-undergraduate-exchange-program-global-ugrad-2027-28",
+      )?.fundingType,
+    ).toBe("Unknown");
+    expect(
+      ownerOpportunityRecords.find((record) => record.slug === "amgen-scholars-asia-program-2027")
+        ?.category,
+    ).toBe("Research Grants");
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "global-impact-fellowship-summer-2027",
+      )?.deadline.opensAt,
+    ).toBe("2027-01-18T00:00:00Z");
+    expect(
+      ownerOpportunityRecords
+        .filter((record) => record.id >= "opp-real-014" && record.id <= "opp-real-018")
+        .every(
+          (record) =>
+            record.category === "Research Grants" && record.fundingType !== "Fully Funded",
+        ),
+    ).toBe(true);
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "international-summer-program-2027-university-of-osaka",
+      )?.deadline.deadlineAt,
+    ).toBe("2027-01-08T00:00:00Z");
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "asci-international-summer-research-programme-2027",
+      )?.deadline.opensAt,
+    ).toBe("2027-01-07T00:00:00Z");
+    expect(
+      ownerOpportunityRecords
+        .filter((record) => record.category === "Leadership Programs")
+        .every((record) => record.fundingType !== "Fully Funded"),
+    ).toBe(true);
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "friends-forever-international-global-immersion-2027",
+      )?.deadline.mode,
+    ).toBe("ROLLING");
+    expect(
+      ownerOpportunityRecords.find(
+        (record) => record.slug === "sister-cities-international-youth-leadership-summit-2027",
+      )?.documents,
+    ).toBeUndefined();
     expect(ownerEventRecords[0]?.recordingUrl).toContain("youtu.be/RvPTJwrmLnQ");
-    expect(ownerEventRecords[0]?.startsAt).toBeUndefined();
+    expect(ownerEventRecords[0]?.startsAt).toBe("2026-12-18T14:00:00Z");
+    expect(ownerEventRecords[0]?.timezone).toBe("Asia/Dhaka");
+    expect(ownerEventRecords[0]?.format).toBe("ONLINE");
+    expect(ownerEventRecords[0]?.venue).toBe("Google Meet");
+    expect(ownerEventRecords[0]?.status).toBe("completed");
+    expect(ownerEventRecords[0]?.endsAt).toBeUndefined();
+    expect(ownerEventRecords[0]?.speakers.map((speaker) => speaker.name)).toEqual([
+      "Aitijya Sarkar",
+      "Shraboni Das Shormi",
+    ]);
+    expect(ownerEventRecords[0]?.image?.src).toBe(
+      "/media/events/career-readiness-and-linkedin-mastery-webinar-2026.png",
+    );
   });
 
   it("keeps owner listings out of production and staging", () => {

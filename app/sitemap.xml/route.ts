@@ -46,7 +46,9 @@ export async function GET(request: Request) {
     "/events",
     "/learning",
     "/resources",
+    "/news",
     "/about",
+    "/team",
     "/contact",
   ];
 
