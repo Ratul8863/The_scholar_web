@@ -39,7 +39,7 @@
       "nationalityNote": "International university students",
       "host": "University of San Diego, USA",
       "duration": "29 June – 20 July 2027",
-      "image": "discussionCircle",
+      "image": "leadershipWorkshop",
       "featured": false,
       "sortPriority": 9
     },
@@ -83,7 +83,7 @@
       "nationalityNote": "Bangladeshi undergraduate students",
       "host": "USA",
       "duration": "One academic semester",
-      "image": "studentCampusSteps",
+      "image": "airportTerminal",
       "featured": false,
       "sortPriority": 10
     },
@@ -126,7 +126,7 @@
       "nationalityNote": "Undergraduate students enrolled at universities in Asian countries",
       "host": "Singapore, Japan, China and India",
       "duration": "Approximately 8–10 weeks",
-      "image": "laboratorySamples",
+      "image": "chemistryGlassware",
       "featured": false,
       "sortPriority": 11
     },
@@ -169,7 +169,7 @@
       "nationalityNote": "International students, young leaders and professionals",
       "host": "Istanbul, Türkiye",
       "duration": "15–18 April 2027",
-      "image": "seminarListening",
+      "image": "istanbulCampus",
       "featured": false,
       "sortPriority": 12
     },
@@ -213,7 +213,7 @@
       "nationalityNote": "High school, college and university students",
       "host": "Singapore, Malaysia and Thailand",
       "duration": "27 July – 1 August 2027",
-      "image": "studentsCollaborating",
+      "image": "studentsProjectTalk",
       "featured": false,
       "sortPriority": 13
     },
@@ -263,7 +263,7 @@
       "nationalityNote": "International students worldwide",
       "host": "Aalto University, Finland",
       "duration": "12 weeks",
-      "image": "laboratorySamples",
+      "image": "engineeringStudentsLab",
       "featured": false,
       "sortPriority": 14
     },
@@ -312,7 +312,7 @@
       "nationalityNote": "International students, including Bangladeshis",
       "host": "Taiwan",
       "duration": "60–90 days",
-      "image": "researcherMicroscope",
+      "image": "microscopeLab",
       "featured": false,
       "sortPriority": 15
     },
@@ -364,7 +364,7 @@
       "nationalityNote": "International students outside Mainland China",
       "host": "Tsinghua University, China",
       "duration": "Minimum 6 weeks, June–September 2027",
-      "image": "engineeringTeam",
+      "image": "researcherMicroscope",
       "featured": false,
       "sortPriority": 16
     },
@@ -414,7 +414,7 @@
       "nationalityNote": "International students, including Bangladeshis",
       "host": "The University of Osaka, Japan",
       "duration": "13 July – 24 August 2027",
-      "image": "researcherMicroscope",
+      "image": "japanCampusHouse",
       "featured": false,
       "sortPriority": 17
     },
@@ -555,7 +555,7 @@
       "nationalityNote": "International students welcome. Bangladesh eligible: Yes, subject to affiliation",
       "host": "Washington, DC, United States",
       "duration": "20–26 June 2027",
-      "image": "seminarListening",
+      "image": "conferenceSession",
       "featured": false,
       "sortPriority": 20
     },
@@ -714,7 +714,7 @@
       "nationalityNote": "International programme. International applicants can enquire",
       "host": "Online",
       "duration": "12 weeks; launch 27 January 2027",
-      "image": "learnerHeadphones",
+      "image": "onlineHeadphones",
       "featured": false,
       "sortPriority": 23
     }

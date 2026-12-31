@@ -133,7 +133,7 @@ const seeds: Seed[] = [
     deadline: fixed("2027-03-25T00:00:00Z"),
     featured: true,
     priority: 5,
-    image: "engineeringTeam",
+    image: "classroomLaptopStudy",
   },
   {
     slug: "sample-academic-conference-call",
@@ -150,7 +150,7 @@ const seeds: Seed[] = [
     deadline: rolling,
     featured: true,
     priority: 6,
-    image: "speakerOnStage",
+    image: "conferenceAudience",
   },
   {
     slug: "sample-training-program",
@@ -164,7 +164,7 @@ const seeds: Seed[] = [
     subjects: ["education"],
     funding: "Tuition Waiver",
     deadline: fixed("2027-06-01T00:00:00Z"),
-    image: "raisedHand",
+    image: "lecturerWhiteboard",
   },
   {
     slug: "sample-leadership-program",
@@ -194,7 +194,7 @@ const seeds: Seed[] = [
     subjects: ["public-health"],
     funding: "Self-Funded / Financial Aid",
     deadline: unknownDeadline,
-    image: "studentsWithBooks",
+    image: "volunteerSchoolboys",
   },
   {
     slug: "sample-international-opportunity",
@@ -209,7 +209,7 @@ const seeds: Seed[] = [
     subjects: ["engineering"],
     funding: "Professor Funded",
     deadline: fixed("2027-07-10T00:00:00Z"),
-    image: "studentDrafting",
+    image: "designWorkshop",
   },
   {
     slug: "sample-withdrawn-opportunity",
@@ -308,7 +308,7 @@ const extras: Record<
     {
       title: "Laboratory Skills Training",
       summary: "Practical training in safe, repeatable laboratory work.",
-      image: "laboratorySamples",
+      image: "chemistryBench",
     },
     {
       title: "Academic English Training Course",
@@ -320,7 +320,7 @@ const extras: Record<
     {
       title: "Student Government Exchange Week",
       summary: "Meet student representatives and compare how they solve campus problems.",
-      image: "campusDusk",
+      image: "studentsCollaborating",
     },
     {
       title: "Women in Engineering Leadership Lab",
@@ -337,7 +337,7 @@ const extras: Record<
     {
       title: "River Cleanup Coordinator",
       summary: "Organize volunteers and record what is collected along the river.",
-      image: "travellersWhiteWall",
+      image: "riverCleanup",
     },
   ],
   "Other International Opportunities": [
@@ -349,7 +349,7 @@ const extras: Record<
     {
       title: "Heritage Conservation Camp",
       summary: "Two weeks of careful repair work on a historic courtyard.",
-      image: "heroStudentsBuilding",
+      image: "heritageRestoration",
     },
   ],
 };

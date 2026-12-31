@@ -99,6 +99,46 @@ Same source, license and pending approval status as above. The photographer colu
 
 The image mapping used by the application is in `src/shared/content/preview-images.ts`.
 
+### Added on 31 December 2026 for subject-matched listing photographs
+
+Same Pexels License and pending owner approval as the preview set. These files are stored in `public/media/listings/`. They illustrate the subject of a listing. They do not depict The Scholar students, partners, or verified host organisations. The UNICEF tent photograph is used only on the UNICEF internship listing. Alt text describes the visible scene. These photographs must not be presented as official programme photography.
+
+| Local file | Pexels photo ID | Source page | Dimensions | Used for |
+|---|---:|---|---|---|
+| `physics-lab-students.jpg` | 6208709 | <https://www.pexels.com/photo/6208709/> | 1400 × 933 | Physics and engineering internship |
+| `marine-turtle-research.jpg` | 33336288 | <https://www.pexels.com/photo/marine-biologist-holding-sea-turtle-up-close-33336288/> | 1400 × 787 | Marine and field research internship |
+| `modern-lab-scientists.jpg` | 8442273 | <https://www.pexels.com/photo/8442273/> | 1400 × 935 | STEM research internship |
+| `unicef-tent-classroom.jpg` | 33720879 | <https://www.pexels.com/photo/outdoor-classroom-in-afghanistan-refugee-camp-33720879/> | 1400 × 1050 | UNICEF internship only |
+| `medical-lab-students.jpg` | 40117751 | <https://www.pexels.com/photo/diverse-group-of-students-in-medical-lab-40117751/> | 1400 × 933 | Laboratory research placement |
+| `chemistry-bench.jpg` | 3735780 | <https://www.pexels.com/photo/scientists-in-laboratory-3735780/> | 1400 × 933 | Chemistry and life-science laboratory |
+| `software-developer.jpg` | 39342696 | <https://www.pexels.com/photo/39342696/> | 1400 × 933 | Software and mobility internship |
+| `office-meeting.jpg` | 8554067 | <https://www.pexels.com/photo/people-having-a-meeting-in-the-office-8554067/> | 1400 × 933 | International organisation internship |
+| `leadership-workshop.jpg` | 18999565 | <https://www.pexels.com/photo/audience-during-presentation-18999565/> | 1400 × 933 | Leadership programme |
+| `airport-terminal.jpg` | 33598030 | <https://www.pexels.com/photo/busy-airport-terminal-with-travelers-and-luggage-33598030/> | 1400 × 933 | Exchange programme |
+| `chemistry-glassware.jpg` | 5428255 | <https://www.pexels.com/photo/chemistry-class-objects-on-a-wooden-surface-5428255/> | 1400 × 933 | Biotechnology research |
+| `istanbul-campus.jpg` | 15247433 | <https://www.pexels.com/photo/view-of-a-university-campus-in-istanbul-turkey-15247433/> | 1400 × 1867 | Türkiye listing and scholarships |
+| `students-project-talk.jpg` | 5965518 | <https://www.pexels.com/photo/cheerful-diverse-students-discussing-project-5965518/> | 1400 × 933 | Social-impact fellowship |
+| `engineering-students-lab.jpg` | 6208726 | <https://www.pexels.com/photo/students-doing-a-research-6208726/> | 1400 × 2100 | Summer research programme |
+| `microscope-lab.jpg` | 8539652 | <https://www.pexels.com/photo/microscope-on-desk-in-lab-8539652/> | 1400 × 2100 | Research internship |
+| `classroom-laptop-study.jpg` | 8199761 | <https://www.pexels.com/photo/students-studying-together-while-looking-at-the-screen-of-a-laptop-8199761/> | 1400 × 933 | Classroom innovation challenge |
+| `conference-session.jpg` | 18999176 | <https://www.pexels.com/photo/people-sitting-at-the-table-at-a-conference-18999176/> | 1400 × 933 | Conference or summit |
+| `lecturer-whiteboard.jpg` | 10498797 | <https://www.pexels.com/photo/man-giving-a-lecture-10498797/> | 1400 × 933 | Teaching and training |
+| `volunteer-schoolboys.jpg` | 18449721 | <https://www.pexels.com/photo/volunteer-watching-schoolboys-18449721/> | 1400 × 932 | School volunteer work |
+| `river-cleanup.jpg` | 36713108 | <https://www.pexels.com/photo/volunteers-cleaning-lakeside-environment-outdoors-36713108/> | 1400 × 788 | Environmental volunteer work |
+| `heritage-restoration.jpg` | 36054139 | <https://www.pexels.com/photo/historical-building-restoration-with-scaffolding-36054139/> | 1400 × 933 | Heritage conservation |
+| `online-headphones.jpg` | 7283630 | <https://www.pexels.com/photo/woman-using-a-laptop-with-headphones-7283630/> | 1400 × 933 | Online leadership programme |
+| `seoul-campus.jpg` | 8651558 | <https://www.pexels.com/photo/people-walking-inside-a-university-8651558/> | 1400 × 933 | South Korea scholarships |
+| `tokyo-university.jpg` | 38417378 | <https://www.pexels.com/photo/historic-university-building-with-lush-green-lawn-38417378/> | 1400 × 933 | Japan scholarships |
+| `japan-campus-house.jpg` | 37682264 | <https://www.pexels.com/photo/37682264/> | 1400 × 933 | Japan scholarships and programmes |
+| `china-university.jpg` | 41625273 | <https://www.pexels.com/photo/brick-university-building-with-students-gathering-41625273/> | 1400 × 2103 | China scholarships |
+| `hong-kong-college.jpg` | 20349051 | <https://www.pexels.com/photo/pink-flowers-on-fence-by-college-building-in-hong-kong-20349051/> | 1400 × 933 | Hong Kong scholarships |
+| `tropical-campus.jpg` | 38692529 | <https://www.pexels.com/photo/38692529/> | 1400 × 1050 | Singapore, Malaysia, Thailand and Brunei scholarships |
+| `design-workshop.jpg` | 7181116 | <https://www.pexels.com/photo/people-using-a-laptop-computer-to-discuss-product-design-7181116/> | 1400 × 933 | Design studio |
+| `coding-laptop.jpg` | 4974912 | <https://www.pexels.com/photo/4974912/> | 1400 × 933 | Computing work |
+| `team-meeting.jpg` | 4623195 | <https://www.pexels.com/photo/4623195/> | 1400 × 932 | Team collaboration |
+| `students-bench-laptop.jpg` | 5538591 | <https://www.pexels.com/photo/diverse-students-using-laptop-for-teamwork-on-bench-5538591/> | 1400 × 933 | Student project work |
+| `lecture-room.jpg` | 10498796 | <https://www.pexels.com/photo/instructor-giving-a-lecture-in-a-lecture-room-10498796/> | 1400 × 933 | Lecture or class |
+
 ## Other assets
 
 | Asset | Source and license | Approval |

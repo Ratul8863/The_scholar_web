@@ -56,7 +56,7 @@
         "note": "Embassy Recommendation: Usually announced around April-May for the following academic year, but dates vary. 2027 Bangladesh Research Student application: Closed. 2027 Bangladesh Undergraduate application: Closed. University Recommendation: Different application periods according to the university. April/October 2027 arrival options depend on category and selection route."
       },
       "sourceLabel": "MEXT official scholarship programme. Embassy of Japan in Bangladesh - MEXT 2027 announcement. Ministry of Education, Japan.",
-      "image": "historicQuadrangle",
+      "image": "studentsCollaborating",
       "featured": false,
       "sortPriority": 1
     },
@@ -111,7 +111,7 @@
         "note": "No single nationwide opening date or deadline. Applications are generally handled through participating universities. EJU reservation applications follow the relevant EJU application period. The university sets the internal recommendation deadline."
       },
       "sourceLabel": "JASSO official scholarship guidelines. JASSO official website. Study in Japan - Scholarship information.",
-      "image": "campusStoneFacade",
+      "image": "tokyoUniversity",
       "featured": true,
       "sortPriority": 2
     },
@@ -235,7 +235,7 @@
         "deadlineAt": "2027-01-31T00:00:00Z"
       },
       "sourceLabel": "Honjo Foundation - Official foreign student scholarship. Study in Japan - Honjo scholarship profile. Honjo International Scholarship Foundation.",
-      "image": "campusYellowBuilding",
+      "image": "japanCampusHouse",
       "featured": true,
       "sortPriority": 4
     },
@@ -303,7 +303,7 @@
         "deadlineAt": "2026-10-31T00:00:00Z"
       },
       "sourceLabel": "2027 Rotary Yoneyama overseas scholarship announcement. Official overseas candidate application guidelines. General eligibility requirements. Designated School application process.",
-      "image": "libraryReadingRoom",
+      "image": "lectureRoom",
       "featured": false,
       "sortPriority": 5
     },
@@ -362,7 +362,7 @@
         "deadlineAt": "2027-02-26T00:00:00Z"
       },
       "sourceLabel": "World Bank - JJ/WBGSP official programme. World Bank Scholarships Programme. ADB-JSP university eligibility example - not the same programme.",
-      "image": "studentsWithBooks",
+      "image": "lectureHall",
       "featured": true,
       "sortPriority": 6
     },
@@ -428,7 +428,7 @@
         "note": "Embassy Recommendation: Follows the Japanese Embassy in Bangladesh annual schedule. University Recommendation: Department-specific. Important 2027 change: MEXT University Recommendation - General Category is expected to be discontinued from AY2027. Some specialised categories remain available, including the Global Network Project category for selected nationalities. For one University of Tokyo graduate-school scheme, Bangladesh is explicitly included among seven eligible nationalities, with October 2028 enrolment information expected in summer 2027."
       },
       "sourceLabel": "University of Tokyo - MEXT Scholarship. UTokyo Graduate School - 2027 MEXT recommendation update. UTokyo School of Science - MEXT information. Embassy of Japan in Bangladesh - MEXT announcement.",
-      "image": "lectureHall",
+      "image": "lectureTheatre",
       "featured": false,
       "sortPriority": 7
     },
@@ -505,7 +505,7 @@
         "note": "Opening date: Depends on the programme and intake. Deadline: Published in the G30 admission schedule. Scholarship assessment: Generally associated with admission. Exact 2027 deadlines: Must be confirmed in the programme-specific admission guide."
       },
       "sourceLabel": "Nagoya University - G30 Undergraduate Scholarship. Nagoya University G30 Admissions. Nagoya University official website.",
-      "image": "campusCourtyardLawn",
+      "image": "studentCampusSteps",
       "featured": false,
       "sortPriority": 8
     },
@@ -1538,7 +1538,7 @@
         "deadlineAt": "2027-01-10T00:00:00Z"
       },
       "sourceLabel": "Chinese Embassy in Bangladesh - 2027-2028 CSC notice. University Grants Commission - CSC eligibility and documents. China Scholarship Council application portal",
-      "image": "historicQuadrangle",
+      "image": "chinaUniversity",
       "featured": true,
       "sortPriority": 25
     },
@@ -1715,7 +1715,7 @@
         "deadlineAt": "2027-02-25T00:00:00Z"
       },
       "sourceLabel": "HUST - 2027 Silk Road Scholarship. NUAA - 2027 Silk Road Scholarship. Central South University - 2027 Silk Road Scholarship",
-      "image": "libraryReadingRoom",
+      "image": "redBrickBuilding",
       "featured": true,
       "sortPriority": 29
     },
@@ -5106,7 +5106,7 @@
         "note": "For the 2027-28 Bangladesh cycle, applications opened in May 2026 and closed on11 July 2026. The next cycle's dates have not yet been confirmed."
       },
       "sourceLabel": "U.S. Embassy Dhaka - 2027-28 Bangladesh announcement. Fulbright - application and general eligibility",
-      "image": "libraryReadingRoom",
+      "image": "libraryReadingTable",
       "featured": false,
       "sortPriority": 101
     },
@@ -5148,7 +5148,7 @@
         "note": "Deadlines are set separately by each participating country. The next Bangladesh application window and deadline should be confirmed through the U.S. Embassy Dhaka."
       },
       "sourceLabel": "Humphrey - eligibility requirements. Humphrey - application FAQ and deadlines. U.S. Department of State - programme overview",
-      "image": "studentsWithBooks",
+      "image": "libraryLongAisle",
       "featured": false,
       "sortPriority": 102
     },
@@ -5190,7 +5190,7 @@
         "note": "The 2027 cohort application closed on6 October 2026.The 2028 cohort application is expected to open in summer 2027; the exact deadline is not yet published."
       },
       "sourceLabel": "Knight-Hennessy - eligibility. Knight-Hennessy - application deadlines. Knight-Hennessy - funding details",
-      "image": "lectureHall",
+      "image": "campusGlassModern",
       "featured": false,
       "sortPriority": 103
     },
@@ -5552,7 +5552,7 @@
       },
       "sourceLabel": "CERN Careers Official Portal (SmartRecruiters: SUMM-2027)",
       "nationalities": ["BD"],
-      "image": "campusYellowBuilding",
+      "image": "physicsLabStudents",
       "featured": true,
       "sortPriority": 1,
       "fundingDetails": "Funded; provides a tax-free subsistence allowance of 94 CHF per calendar day, comprehensive CERN health insurance coverage, and travel expenses to and from Geneva depending on individual circumstances.",
@@ -5621,7 +5621,7 @@
       },
       "sourceLabel": "OIST Official Admissions Portal",
       "nationalities": ["BD"],
-      "image": "libraryReadingRoom",
+      "image": "marineTurtleResearch",
       "featured": true,
       "sortPriority": 2,
       "fundingDetails": "Fully funded; covers one direct round-trip air ticket, furnished on- or off-campus accommodation, and a living allowance of 2,400 JPY per working day. (Note: Non-refundable 5,000 JPY application fee.)",
@@ -5668,7 +5668,7 @@
       },
       "sourceLabel": "KAUST Official Admissions Portal",
       "nationalities": ["BD"],
-      "image": "studentsWithBooks",
+      "image": "modernLabScientists",
       "featured": true,
       "sortPriority": 3,
       "fundingDetails": "Fully funded; includes a USD $1,000 monthly stipend, private bedroom and bathroom on campus, round-trip airfare to KAUST, and full coverage of tuition/bench fees. No application fee.",
@@ -5717,7 +5717,7 @@
       },
       "sourceLabel": "UNICEF Official Careers Portal",
       "nationalities": ["BD"],
-      "image": "lectureHall",
+      "image": "unicefTentClassroom",
       "featured": true,
       "sortPriority": 4,
       "fundingDetails": "Paid; UNICEF provides a monthly living stipend (amount varies by duty station cost of living, up to ~$1,700/month at major HQ locations) plus a potential one-time lump-sum contribution toward travel and visa expenses when funding is available. No application fee.",
@@ -5769,7 +5769,7 @@
       },
       "sourceLabel": "NUS Graduate School Portal",
       "nationalities": ["BD"],
-      "image": "campusCourtyardLawn",
+      "image": "medicalLabStudents",
       "featured": true,
       "sortPriority": 5,
       "fundingDetails": "Fully funded with SGD 1,200 per month, a SGD 600 travel grant, and free campus housing. No application fee.",
@@ -5830,7 +5830,7 @@
       },
       "sourceLabel": "Weizmann Institute Portal",
       "nationalities": ["BD"],
-      "image": "scholarWithNotebook",
+      "image": "chemistryBench",
       "featured": true,
       "sortPriority": 6,
       "fundingDetails": "Funded with a USD $1,100 stipend, up to USD $400 toward flights, and free dormitory housing. No program or application fees apply.",
@@ -5882,7 +5882,7 @@
       },
       "sourceLabel": "Woven by Toyota Careers Portal",
       "nationalities": ["BD"],
-      "image": "studentCampusSteps",
+      "image": "softwareDeveloper",
       "featured": false,
       "sortPriority": 7,
       "fundingDetails": "Paid an hourly wage, plus round-trip airfare and three months of company-provided housing for overseas visa-sponsored interns. No application fee.",
@@ -5934,7 +5934,7 @@
       },
       "sourceLabel": "World Bank Group Careers Portal",
       "nationalities": ["BD"],
-      "image": "internWithLaptop",
+      "image": "officeMeeting",
       "featured": false,
       "sortPriority": 8,
       "fundingDetails": "Paid an hourly rate (such as USD $22.70 net per hour in benchmark tracks, varying by role and duty station). No application fee.",

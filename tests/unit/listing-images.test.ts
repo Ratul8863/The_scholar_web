@@ -56,4 +56,43 @@ describe("listing photographs", () => {
       }).src,
     ).toBe(previewImages.campusStoneFacade.src);
   });
+
+  it("matches owner opportunity photographs to the listing subject", () => {
+    const unicef = ownerInternshipRecords.find(
+      (record) => record.slug === "unicef-global-internship-programme",
+    );
+    const cern = ownerInternshipRecords.find((record) =>
+      record.slug.startsWith("cern-summer-student-programme"),
+    );
+    const openClassroom = ownerOpportunityRecords.find(
+      (record) => record.slug === "hansen-leadership-institute-2027",
+    );
+    expect(unicef?.image?.src).toBe(previewImages.unicefTentClassroom.src);
+    expect(cern?.image?.src).toBe(previewImages.physicsLabStudents.src);
+    expect(openClassroom?.image?.src).toBe(previewImages.leadershipWorkshop.src);
+    expect(cern?.image?.src).not.toBe(unicef?.image?.src);
+  });
+
+  it("uses a Japan campus photograph for a Japan scholarship", () => {
+    const mext = ownerScholarshipRecords.find((record) =>
+      record.slug.startsWith("japanese-government-mext-scholarship"),
+    );
+    expect([
+      previewImages.tokyoUniversity.src,
+      previewImages.japanCampusHouse.src,
+      previewImages.lectureHall.src,
+      previewImages.lectureRoom.src,
+      previewImages.lectureTheatre.src,
+      previewImages.studentCampusSteps.src,
+      previewImages.studentsCollaborating.src,
+      previewImages.scholarWithNotebook.src,
+    ]).toContain(mext?.image?.src);
+  });
+
+  it("keeps Japan and United States scholarship photographs unique within each country", () => {
+    const japan = ownerScholarshipRecords.filter((record) => record.country?.iso2 === "JP");
+    const unitedStates = ownerScholarshipRecords.filter((record) => record.country?.iso2 === "US");
+    expect(new Set(japan.map((record) => record.image?.src)).size).toBe(japan.length);
+    expect(new Set(unitedStates.map((record) => record.image?.src)).size).toBe(unitedStates.length);
+  });
 });
