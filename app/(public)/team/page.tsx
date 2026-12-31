@@ -67,7 +67,9 @@ export default function TeamPage() {
                   <p className="mt-4 text-xl leading-snug font-semibold text-primary">
                     {member.name}
                   </p>
-                  <p className="mt-1 text-[0.9375rem] text-foreground-muted">{member.designation}</p>
+                  <p className="mt-1 text-[0.9375rem] text-foreground-muted">
+                    {member.designation}
+                  </p>
                 </li>
               ))}
             </ul>
