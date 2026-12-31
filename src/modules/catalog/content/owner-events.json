@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "id": "evt-real-001",
+      "slug": "career-readiness-and-linkedin-mastery-webinar-2026",
+      "title": "Career Readiness & LinkedIn Mastery Webinar 2026",
+      "summary": "Aitijya Sarkar shares practical insights on building a professional LinkedIn profile, organizing and showcasing GitHub projects, writing professional emails, highlighting skills, and finding job opportunities.",
+      "category": "Webinars",
+      "organizer": "The Scholar",
+      "overview": [
+        "Career Readiness & LinkedIn Mastery Webinar 2026 | The Scholar",
+        "In this session, Aitijya Sarkar, Full Stack Developer at T-Axis IT, shares practical insights on building a professional LinkedIn profile, organizing and showcasing your GitHub projects, writing professional emails, highlighting your skills, and finding job opportunities.",
+        "Learn how to strengthen your professional online presence, showcase your work effectively, and take the first steps toward building a successful career.",
+        "Build Your Profile. Showcase Your Skills. Discover Opportunities."
+      ],
+      "speakers": [
+        {
+          "name": "Aitijya Sarkar",
+          "designation": "Full Stack Developer at T-Axis IT"
+        }
+      ],
+      "recordingUrl": "https://youtu.be/RvPTJwrmLnQ?si=e8Xm6ytxbf3nmYVA&t=1647",
+      "scheduleNote": "The source notes do not include an event date, start time, end time or time zone.",
+      "formatNote": "The source notes do not state whether the session was online, in person or hybrid.",
+      "statusNote": "The source notes do not include an event status or registration window.",
+      "venueNote": "The source notes do not include a venue.",
+      "image": "speakerOnStage",
+      "featured": true,
+      "sortPriority": 1,
+      "sourceLabel": "Career Readiness & LinkedIn Mastery Webinar 2026 notes"
+    }
+  ]
+}

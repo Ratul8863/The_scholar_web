@@ -13,6 +13,8 @@ import {
   formatDateTime,
   RelatedContent,
   selectRelated,
+  SourceAndVerification,
+  SourceLink,
   Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import { registerForEventPreview } from "@/modules/catalog/presentation/demonstration-actions";
@@ -37,6 +39,7 @@ const statusLabels = {
   ongoing: "Ongoing",
   completed: "Completed",
   cancelled: "Cancelled",
+  unknown: "Status not listed",
 } as const;
 
 const formatLabels = { ONLINE: "Online", OFFLINE: "In person", HYBRID: "Hybrid" } as const;
@@ -98,27 +101,34 @@ async function EventDetail({ params, searchParams }: Props) {
         ? "This event has ended"
         : record.status === "ongoing"
           ? "This event is in progress"
-          : record.status === "registration-closed" || !canRegister
-            ? record.status === "upcoming"
-              ? "Registration is not open yet"
-              : "Registration is closed"
-            : undefined;
+          : record.recordingUrl
+            ? "The source notes include a recording link and do not include a registration form."
+            : record.status === "registration-closed" || !canRegister
+              ? record.status === "upcoming"
+                ? "Registration is not open yet"
+                : record.statusNote || "Registration is closed"
+              : undefined;
+  const scheduled = Boolean(record.startsAt && record.timezone);
 
   return (
     <>
       <DetailIntro
         variant="date"
-        date={{
-          iso: record.startsAt,
-          day: datePart(record.startsAt, record.timezone, { day: "numeric" }),
-          month: datePart(record.startsAt, record.timezone, { month: "long" }),
-        }}
+        {...(scheduled
+          ? {
+              date: {
+                iso: record.startsAt!,
+                day: datePart(record.startsAt!, record.timezone!, { day: "numeric" }),
+                month: datePart(record.startsAt!, record.timezone!, { month: "long" }),
+              },
+            }
+          : {})}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Events", href: "/events" },
           { label: record.title },
         ]}
-        label={`${record.category}, ${formatLabels[record.format].toLowerCase()}`}
+        label={`${record.category}, ${(record.format ? formatLabels[record.format] : "format not listed").toLowerCase()}`}
         title={record.title}
         summary={record.summary}
         image={record.image}
@@ -144,16 +154,25 @@ async function EventDetail({ params, searchParams }: Props) {
                   items={[
                     { label: "Starts", value: formatDateTime(record.startsAt, record.timezone) },
                     { label: "Ends", value: formatDateTime(record.endsAt, record.timezone) },
-                    { label: "Time zone", value: record.timezone },
-                    { label: "Format", value: formatLabels[record.format] },
-                    { label: "Venue", value: record.venue ?? "Unknown" },
+                    { label: "Time zone", value: record.timezone || "Not listed" },
+                    {
+                      label: "Format",
+                      value: record.format ? formatLabels[record.format] : "Not listed",
+                    },
+                    { label: "Venue", value: record.venue ?? record.venueNote ?? "Unknown" },
                     ...(record.country ? [{ label: "Country", value: record.country.name }] : []),
-                    { label: "Status", value: statusLabels[record.status] },
+                    {
+                      label: "Status",
+                      value: record.status ? statusLabels[record.status] : "Status not listed",
+                    },
                     {
                       label: "Register by",
                       value:
                         formatDate(record.registrationDeadline, record.timezone) ?? "Not listed",
                     },
+                    ...(record.scheduleNote
+                      ? [{ label: "Schedule note", value: record.scheduleNote }]
+                      : []),
                   ]}
                 />
               </div>
@@ -268,15 +287,43 @@ async function EventDetail({ params, searchParams }: Props) {
           </DetailSection>
         ) : null}
         <DetailSection id="instructions" title="How to take part">
-          <p>
-            {record.format === "ONLINE"
-              ? "This event takes place online. Registered participants would receive a joining link by email."
-              : record.format === "HYBRID"
-                ? `Join online, or attend in person at ${record.venue ?? "the venue"}.`
-                : `This event takes place in person at ${record.venue ?? "the venue"}. Doors open 20 minutes before the start.`}
-          </p>
+          {record.formatNote ? <p>{record.formatNote}</p> : null}
+          {record.statusNote ? <p>{record.statusNote}</p> : null}
+          {record.scheduleNote ? <p>{record.scheduleNote}</p> : null}
+          {record.venueNote ? <p>{record.venueNote}</p> : null}
+          {record.format === "ONLINE" ? (
+            <p>
+              This event takes place online. Registered participants would receive a joining link by
+              email.
+            </p>
+          ) : null}
+          {record.format === "HYBRID" ? (
+            <p>Join online, or attend in person at {record.venue ?? "the venue"}.</p>
+          ) : null}
+          {record.format === "OFFLINE" ? (
+            <p>
+              This event takes place in person at {record.venue ?? "the venue"}. Doors open 20
+              minutes before the start.
+            </p>
+          ) : null}
+          {record.recordingUrl ? (
+            <p>
+              Recording: <SourceLink href={record.recordingUrl} label="Watch the recording" />
+            </p>
+          ) : null}
           <p>Organized by {record.organizer}.</p>
         </DetailSection>
+        {record.sourceLabel || record.verification ? (
+          <DetailSection id="source" title="Source and verification">
+            <SourceAndVerification
+              status={record.verification?.status ?? "NEEDS_REVIEW"}
+              verifiedAt={record.verification?.verifiedAt}
+              sourceUrl={record.sourceUrl ?? ""}
+              sourceLabel={record.sourceLabel}
+              fromSourceNotes={!record.synthetic}
+            />
+          </DetailSection>
+        ) : null}
         {relatedEbook ? (
           <DetailSection id="related-ebook" title="Related e-book">
             <div className="group relative flex items-center gap-6">

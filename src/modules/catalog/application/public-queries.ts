@@ -66,13 +66,13 @@ export type EventCardDto = {
   title: string;
   summary: string;
   category: string;
-  startsAt: string;
+  startsAt?: string;
   day: string;
   month: string;
   dateTimeLabel: string;
   timezone: string;
   format: string;
-  status: EventRecord["status"];
+  status: NonNullable<EventRecord["status"]>;
   registrationDeadline?: string;
   image?: EventRecord["image"];
 };

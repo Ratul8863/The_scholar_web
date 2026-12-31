@@ -327,10 +327,19 @@ function eventAction(event: EventCardDto): string {
   return event.status === "registration-open" ? "Register" : "View details";
 }
 
+function eventDayLabel(day: string) {
+  const numeric = Number(day);
+  return Number.isFinite(numeric) ? numeric : day;
+}
+
 function EventStatusLine({ event }: { event: EventCardDto }) {
   if (event.registrationDeadline) return <>Registration closes {event.registrationDeadline}</>;
   if (event.status === "registration-closed") return <>Registration closed</>;
   if (event.status === "upcoming") return <>Registration opens later</>;
+  if (event.status === "unknown") return <>Status not listed</>;
+  if (event.status === "cancelled") return <>Cancelled</>;
+  if (event.status === "completed") return <>Completed</>;
+  if (event.status === "ongoing") return <>Ongoing</>;
   return <>Registration open</>;
 }
 
@@ -365,7 +374,7 @@ export function UpcomingEvents({ items }: { items: EventCardDto[] }) {
                 dateTime={lead.startsAt}
                 className="font-display text-4xl leading-none text-accent"
               >
-                {Number(lead.day)} {lead.month}
+                {eventDayLabel(lead.day)} {lead.month}
               </time>
               <h3 className="mt-3 text-xl leading-snug font-semibold sm:text-2xl sm:leading-snug">
                 <Link prefetch={false} href={lead.href} className={cardLink}>
@@ -386,7 +395,7 @@ export function UpcomingEvents({ items }: { items: EventCardDto[] }) {
                 <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[6rem_minmax(0,1fr)_11rem] sm:gap-x-7">
                   <time dateTime={event.startsAt} className="text-primary">
                     <span className="block font-display text-[3rem] leading-[0.9] sm:text-[4rem]">
-                      {Number(event.day)}
+                      {eventDayLabel(event.day)}
                     </span>
                     <span className="mt-2 block text-[0.9375rem]">{event.month}</span>
                   </time>

@@ -5502,7 +5502,7 @@
       },
       "locationType": "COUNTRY",
       "location": "Switzerland",
-      "levels": ["Undergraduate", "Master's", "PhD"],
+      "levels": ["Undergraduate", "Master's"],
       "subjects": [
         {
           "slug": "engineering",
@@ -5547,7 +5547,11 @@
       "nationalities": ["BD"],
       "image": "campusYellowBuilding",
       "featured": true,
-      "sortPriority": 1
+      "sortPriority": 1,
+      "fundingDetails": "Funded; provides a tax-free subsistence allowance of 94 CHF per calendar day, comprehensive CERN health insurance coverage, and travel expenses to and from Geneva depending on individual circumstances.",
+      "host": "CERN, Geneva, Switzerland",
+      "duration": "8–13 weeks",
+      "nationalityNote": "Open to all nationalities, including Bangladeshi students"
     },
     {
       "id": "opp-real-002",
@@ -5612,7 +5616,11 @@
       "nationalities": ["BD"],
       "image": "libraryReadingRoom",
       "featured": true,
-      "sortPriority": 2
+      "sortPriority": 2,
+      "fundingDetails": "Fully funded; covers one direct round-trip air ticket, furnished on- or off-campus accommodation, and a living allowance of 2,400 JPY per working day. (Note: Non-refundable 5,000 JPY application fee.)",
+      "host": "OIST, Okinawa, Japan",
+      "duration": "4–6 months",
+      "nationalityNote": "Open to all nationalities, including Bangladeshi citizens"
     },
     {
       "id": "opp-real-003",
@@ -5627,7 +5635,7 @@
       },
       "locationType": "COUNTRY",
       "location": "Saudi Arabia",
-      "levels": ["Undergraduate", "Master's", "PhD"],
+      "levels": ["Undergraduate", "Master's"],
       "subjects": [],
       "fundingType": "Fully Funded",
       "benefits": "Access to core laboratories and research facilities, social and cultural activities, visa sponsorship, and dedicated faculty mentorship.",
@@ -5655,7 +5663,11 @@
       "nationalities": ["BD"],
       "image": "studentsWithBooks",
       "featured": true,
-      "sortPriority": 3
+      "sortPriority": 3,
+      "fundingDetails": "Fully funded; includes a USD $1,000 monthly stipend, private bedroom and bathroom on campus, round-trip airfare to KAUST, and full coverage of tuition/bench fees. No application fee.",
+      "host": "KAUST, Thuwal, Saudi Arabia",
+      "duration": "2–6 months",
+      "nationalityNote": "Open worldwide, including Bangladeshi students"
     },
     {
       "id": "opp-real-004",
@@ -5700,7 +5712,11 @@
       "nationalities": ["BD"],
       "image": "lectureHall",
       "featured": true,
-      "sortPriority": 4
+      "sortPriority": 4,
+      "fundingDetails": "Paid; UNICEF provides a monthly living stipend (amount varies by duty station cost of living, up to ~$1,700/month at major HQ locations) plus a potential one-time lump-sum contribution toward travel and visa expenses when funding is available. No application fee.",
+      "host": "Global HQ & Country Offices",
+      "duration": "6–26 weeks",
+      "nationalityNote": "Open to all nationalities, including Bangladeshi students"
     },
     {
       "id": "opp-real-005",
@@ -5748,7 +5764,11 @@
       "nationalities": ["BD"],
       "image": "campusCourtyardLawn",
       "featured": true,
-      "sortPriority": 5
+      "sortPriority": 5,
+      "fundingDetails": "Fully funded with SGD 1,200 per month, a SGD 600 travel grant, and free campus housing. No application fee.",
+      "host": "NUS, Singapore",
+      "duration": "2–3 months",
+      "nationalityNote": "Open to international students outside Singapore, including Bangladeshi nationals"
     },
     {
       "id": "opp-real-006",
@@ -5763,7 +5783,7 @@
       },
       "locationType": "COUNTRY",
       "location": "Israel",
-      "levels": ["Undergraduate", "Master's", "PhD"],
+      "levels": ["Undergraduate", "Master's"],
       "subjects": [
         {
           "slug": "computer-science",
@@ -5805,7 +5825,11 @@
       "nationalities": ["BD"],
       "image": "scholarWithNotebook",
       "featured": true,
-      "sortPriority": 6
+      "sortPriority": 6,
+      "fundingDetails": "Funded with a USD $1,100 stipend, up to USD $400 toward flights, and free dormitory housing. No program or application fees apply.",
+      "host": "Weizmann Institute, Israel",
+      "duration": "8 weeks",
+      "nationalityNote": "Open worldwide, including Bangladeshi applicants"
     },
     {
       "id": "opp-real-007",
@@ -5853,7 +5877,11 @@
       "nationalities": ["BD"],
       "image": "studentCampusSteps",
       "featured": false,
-      "sortPriority": 7
+      "sortPriority": 7,
+      "fundingDetails": "Paid an hourly wage, plus round-trip airfare and three months of company-provided housing for overseas visa-sponsored interns. No application fee.",
+      "host": "Tokyo, Japan",
+      "duration": "3 months",
+      "nationalityNote": "Open to overseas students outside Japan, including Bangladeshi students, under the visa-sponsored track"
     },
     {
       "id": "opp-real-008",
@@ -5901,7 +5929,11 @@
       "nationalities": ["BD"],
       "image": "internWithLaptop",
       "featured": false,
-      "sortPriority": 8
+      "sortPriority": 8,
+      "fundingDetails": "Paid an hourly rate (such as USD $22.70 net per hour in benchmark tracks, varying by role and duty station). No application fee.",
+      "host": "World Bank Group (Global)",
+      "duration": "4 wks–6 mos",
+      "nationalityNote": "Open to citizens of World Bank Group member countries, including Bangladesh"
     }
   ]
 }

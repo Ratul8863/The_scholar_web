@@ -85,6 +85,7 @@ type PublicRecordBase = {
 
 export type ScholarshipRecord = PublicRecordBase & {
   country: CountryRef;
+  destination?: string;
   organization: OrganizationRef;
   academicLevels: AcademicLevel[];
   degreeTypes: DegreeType[];
@@ -101,6 +102,14 @@ export type ScholarshipRecord = PublicRecordBase & {
   officialUrl: string;
   sourceUrl: string;
   sourceLabel?: string;
+  levelNote?: string;
+  subjectsNote?: string;
+  bangladeshEligibility?: string;
+  languageRequirements?: string;
+  openingNote?: string;
+  applicantNotes?: string;
+  sourceStatus?: string;
+  sourceUpdated?: string;
   verification: { status: VerificationStatus; verifiedAt?: string };
 };
 
@@ -122,19 +131,30 @@ export type OpportunityRecord = PublicRecordBase & {
   officialUrl: string;
   sourceUrl: string;
   sourceLabel?: string;
+  nationalities?: string[];
+  nationalityNote?: string;
+  fundingDetails?: string;
+  host?: string;
+  duration?: string;
   verification: { status: VerificationStatus; verifiedAt?: string };
 };
 
 export type EventStatus =
-  "upcoming" | "registration-open" | "registration-closed" | "ongoing" | "completed" | "cancelled";
+  | "upcoming"
+  | "registration-open"
+  | "registration-closed"
+  | "ongoing"
+  | "completed"
+  | "cancelled"
+  | "unknown";
 
 export type EventRecord = PublicRecordBase & {
   category: EventCategory;
   country?: CountryRef;
-  startsAt: string;
-  endsAt: string;
-  timezone: string;
-  format: "ONLINE" | "OFFLINE" | "HYBRID";
+  startsAt?: string;
+  endsAt?: string;
+  timezone?: string;
+  format?: "ONLINE" | "OFFLINE" | "HYBRID";
   venue?: string;
   organizer: string;
   overview?: string[];
@@ -143,7 +163,15 @@ export type EventRecord = PublicRecordBase & {
   registrationDeadline?: string;
   registrationUrl?: string;
   registrationEnabled: boolean;
-  status: EventStatus;
+  status?: EventStatus;
+  recordingUrl?: string;
+  scheduleNote?: string;
+  formatNote?: string;
+  statusNote?: string;
+  venueNote?: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  verification?: { status: VerificationStatus; verifiedAt?: string };
 };
 
 export type LearningRecord = PublicRecordBase & {

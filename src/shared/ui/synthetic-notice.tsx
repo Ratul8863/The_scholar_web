@@ -1,7 +1,7 @@
 import { Container } from "@/shared/ui/layout";
 
 export const syntheticNoticeText =
-  "Private preview. Scholarships and internships come from the supplied source lists. Other listings, events, learning and articles are fictional examples. Photographs are temporary preview images.";
+  "Private preview. Scholarships, internships and the supplied event listing come from the supplied source lists. Other listings, learning and articles are fictional examples. Photographs are temporary preview images.";
 
 /**
  * Centralized notice shown on mock frontend pages.

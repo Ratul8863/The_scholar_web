@@ -637,7 +637,13 @@ const eventStatusLabels: Record<EventCardDto["status"], string> = {
   ongoing: "Ongoing",
   completed: "Completed",
   cancelled: "Cancelled",
+  unknown: "Status not listed",
 };
+
+function eventDayLabel(day: string) {
+  const numeric = Number(day);
+  return Number.isFinite(numeric) ? numeric : day;
+}
 
 /** Agenda rows led by the date. */
 export function EventResult({ item }: { item: EventCardDto }) {
@@ -645,7 +651,7 @@ export function EventResult({ item }: { item: EventCardDto }) {
     <article className="group relative grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 border-b border-border py-8 first:pt-0 md:grid-cols-[6rem_minmax(0,1fr)_12rem] md:gap-x-7">
       <time dateTime={item.startsAt} className="text-primary">
         <span className="block font-display text-[3rem] leading-[0.9] md:text-[4.25rem]">
-          {Number(item.day)}
+          {eventDayLabel(item.day)}
         </span>
         <span className="mt-2 block text-[0.9375rem]">{item.month}</span>
       </time>

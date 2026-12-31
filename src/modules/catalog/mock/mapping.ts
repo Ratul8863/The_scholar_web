@@ -77,37 +77,62 @@ export function toOpportunityCard(record: OpportunityRecord, now: Date): Opportu
 
 const formatLabels = { ONLINE: "Online", OFFLINE: "In person", HYBRID: "Hybrid" } as const;
 
+export function eventStartTime(record: Pick<EventRecord, "startsAt">): number {
+  return record.startsAt ? Date.parse(record.startsAt) : Number.POSITIVE_INFINITY;
+}
+
+export function eventHasEnded(record: Pick<EventRecord, "endsAt" | "status">, now: Date): boolean {
+  if (record.status === "completed") return true;
+  if (!record.endsAt) return false;
+  return Date.parse(record.endsAt) < now.getTime();
+}
+
 export function toEventCard(record: EventRecord): EventCardDto {
-  const start = new Date(record.startsAt);
-  const day = new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    timeZone: record.timezone,
-  }).format(start);
-  const month = new Intl.DateTimeFormat("en-GB", {
-    month: "short",
-    timeZone: record.timezone,
-  }).format(start);
-  const date = new Intl.DateTimeFormat("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: record.timezone,
-  }).format(start);
-  const time = new Intl.DateTimeFormat("en-GB", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: record.timezone,
-  }).format(start);
-  const registration = record.registrationDeadline
-    ? new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: record.timezone,
-      }).format(new Date(record.registrationDeadline))
-    : undefined;
+  const timezone = record.timezone;
+  const scheduled = Boolean(record.startsAt && timezone);
+  const start = scheduled && record.startsAt ? new Date(record.startsAt) : null;
+  const day =
+    start && timezone
+      ? new Intl.DateTimeFormat("en-GB", {
+          day: "2-digit",
+          timeZone: timezone,
+        }).format(start)
+      : "—";
+  const month =
+    start && timezone
+      ? new Intl.DateTimeFormat("en-GB", {
+          month: "short",
+          timeZone: timezone,
+        }).format(start)
+      : "Date";
+  const date =
+    start && timezone
+      ? new Intl.DateTimeFormat("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: timezone,
+        }).format(start)
+      : undefined;
+  const time =
+    start && timezone
+      ? new Intl.DateTimeFormat("en-GB", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+          timeZone: timezone,
+        }).format(start)
+      : undefined;
+  const registration =
+    record.registrationDeadline && record.timezone
+      ? new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: record.timezone,
+        }).format(new Date(record.registrationDeadline))
+      : undefined;
 
   return {
     id: record.id,
@@ -116,13 +141,16 @@ export function toEventCard(record: EventRecord): EventCardDto {
     title: record.title,
     summary: record.summary,
     category: record.category,
-    startsAt: record.startsAt,
+    ...(record.startsAt ? { startsAt: record.startsAt } : {}),
     day,
     month,
-    dateTimeLabel: `${date}, ${time} (${record.timezone})`,
-    timezone: record.timezone,
-    format: formatLabels[record.format],
-    status: record.status,
+    dateTimeLabel:
+      date && time && record.timezone
+        ? `${date}, ${time} (${record.timezone})`
+        : (record.scheduleNote ?? "Date not listed"),
+    timezone: record.timezone ?? "",
+    format: record.format ? formatLabels[record.format] : "Format not listed",
+    status: record.status ?? "unknown",
     ...(registration ? { registrationDeadline: registration } : {}),
     ...(record.image ? { image: record.image } : {}),
   };

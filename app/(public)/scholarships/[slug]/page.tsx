@@ -14,7 +14,7 @@ import {
   RelatedContent,
   Requirements,
   selectRelated,
-  SourceLink,
+  SourceAndVerification,
   Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import {
@@ -28,12 +28,6 @@ import { getPublicContentQueries } from "@/server/public-content";
 import { Container } from "@/shared/ui/layout";
 import { advertisementScenario, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
-
-const verificationLabels = {
-  VERIFIED: "Verified",
-  NEEDS_REVIEW: "Needs review",
-  UNVERIFIED: "Unverified",
-} as const;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -107,12 +101,19 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
                   items={[
                     { label: "Funding", value: fundingLabel(record.fundingType) },
                     { label: "Deadline", value: deadlineLabel(record.deadline) },
-                    { label: "Status", value: statusLabels[status] },
+                    { label: "Status", value: record.sourceStatus ?? statusLabels[status] },
+                    ...(record.sourceStatus
+                      ? [{ label: "Listing status", value: statusLabels[status] }]
+                      : []),
                     { label: "Organization", value: record.organization.name },
                     { label: "Country", value: record.country.name || "Multiple countries" },
                     {
+                      label: "Destination",
+                      value: record.destination || record.country.name || "Unknown",
+                    },
+                    {
                       label: "Academic level",
-                      value: record.academicLevels.join(", ") || "Unknown",
+                      value: record.levelNote || record.academicLevels.join(", ") || "Unknown",
                     },
                     { label: "Degree type", value: record.degreeTypes.join(", ") || "Unknown" },
                   ]}
@@ -145,12 +146,21 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
           <p>{record.eligibility}</p>
           <Requirements
             items={[
-              { label: "Nationality", value: nationality },
+              {
+                label: "Nationality",
+                value: record.bangladeshEligibility || nationality,
+              },
               {
                 label: "Subjects",
-                value: record.subjects.map((subject) => subject.name).join(", ") || "Unknown",
+                value:
+                  record.subjectsNote ||
+                  record.subjects.map((subject) => subject.name).join(", ") ||
+                  "Unknown",
               },
               { label: "IELTS", value: ielts },
+              ...(record.languageRequirements
+                ? [{ label: "Language requirements", value: record.languageRequirements }]
+                : []),
             ]}
           />
         </DetailSection>
@@ -171,7 +181,7 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
             items={[
               {
                 label: "Applications open",
-                value: formatDate(record.deadline.opensAt) ?? "Unknown",
+                value: record.openingNote || formatDate(record.deadline.opensAt) || "Unknown",
               },
               { label: "Application deadline", value: deadlineLabel(record.deadline) },
               ...(record.deadline.note
@@ -181,19 +191,21 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
             ]}
           />
         </DetailSection>
+        {record.applicantNotes ? (
+          <DetailSection id="applicant-notes" title="Applicant notes">
+            <p>{record.applicantNotes}</p>
+          </DetailSection>
+        ) : null}
         <DetailSection id="source" title="Source and verification">
-          <p>
-            {verificationLabels[record.verification.status]}. Last verified:{" "}
-            {formatDate(record.verification.verifiedAt) ?? "Unknown"}.
-          </p>
-          <p>
-            Always confirm eligibility, funding and dates with the{" "}
-            <SourceLink
-              href={record.sourceUrl}
-              {...(record.sourceLabel ? { label: record.sourceLabel } : {})}
-            />{" "}
-            before you apply.
-          </p>
+          <SourceAndVerification
+            status={record.verification.status}
+            verifiedAt={record.verification.verifiedAt}
+            sourceUrl={record.sourceUrl}
+            officialUrl={record.officialUrl}
+            sourceLabel={record.sourceLabel}
+            sourceUpdated={record.sourceUpdated}
+            fromSourceNotes={!record.synthetic}
+          />
         </DetailSection>
         <DetailAdvertisement advertisement={advertisement} />
       </DetailLayout>

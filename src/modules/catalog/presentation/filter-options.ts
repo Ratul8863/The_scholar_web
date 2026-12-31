@@ -1,5 +1,6 @@
 import "server-only";
 import listings from "@/modules/catalog/content/owner-listings.json";
+import calendar from "@/modules/catalog/content/owner-calendar-2027.json";
 import { countries, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 import {
   academicLevelSlugs,
@@ -25,6 +26,10 @@ function fromMap(
 const countryOptions = countries.map((country) => ({ value: country.iso2, label: country.name }));
 const ownerOrganizations = [
   ...listings.scholarships.map((item) => ({
+    slug: item.organizationSlug,
+    name: item.organization,
+  })),
+  ...calendar.scholarships.map((item) => ({
     slug: item.organizationSlug,
     name: item.organization,
   })),

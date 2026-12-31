@@ -8,6 +8,7 @@ import type {
 } from "@/shared/domain/public-content";
 import { eventCategories } from "@/shared/domain/taxonomy";
 import { eventDetail } from "@/modules/catalog/mock/detail-content";
+import { ownerEventRecords } from "@/modules/catalog/content/owner-listings";
 import { countryByIso2 } from "@/modules/taxonomy/mock/taxonomy-data";
 
 /** Synthetic events for private frontend previews. Names and dates are development examples. */
@@ -239,7 +240,7 @@ seeds.push({
   image: "studentsCollaborating",
 });
 
-export const eventRecords: EventRecord[] = seeds.map((seed, index) => {
+const syntheticEventRecords: EventRecord[] = seeds.map((seed, index) => {
   const country = seed.country ? countryByIso2(seed.country) : undefined;
   return {
     id: `evt-${String(index + 1).padStart(3, "0")}`,
@@ -274,3 +275,9 @@ export const eventRecords: EventRecord[] = seeds.map((seed, index) => {
       : {}),
   };
 });
+
+/** Owner event notes replace fictional published events. Hidden draft fixtures stay for tests. */
+export const eventRecords: EventRecord[] = [
+  ...ownerEventRecords,
+  ...syntheticEventRecords.filter((record) => record.visibility !== "PUBLISHED"),
+];

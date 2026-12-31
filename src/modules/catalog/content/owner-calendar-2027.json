@@ -1,0 +1,988 @@
+{
+  "scholarships": [
+    {
+      "id": "sch-cal-001",
+      "slug": "chinese-government-scholarship-cgs-type-a-2027-28",
+      "title": "Chinese Government Scholarship (CGS) – Type A, 2027/28",
+      "summary": "Embassy-nominated government scholarship for Bangladeshi students and scholars to study at Chinese institutions.",
+      "organization": "Chinese Government Scholarship (CGS) – Type A, 2027/28",
+      "organizationSlug": "chinese-government-scholarship-cgs-type-a-2027-28",
+      "country": {
+        "iso2": "CN",
+        "name": "China"
+      },
+      "destination": "China",
+      "levels": ["Undergraduate", "Master's", "PhD", "Other"],
+      "degrees": ["Bachelor's", "Master's", "PhD"],
+      "levelNote": "Bachelor's • Master's • PhD • General/Senior Scholar",
+      "subjects": [],
+      "subjectsNote": "The embassy notice lists degree/research tracks but does not publish a Bangladesh-specific subject list in the notice. Available disciplines depend on the host university and current CSC catalogue.",
+      "fundingType": "Unknown",
+      "coverage": "The Bangladesh notice confirms tuition, accommodation and medical insurance. Monthly stipend and airfare are not itemised in the short notice; verify the applicable CSC award terms before relying on them.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — the Chinese Embassy in Bangladesh explicitly invites Bangladeshi applicants for the 2027/28 Type A call.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Not specified in the Bangladesh embassy notice; host university/programme language requirements apply.",
+      "eligibility": "Academic qualification appropriate to the chosen level; nationality and host-institution admission requirements apply. Age, language and subject requirements depend on the selected programme and current call.",
+      "overview": [
+        "Embassy-nominated government scholarship for Bangladeshi students and scholars to study at Chinese institutions."
+      ],
+      "documents": [
+        "Passport",
+        "academic certificates and transcripts",
+        "study/research plan",
+        "recommendation letters where required",
+        "language evidence",
+        "medical form and other CSC/host-university documents. Check the portal checklist"
+      ],
+      "process": [
+        "Read the Embassy notice and any appendices.",
+        "Identify eligible universities/programmes.",
+        "Complete the CSC online application at Campus China.",
+        "Follow Bangladesh Embassy instructions for Type A nomination and submit all required material.",
+        "Monitor email and selection updates."
+      ],
+      "openingNote": "16 November 2026 (embassy announcement)",
+      "deadline": {
+        "mode": "FIXED",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "10 January 2027; exact time/time zone not published in the notice.",
+        "deadlineAt": "2027-01-10T00:00:00Z",
+        "opensAt": "2026-11-16T00:00:00Z"
+      },
+      "applicantNotes": "The Bangladesh Embassy's notice is the controlling nationality-specific source. Do not rely on generic CSC deadlines or other countries' embassy schedules.",
+      "sourceStatus": "OPEN — DEADLINE APPROACHING",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "16 November 2026",
+      "officialUrl": "https://www.campuschina.org/",
+      "sourceUrl": "https://bd.china-embassy.gov.cn/eng/sgxx/202611/t20261116_12059839.htm",
+      "image": "historicQuadrangle",
+      "featured": false,
+      "sortPriority": 201
+    },
+    {
+      "id": "sch-cal-002",
+      "slug": "stipendium-hungaricum-scholarship-2027-28",
+      "title": "Stipendium Hungaricum Scholarship 2027/28",
+      "summary": "Hungarian Government scholarship administered by Tempus Public Foundation under bilateral education cooperation arrangements.",
+      "organization": "Stipendium Hungaricum Scholarship 2027/28",
+      "organizationSlug": "stipendium-hungaricum-scholarship-2027-28",
+      "country": {
+        "iso2": "HU",
+        "name": "Hungary"
+      },
+      "destination": "Hungary",
+      "levels": ["Undergraduate", "Master's", "PhD", "Other"],
+      "degrees": ["Bachelor's", "Master's", "PhD"],
+      "levelNote": "Bachelor's • Master's • One-tier Master's • PhD • selected non-degree",
+      "subjects": [],
+      "subjectsNote": "Bangladesh's partner page states that full-degree study options are available in any field of interest at bachelor's, master's, one-tier master's and doctoral levels; programme availability is still subject to the live study finder and nomination.",
+      "fundingType": "Unknown",
+      "coverage": "Tuition waiver; monthly stipend (HUF 43,700 at bachelor's/master's/one-tier master's; doctoral HUF 140,000 for first phase and HUF 180,000 for second phase); dormitory place or HUF 40,000/month accommodation contribution; medical coverage and supplementary insurance up to HUF 65,000/year. These are contributions and may not cover all living costs.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Bangladesh is listed as a Sending Partner; the official partner page lists full-degree study at bachelor's, master's, one-tier master's and doctoral levels.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Proof of language proficiency at the minimum level set by the host institution; IELTS is not a universal programme-wide requirement.",
+      "eligibility": "Relevant prior qualification; programme-specific academic prerequisites; applicants generally must be at least 18 when studies begin. Sending Partner nomination is required.",
+      "overview": [
+        "Hungarian Government scholarship administered by Tempus Public Foundation under bilateral education cooperation arrangements."
+      ],
+      "documents": [
+        "Online form",
+        "motivation letter",
+        "proof of language proficiency",
+        "academic certificates/transcripts with required translations",
+        "passport/ID and other programme-specific documents. Medical certificate is generally presented later if awarded"
+      ],
+      "process": [
+        "Check Bangladesh's Sending Partner page and eligible study modes.",
+        "Select programmes in the official portal.",
+        "Complete the online application and upload documents.",
+        "Follow Bangladesh Ministry of Education nomination procedures.",
+        "Track institutional admission and scholarship selection."
+      ],
+      "openingNote": "14 December 2026",
+      "deadline": {
+        "mode": "FIXED",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "EXTENDED to 1 February 2027. Original deadline: 15 January 2027. The extension notice publishes the new date but does not state a replacement time/time zone.",
+        "deadlineAt": "2027-02-01T00:00:00Z",
+        "opensAt": "2026-12-14T00:00:00Z"
+      },
+      "applicantNotes": "The programme website was scheduled for temporary downtime 23 December 2026–4 January 2027; the application portal remained available. The stipend/accommodation amounts are not full-cost living guarantees.",
+      "sourceStatus": "OPEN — EXTENDED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Extension notice published 22 December 2026; initial call 14 December 2026",
+      "officialUrl": "https://apply.stipendiumhungaricum.hu/",
+      "sourceUrl": "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
+      "image": "campusYellowBuilding",
+      "featured": false,
+      "sortPriority": 202
+    },
+    {
+      "id": "sch-cal-003",
+      "slug": "government-of-brunei-darussalam-scholarship-for-foreign-students-2027-28",
+      "title": "Government of Brunei Darussalam Scholarship for Foreign Students 2027/28",
+      "summary": "Brunei Government award for international students at participating public higher-education institutions.",
+      "organization": "Government of Brunei Darussalam Scholarship for Foreign Students 2027/28",
+      "organizationSlug": "government-of-brunei-darussalam-scholarship-for-foreign-students-2027-28",
+      "country": {
+        "iso2": "BN",
+        "name": "Brunei Darussalam"
+      },
+      "destination": "Brunei Darussalam",
+      "levels": ["Undergraduate", "Master's", "Other"],
+      "degrees": ["Bachelor's", "Master's"],
+      "levelNote": "Diploma • Bachelor's • Master's",
+      "subjects": [],
+      "subjectsNote": "Courses listed by Brunei's Ministry of Education and participating institutions (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei and other listed institutions). The current course list must be checked before applying.",
+      "fundingType": "Unknown",
+      "coverage": "Tuition and associated fees; return economy airfare; BND 500 monthly personal allowance; BND 150 monthly meals allowance; BND 600 annual book allowance; residential-college accommodation; baggage allowance on completion, subject to terms.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "CONDITIONAL — the scheme is expressly for foreign students and does not exclude Bangladesh in the general criteria; applicants must meet course-specific requirements and must not already be studying/have studied at Brunei tertiary institutions.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "At least one of: GCE O-Level English Credit 6; IGCSE English as a Second Language Grade C; IELTS 6.0; or TOEFL 550. KUPU SB may also require Malay.",
+      "eligibility": "Age on 1 July 2027: 25 or below for diploma/undergraduate; 35 or below for master's. Medical fitness test. Additional course-specific academic criteria apply.",
+      "overview": [
+        "Brunei Government award for international students at participating public higher-education institutions."
+      ],
+      "documents": [
+        "Identification",
+        "certified academic certificates/transcripts",
+        "certified translations for documents not in English",
+        "birth certificate",
+        "passport",
+        "medical and course-specific supporting documents"
+      ],
+      "process": [
+        "Review the official course list and eligibility.",
+        "Complete the online BDGS application.",
+        "Upload certified identity and academic documents with translations.",
+        "Submit before closing.",
+        "Attend interview or language assessment if requested."
+      ],
+      "openingNote": "15 December 2026",
+      "deadline": {
+        "mode": "FIXED",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "15 February 2027; exact time/time zone not stated in the public notice.",
+        "deadlineAt": "2027-02-15T00:00:00Z",
+        "opensAt": "2026-12-15T00:00:00Z"
+      },
+      "applicantNotes": "The MFA page reported a temporary service disruption to the 2027/28 online portal. Try again later and retain proof of submission. Eligibility is conditional because the public general call does not provide a Bangladesh-specific country roster.",
+      "sourceStatus": "OPEN",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Current official MFA page checked 31 December 2026; Ministry of Education announcement 17 October 2026",
+      "officialUrl": "https://www.mfa.gov.bn/scholarships/applications",
+      "sourceUrl": "https://www.mfa.gov.bn/scholarships/government",
+      "image": "libraryReadingRoom",
+      "featured": false,
+      "sortPriority": 203
+    },
+    {
+      "id": "sch-cal-004",
+      "slug": "isdb-icf-undergraduate-scholarship-bachelor-technical-diploma-2027-28",
+      "title": "IsDB ICF Undergraduate Scholarship – Bachelor & Technical Diploma 2027/28",
+      "summary": "Islamic Development Bank scholarship for undergraduate and technical diploma training for eligible students from LDMCs.",
+      "organization": "IsDB ICF Undergraduate Scholarship – Bachelor & Technical Diploma 2027/28",
+      "organizationSlug": "isdb-icf-undergraduate-scholarship-bachelor-technical-diploma-2027-28",
+      "country": {
+        "iso2": "",
+        "name": "Approved institutions in home/member countries or other approved locations"
+      },
+      "destination": "Approved institutions in home/member countries or other approved locations",
+      "levels": ["Undergraduate", "Other"],
+      "degrees": ["Bachelor's"],
+      "levelNote": "Bachelor's • Technical Diploma",
+      "subjects": [],
+      "subjectsNote": "Priority disciplines and development-relevant areas are defined in the programme booklet; consult the 2027/28 ICF call for the definitive subject and institutional list.",
+      "fundingType": "Unknown",
+      "coverage": "Benefits vary by scheme. IsDB's current FAQ says packages may include tuition, monthly living allowance, medical insurance, travel expenses where applicable and other academic expenses. Confirm exact ICF terms in the current booklet.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Bangladesh is an IsDB member country and appears in IsDB's listed Least Developed Member Countries (LDMCs) for the programme framework.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "As required by the selected institution/programme; no single universal IELTS threshold established in the public overview.",
+      "eligibility": "Nationality in eligible LDMC list; academic merit and financial-need/programme conditions; age, subject and admission rules are programme-specific.",
+      "overview": [
+        "Islamic Development Bank scholarship for undergraduate and technical diploma training for eligible students from LDMCs."
+      ],
+      "documents": [
+        "Passport or national ID",
+        "birth certificate",
+        "academic transcripts/certificates",
+        "CV where applicable",
+        "language evidence",
+        "admission letter and programme-specific supporting documents"
+      ],
+      "process": [
+        "Read the ICF booklet and confirm Bangladesh's eligibility.",
+        "Select an eligible field/institution.",
+        "Apply through the IsDB online portal.",
+        "Upload required records.",
+        "Submit only one IsDB scheme application in the cycle and monitor email."
+      ],
+      "openingNote": "2027/28 cycle announced open; exact opening date not stated.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Not officially announced on the public scholarship overview at research cut-off."
+      },
+      "applicantNotes": "Bangladesh's LDMC status and member-country status are independently evidenced by IsDB material. Exact eligible fields and financial package must be read from the current ICF booklet.",
+      "sourceStatus": "OPEN — DEADLINE NOT ANNOUNCED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "2027/28 scholarship call live at research cut-off; FAQs checked 31 December 2026",
+      "officialUrl": "https://isdbscholarships.smartsimple.com/",
+      "sourceUrl": "https://www.isdb.org/scholarships",
+      "image": "campusDusk",
+      "featured": false,
+      "sortPriority": 204
+    },
+    {
+      "id": "sch-cal-005",
+      "slug": "isdb-master-of-science-scholarship-programme-2027-28",
+      "title": "IsDB Master of Science Scholarship Programme 2027/28",
+      "summary": "Science-and-technology-focused master's pathway for eligible Least Developed Member Countries.",
+      "organization": "IsDB Master of Science Scholarship Programme 2027/28",
+      "organizationSlug": "isdb-master-of-science-scholarship-programme-2027-28",
+      "country": {
+        "iso2": "",
+        "name": "Approved institutions in eligible LDMCs / IsDB-approved locations"
+      },
+      "destination": "Approved institutions in eligible LDMCs / IsDB-approved locations",
+      "levels": ["Master's", "Other"],
+      "degrees": ["Master's"],
+      "levelNote": "Master's • Postgraduate Research pathway",
+      "subjects": [],
+      "subjectsNote": "Science and technology disciplines aligned with development needs; precise subject priorities and eligible programmes are set out in the current IsDB booklet.",
+      "fundingType": "Unknown",
+      "coverage": "Potential package elements include tuition, monthly living allowance, medical insurance, travel where applicable and academic expenses; exact M.Sc. 2027/28 amounts not confirmed in the public summary.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Bangladesh is an IsDB member and is listed among IsDB's LDMCs.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Institution-specific language requirements; not one universal IELTS/TOEFL score.",
+      "eligibility": "Bangladeshi nationality; qualifying bachelor's background; academic merit and programme-specific age/subject requirements.",
+      "overview": [
+        "Science-and-technology-focused master's pathway for eligible Least Developed Member Countries."
+      ],
+      "documents": [
+        "Passport/ID",
+        "birth certificate",
+        "bachelor's certificate/transcript",
+        "CV",
+        "language proof",
+        "admission evidence and other booklet-specific documents"
+      ],
+      "process": [
+        "Check current M.Sc. booklet and Bangladesh eligibility.",
+        "Confirm eligible science/technology field.",
+        "Apply online through IsDB.",
+        "Upload all documents and submit.",
+        "Monitor correspondence for additional assessment."
+      ],
+      "openingNote": "2027/28 cycle announced open; exact opening date not stated.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Not officially announced on the public scholarship overview at research cut-off."
+      },
+      "applicantNotes": "Do not treat eligibility for Bangladesh under the ICF scheme as proof of eligibility for every IsDB award; this M.Sc. track is separately limited to eligible LDMC nationals.",
+      "sourceStatus": "OPEN — DEADLINE NOT ANNOUNCED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "2027/28 scholarship call live at research cut-off",
+      "officialUrl": "https://isdbscholarships.smartsimple.com/",
+      "sourceUrl": "https://www.isdb.org/scholarships/scholarship-programs",
+      "image": "engineeringTeamPortrait",
+      "featured": false,
+      "sortPriority": 205
+    },
+    {
+      "id": "sch-cal-006",
+      "slug": "isdb-merit-scholarship-programme-for-high-technology-msp-2027-28",
+      "title": "IsDB Merit Scholarship Programme for High Technology (MSP) 2027/28",
+      "summary": "Competitive advanced research award supporting doctoral and postdoctoral work in applied sciences and high technology.",
+      "organization": "IsDB Merit Scholarship Programme for High Technology (MSP) 2027/28",
+      "organizationSlug": "isdb-merit-scholarship-programme-for-high-technology-msp-2027-28",
+      "country": {
+        "iso2": "",
+        "name": "IsDB member countries / approved research institutions"
+      },
+      "destination": "IsDB member countries / approved research institutions",
+      "levels": ["PhD", "Postdoctoral", "Other"],
+      "degrees": ["PhD"],
+      "levelNote": "PhD • Postdoctoral Research",
+      "subjects": [],
+      "subjectsNote": "Selected applied sciences and high-technology areas considered important for member-country development; see current MSP booklet for the official discipline list.",
+      "fundingType": "Unknown",
+      "coverage": "The current IsDB FAQ indicates benefits may include tuition, monthly living allowance, medical insurance, travel where applicable and other academic expenses. The precise 2027/28 MSP package must be checked in the booklet.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Bangladesh is explicitly an IsDB member country; the MSP is for member countries.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Host institution/supervisor requirements; no single universal score published in the programme summary.",
+      "eligibility": "Strong relevant academic/research record; suitable PhD or postdoctoral research plan; member-country nationality; age and host-institution rules in the current booklet.",
+      "overview": [
+        "Competitive advanced research award supporting doctoral and postdoctoral work in applied sciences and high technology."
+      ],
+      "documents": [
+        "Passport/ID",
+        "academic transcripts/certificates",
+        "detailed CV",
+        "research proposal",
+        "references",
+        "language proof",
+        "host/supervisor or admission documents as specified"
+      ],
+      "process": [
+        "Review the MSP-PhD booklet.",
+        "Develop a focused research proposal in an eligible high-technology area.",
+        "Secure institutional/supervisor support if required.",
+        "Apply through IsDB's portal.",
+        "Upload references and supporting evidence."
+      ],
+      "openingNote": "2027/28 cycle announced open; exact opening date not stated.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Not officially announced on the public scholarship overview at research cut-off."
+      },
+      "applicantNotes": "IsDB's Bangladesh regional hub confirms the bank's M.Sc. and MSP activities in Bangladesh. Verify the exact current-year booklet before preparing a research application.",
+      "sourceStatus": "OPEN — DEADLINE NOT ANNOUNCED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "2027/28 scholarship call live at research cut-off",
+      "officialUrl": "https://isdbscholarships.smartsimple.com/",
+      "sourceUrl": "https://www.isdb.org/scholarships/scholarship-programs",
+      "image": "discussionCircle",
+      "featured": false,
+      "sortPriority": 206
+    },
+    {
+      "id": "sch-cal-007",
+      "slug": "erasmus-mundus-joint-masters-emjm-2027-intake",
+      "title": "Erasmus Mundus Joint Masters (EMJM) – 2027 intake",
+      "summary": "Integrated international master's programmes delivered by consortia of at least three higher-education institutions in at least three countries.",
+      "organization": "Erasmus Mundus Joint Masters (EMJM) – 2027 intake",
+      "organizationSlug": "erasmus-mundus-joint-masters-emjm-2027-intake",
+      "country": {
+        "iso2": "",
+        "name": "Multi-country Europe and partner locations"
+      },
+      "destination": "Multi-country Europe and partner locations",
+      "levels": ["Master's"],
+      "degrees": ["Master's"],
+      "levelNote": "Master's",
+      "subjects": [],
+      "subjectsNote": "Varies by consortium: examples include engineering, environment, data, public policy, education, health, social sciences and humanities. No single central subject list or student deadline.",
+      "fundingType": "Unknown",
+      "coverage": "Competitive EMJM scholarships cover participation costs and contribute to travel, visa and living allowance. EU programme guide calculates the scholarship at EUR 1,400 per month for the eligible study period (usually 12–24 months).",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — students worldwide are welcome; Bangladesh is not excluded. Final selection and any consortium-specific restrictions must be checked for each master.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "IELTS/TOEFL or other proof as required by each consortium; some accept prior English-medium study evidence.",
+      "eligibility": "Bachelor's degree or final-year bachelor's student who will graduate before the master begins; subject prerequisites and selection criteria are consortium-specific.",
+      "overview": [
+        "Integrated international master's programmes delivered by consortia of at least three higher-education institutions in at least three countries."
+      ],
+      "documents": [
+        "Transcript and degree certificate",
+        "CV",
+        "motivation letter",
+        "passport",
+        "references",
+        "language certificate",
+        "sometimes portfolio, writing sample or subject-specific evidence"
+      ],
+      "process": [
+        "Search the official EMJM catalogue.",
+        "Open each consortium website.",
+        "Check scholarship availability for the 2027 intake.",
+        "Prepare programme-specific documents.",
+        "Apply directly to the consortium before its own student deadline."
+      ],
+      "openingNote": "Many programmes recruit between October and January; exact programme dates vary.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "No universal student deadline. Some programmes close in January 2027; each consortium publishes its own student application deadline."
+      },
+      "applicantNotes": "Do not confuse the EU's 16 February 2027 institutional funding-call deadline with a student's application deadline. Students apply directly to the consortium. The EU funding call is for programme providers, not individual applicants.",
+      "sourceStatus": "PROGRAMME-SPECIFIC — SOME APPLICATIONS OPEN / OTHERS CLOSED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Official Erasmus+ student page checked 31 December 2026",
+      "officialUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "image": "studentsCollaborating",
+      "featured": false,
+      "sortPriority": 207
+    },
+    {
+      "id": "sch-cal-008",
+      "slug": "turkiye-scholarships-full-time-government-scholarships-2027",
+      "title": "Türkiye Scholarships – Full-Time Government Scholarships 2027",
+      "summary": "Government-funded scholarship with university placement for international students at multiple study levels.",
+      "organization": "Türkiye Scholarships – Full-Time Government Scholarships 2027",
+      "organizationSlug": "turkiye-scholarships-full-time-government-scholarships-2027",
+      "country": {
+        "iso2": "TR",
+        "name": "Türkiye"
+      },
+      "destination": "Türkiye",
+      "levels": ["Undergraduate", "Master's", "PhD", "Other"],
+      "degrees": ["Bachelor's", "Master's", "PhD"],
+      "levelNote": "Associate/Diploma • Bachelor's • Master's • PhD; separate research awards",
+      "subjects": [],
+      "subjectsNote": "Associate and bachelor's options include engineering, social sciences, health sciences and basic sciences. Graduate fields include social sciences, humanities, natural sciences and engineering; health sciences are excluded from the general graduate programme page.",
+      "fundingType": "Unknown",
+      "coverage": "University/department placement; tuition; monthly stipend; one-year Turkish language course; accommodation; health insurance; one-time flight ticket at start and graduation. Published stipend amounts are subject to annual revision.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — official criteria state citizens of all countries may apply, subject to the published conditions.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Programme/university-specific. Turkish-language preparation is included in the full-time award; English-taught programmes may require English proof.",
+      "eligibility": "Minimum academic achievement: 70% associate/bachelor; 75% graduate; 90% health sciences. Age: under 21 associate/bachelor; under 30 master's; under 35 PhD; under 50 research. Applicants already enrolled at the same level in Türkiye are ineligible.",
+      "overview": [
+        "Government-funded scholarship with university placement for international students at multiple study levels."
+      ],
+      "documents": [
+        "Passport/ID",
+        "photo",
+        "diploma or provisional certificate",
+        "transcripts",
+        "test scores if requested",
+        "language certificate",
+        "research proposal for PhD/research",
+        "recommendation and motivation information as required in TBBS"
+      ],
+      "process": [
+        "Review eligibility and age/grade criteria.",
+        "Search available programmes.",
+        "Register in TBBS.",
+        "Complete preferences and upload evidence.",
+        "Attend interview if shortlisted."
+      ],
+      "openingNote": "Official calendar shows a recurring 10 January–20 February general application period; a 2027-specific notice was not confirmed by the cut-off.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "EXPECTED 20 February 2027 — NOT OFFICIALLY CONFIRMED for the 2027 cycle."
+      },
+      "applicantNotes": "Treat the dates as an annual pattern, not a confirmed 2027 call. Re-check the official calendar when the 2027 notice is published.",
+      "sourceStatus": "UPCOMING — EXPECTED (ANNUAL WINDOW; 2027 DATES NOT CONFIRMED)",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Official criteria and calendar pages checked 31 December 2026",
+      "officialUrl": "https://tbbs.turkiyeburslari.gov.tr/",
+      "sourceUrl": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+      "image": "libraryDome",
+      "featured": false,
+      "sortPriority": 208
+    },
+    {
+      "id": "sch-cal-009",
+      "slug": "australia-awards-scholarships-bangladesh-2027-round",
+      "title": "Australia Awards Scholarships – Bangladesh 2027 round",
+      "summary": "Australian Government development scholarship for emerging Bangladeshi leaders to undertake postgraduate study in priority fields aligned with Bangladesh's development needs.",
+      "organization": "Australia Awards Scholarships – Bangladesh 2027 round",
+      "organizationSlug": "australia-awards-scholarships-bangladesh-2027-round",
+      "country": {
+        "iso2": "AU",
+        "name": "Australia"
+      },
+      "destination": "Australia",
+      "levels": ["Master's"],
+      "degrees": ["Master's"],
+      "levelNote": "Postgraduate Master's",
+      "subjects": [],
+      "subjectsNote": "Priority fields and eligible courses are set by the Bangladesh country programme; applicants should consult the next round's country-specific guidance.",
+      "fundingType": "Unknown",
+      "coverage": "Australia Awards Scholarships generally provide full tuition, return air travel, establishment allowance, living contribution and overseas student health cover, subject to the Bangladesh-specific handbook and offer conditions.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — the official Australia Awards Bangladesh country page is specifically for Bangladeshi applicants and confirms the programme will reopen in early 2027.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Not officially announced for the upcoming Bangladesh round; institution and scholarship requirements will apply.",
+      "eligibility": "Bangladeshi citizenship and country-specific eligibility; relevant academic background; development impact and return-to-Bangladesh commitment; work experience and English requirements as set by the round handbook.",
+      "overview": [
+        "Australian Government development scholarship for emerging Bangladeshi leaders to undertake postgraduate study in priority fields aligned with Bangladesh's development needs."
+      ],
+      "documents": [
+        "Academic transcripts/certificates",
+        "passport/identity",
+        "CV/employment evidence",
+        "development impact statements",
+        "references",
+        "English evidence and other documents in the forthcoming handbook"
+      ],
+      "process": [
+        "Monitor the Bangladesh country website.",
+        "Read the 2027 round handbook and priority fields.",
+        "Confirm eligibility.",
+        "Prepare online application and supporting documents.",
+        "Submit within the official window."
+      ],
+      "openingNote": "Early 2027 (officially described as 'reopen in early 2027'; exact date not published).",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Not officially announced."
+      },
+      "applicantNotes": "Do not use dates from previous rounds. The 2027 round's precise opening, closing date and eligibility handbook were not yet published at the cut-off.",
+      "sourceStatus": "UPCOMING — EXPECTED / EARLY 2027",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Bangladesh country website checked 31 December 2026",
+      "officialUrl": "https://australiaawardsbangladesh.org/",
+      "sourceUrl": "https://australiaawardsbangladesh.org/",
+      "image": "historicQuadrangle",
+      "featured": false,
+      "sortPriority": 209
+    },
+    {
+      "id": "sch-cal-010",
+      "slug": "study-of-the-u-s-institutes-susi-for-scholars-summer-2027",
+      "title": "Study of the U.S. Institutes (SUSI) for Scholars – Summer 2027",
+      "summary": "Five-week postgraduate-level academic exchange for senior university faculty and research professionals, including Critical Minerals, Digital Transformation and Business & Economics themes.",
+      "organization": "Study of the U.S. Institutes (SUSI) for Scholars – Summer 2027",
+      "organizationSlug": "study-of-the-u-s-institutes-susi-for-scholars-summer-2027",
+      "country": {
+        "iso2": "US",
+        "name": "United States"
+      },
+      "destination": "United States",
+      "levels": ["Other"],
+      "degrees": [],
+      "levelNote": "Fully funded short-term academic exchange / mid-career scholar programme",
+      "subjects": [],
+      "subjectsNote": "Critical minerals; digital transformation (including emerging technologies, cloud, cyber-resilience and digital infrastructure); business and economics.",
+      "fundingType": "Fully Funded",
+      "coverage": "U.S. Department of State-funded programme; the embassy describes a five-week academic residency and study tour. Individual cost/benefit details are not itemised in the announcement.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — the U.S. Embassy Dhaka announcement targets senior faculty/researchers residing and working in Bangladesh.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Excellent English language skills; no numeric IELTS/TOEFL threshold stated.",
+      "eligibility": "Senior faculty member/researcher with at least 10 years' professional experience; residing and working in Bangladesh; strong publication record and English; return commitment; other U.S. visa-related conditions.",
+      "overview": [
+        "Five-week postgraduate-level academic exchange for senior university faculty and research professionals, including Critical Minerals, Digital Transformation and Business & Economics themes."
+      ],
+      "documents": [
+        "Application form",
+        "CV",
+        "publication record",
+        "professional/academic background",
+        "statement of interest and other documents requested by the Embassy's application form"
+      ],
+      "process": [
+        "Read the Embassy announcement.",
+        "Confirm seniority and subject fit.",
+        "Contact the Embassy if deadline clarification is not posted.",
+        "Complete the linked Typeform only after confirming that submissions are being accepted.",
+        "Follow embassy selection instructions."
+      ],
+      "openingNote": "Announcement published 22 December 2026.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "The announcement says 16 January 2026 at 11:59 p.m. BST — a date that predates the 22 December 2026 announcement. Treat the 2027 deadline as NOT CONFIRMED pending correction."
+      },
+      "applicantNotes": "The date conflict is preserved transparently; it has not been silently changed to 16 January 2027. Confirm with dhakausexchanges@state.gov before applying.",
+      "sourceStatus": "DATE NOT ANNOUNCED — OFFICIAL NOTICE CONTAINS A DATE CONFLICT",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "22 December 2026",
+      "officialUrl": "https://amspacesbangladesh.typeform.com/SUSI-Scholars",
+      "sourceUrl": "https://bd.usembassy.gov/2027-study-of-the-u-s-institutes-susi-for-scholars-program-announcement/",
+      "image": "campusYellowBuilding",
+      "featured": false,
+      "sortPriority": 210
+    },
+    {
+      "id": "sch-cal-011",
+      "slug": "study-of-the-u-s-institutes-susi-for-secondary-educators-summer-2027",
+      "title": "Study of the U.S. Institutes (SUSI) for Secondary Educators – Summer 2027",
+      "summary": "Five-week academic programme for experienced secondary teachers and education administrators, combining U.S.",
+      "organization": "Study of the U.S. Institutes (SUSI) for Secondary Educators – Summer 2027",
+      "organizationSlug": "study-of-the-u-s-institutes-susi-for-secondary-educators-summer-2027",
+      "country": {
+        "iso2": "US",
+        "name": "United States"
+      },
+      "destination": "United States",
+      "levels": ["Other"],
+      "degrees": [],
+      "levelNote": "Fully funded short-term academic exchange",
+      "subjects": [],
+      "subjectsNote": "U.S. society, founding principles, history, institutions and related multidisciplinary themes; three institutes include teacher and administrator tracks.",
+      "fundingType": "Fully Funded",
+      "coverage": "U.S. Department of State-funded exchange; the public notice describes a five-week programme but does not itemise all individual travel or allowance components.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — the U.S. Embassy Dhaka notice explicitly identifies Bangladeshi mid-career secondary educators and administrators residing and working in Bangladesh.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Excellent English; no numeric IELTS/TOEFL threshold stated.",
+      "eligibility": "Mid-career secondary educators/administrators; experience teaching or supporting learners aged 14–18; excellent English; reside and work in Bangladesh; return commitment.",
+      "overview": [
+        "Five-week academic programme for experienced secondary teachers and education administrators, combining U.S. campus residency and a study tour."
+      ],
+      "documents": [
+        "Application form",
+        "CV",
+        "employment/teaching history",
+        "statement of interest and other materials requested by the Embassy form"
+      ],
+      "process": [
+        "Review the Embassy announcement and institute tracks.",
+        "Confirm professional eligibility.",
+        "Ask the Embassy to clarify the deadline conflict.",
+        "Submit only through the confirmed application form.",
+        "Follow further screening instructions."
+      ],
+      "openingNote": "Announcement published 22 December 2026.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "The announcement says 16 January 2026 at 11:59 p.m. BST — a date that predates the announcement. 2027 deadline is NOT CONFIRMED pending correction."
+      },
+      "applicantNotes": "Do not assume the deadline should read 16 January 2027 without an official correction.",
+      "sourceStatus": "DATE NOT ANNOUNCED — OFFICIAL NOTICE CONTAINS A DATE CONFLICT",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "22 December 2026",
+      "officialUrl": "https://amspacesbangladesh.typeform.com/SUSI-SecEd",
+      "sourceUrl": "https://bd.usembassy.gov/2027-susi-for-secondary-educators-program-announcement/",
+      "image": "libraryReadingRoom",
+      "featured": false,
+      "sortPriority": 211
+    },
+    {
+      "id": "sch-cal-012",
+      "slug": "japanese-government-mext-scholarship-2027-embassy-recommendation",
+      "title": "Japanese Government MEXT Scholarship 2027 – Embassy Recommendation",
+      "summary": "Japanese Government scholarship through embassy recommendation for degree and research study in Japan.",
+      "organization": "Japanese Government MEXT Scholarship 2027 – Embassy Recommendation",
+      "organizationSlug": "japanese-government-mext-scholarship-2027-embassy-recommendation",
+      "country": {
+        "iso2": "JP",
+        "name": "Japan"
+      },
+      "destination": "Japan",
+      "levels": ["Undergraduate", "Master's", "PhD", "Other"],
+      "degrees": ["Bachelor's", "Master's", "PhD"],
+      "levelNote": "Undergraduate • Research Students (Master's/PhD pathway) • College of Technology • Specialized Training",
+      "subjects": [],
+      "subjectsNote": "Research students: same or related field to prior university study. Undergraduate and KOSEN fields are set by MEXT guidelines; KOSEN includes engineering and technology areas.",
+      "fundingType": "Unknown",
+      "coverage": "MEXT awards normally include tuition, monthly stipend and travel under the applicable category guidelines; confirm the 2027 guideline for the exact category-specific terms.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — the Embassy of Japan in Bangladesh states that the 2027 recruitment is for Bangladeshi citizens and confirms the relevant categories.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Japanese and English examinations are part of the Bangladesh embassy screening for relevant tracks; exact exemptions/requirements are in category guidelines.",
+      "eligibility": "Research track: bachelor's degree or higher and age rule specified in the 2027 call. Undergraduate track: secondary school qualification and age 17–25. Additional category-specific academic requirements.",
+      "overview": [
+        "Japanese Government scholarship through embassy recommendation for degree and research study in Japan."
+      ],
+      "documents": [
+        "MEXT application form",
+        "academic transcripts/certificates",
+        "recommendation",
+        "research plan for research applicants",
+        "medical certificate",
+        "passport/identity and category-specific documents"
+      ],
+      "process": [
+        "Download the Bangladesh Embassy's 2027 guidelines.",
+        "Submit through the Ministry of Education Bangladesh as instructed.",
+        "Complete document screening and examinations.",
+        "Proceed through first screening, university placement (research track) and MEXT's final screening."
+      ],
+      "openingNote": "Embassy recruitment took place in 2026.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Closed before 31 December 2026; the live embassy page does not show a single consolidated deadline for all tracks."
+      },
+      "applicantNotes": "Included as a closed-cycle reference because it is a major Bangladesh-specific 2027 award. It is not an open January–March opportunity.",
+      "sourceStatus": "CLOSED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Embassy page checked 31 December 2026",
+      "officialUrl": "https://www.bd.emb-japan.go.jp/itpr_ja/00_000706.html",
+      "sourceUrl": "https://www.bd.emb-japan.go.jp/itpr_ja/00_000706.html",
+      "image": "campusDusk",
+      "featured": false,
+      "sortPriority": 212
+    },
+    {
+      "id": "sch-cal-013",
+      "slug": "fulbright-foreign-student-program-2027-28-bangladesh",
+      "title": "Fulbright Foreign Student Program 2027/28 – Bangladesh",
+      "summary": "U.S.",
+      "organization": "Fulbright Foreign Student Program 2027/28 – Bangladesh",
+      "organizationSlug": "fulbright-foreign-student-program-2027-28-bangladesh",
+      "country": {
+        "iso2": "US",
+        "name": "United States"
+      },
+      "destination": "United States",
+      "levels": ["Master's"],
+      "degrees": ["Master's"],
+      "levelNote": "Master's",
+      "subjects": [],
+      "subjectsNote": "Foreign policy; international economics, trade and finance, economic policy, natural resources economics; TESOL, with preferred candidate profiles specified by the Embassy.",
+      "fundingType": "Unknown",
+      "coverage": "Fulbright grant support for a one-to-two-year master's programme; detailed award components are provided in programme instructions and award documents.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — U.S. Embassy Dhaka explicitly requires Bangladeshi citizenship and residence in Bangladesh at application.",
+      "ielts": {
+        "requirement": "REQUIRED",
+        "minBand": 7
+      },
+      "languageRequirements": "Minimum TOEFL 90 or IELTS 7.0, as stated by the Embassy.",
+      "eligibility": "Four-year bachelor's degree; outstanding academic record; at least two years of relevant full-time professional experience; no foreign master's degree (Bangladeshi master's holders may apply); not currently enrolled in a U.S. degree; other programme rules.",
+      "overview": [
+        "U.S. Department of State-funded master's opportunity for talented Bangladeshi professionals, with priority for young academics and professionals in selected fields."
+      ],
+      "documents": [
+        "Online application",
+        "post-secondary transcripts/certificates",
+        "three recommendation letters",
+        "academic records information form",
+        "valid TOEFL/IELTS",
+        "GRE/GMAT if available"
+      ],
+      "process": [
+        "Review the Embassy announcement.",
+        "Register referees.",
+        "Complete IIE online application.",
+        "Upload academic and language evidence.",
+        "Submit before the country deadline."
+      ],
+      "openingNote": "3 May 2026",
+      "deadline": {
+        "mode": "FIXED",
+        "datePrecision": "DATETIME",
+        "timezone": "Asia/Dhaka",
+        "note": "11 July 2026, 11:59 p.m. Bangladesh Standard Time (BST).",
+        "deadlineAt": "2026-07-11T17:59:00Z",
+        "opensAt": "2026-05-03T00:00:00Z"
+      },
+      "applicantNotes": "The 2027/28 cycle was closed by the research cut-off. Monitor the Embassy for the next round rather than relying on this past deadline.",
+      "sourceStatus": "CLOSED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "3 May 2026",
+      "officialUrl": "https://apply.iie.org/ffsp2027",
+      "sourceUrl": "https://bd.usembassy.gov/fulbright-foreign-student-program-announcement/",
+      "image": "engineeringTeamPortrait",
+      "featured": false,
+      "sortPriority": 213
+    },
+    {
+      "id": "sch-cal-014",
+      "slug": "commonwealth-master-s-scholarships-2027-28",
+      "title": "Commonwealth Master's Scholarships 2027/28",
+      "summary": "UK Government-funded master's scholarships for candidates from eligible Commonwealth countries, aligned with sustainable development themes.",
+      "organization": "Commonwealth Master's Scholarships 2027/28",
+      "organizationSlug": "commonwealth-master-s-scholarships-2027-28",
+      "country": {
+        "iso2": "GB",
+        "name": "United Kingdom"
+      },
+      "destination": "United Kingdom",
+      "levels": ["Master's"],
+      "degrees": ["Master's"],
+      "levelNote": "Master's",
+      "subjects": [],
+      "subjectsNote": "Six CSC development themes; course selection must align with the current call and nominator guidance.",
+      "fundingType": "Unknown",
+      "coverage": "The CSC's standard master's award typically includes approved tuition, living stipend and travel support under the applicable call; check the 2027/28 award conditions.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Bangladesh is a Commonwealth country with a national nominating agency listed by the CSC; candidates must also meet low/middle-income country and nomination requirements.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "University/course-specific English requirements.",
+      "eligibility": "Eligible Commonwealth citizenship/residence; first degree at least upper second-class (2:1), or lower second with relevant postgraduate qualification; unable to afford UK study; nomination by an approved agency or route.",
+      "overview": [
+        "UK Government-funded master's scholarships for candidates from eligible Commonwealth countries, aligned with sustainable development themes."
+      ],
+      "documents": [
+        "CSC online form",
+        "academic records",
+        "references",
+        "development impact statements",
+        "proof of citizenship/residence",
+        "nominator-specific documents"
+      ],
+      "process": [
+        "Check CSC eligibility and Bangladesh nominator guidance.",
+        "Apply through CSC Central and any separate national nomination process.",
+        "Upload references and documents.",
+        "Wait for nomination and CSC selection."
+      ],
+      "openingNote": "2026",
+      "deadline": {
+        "mode": "FIXED",
+        "datePrecision": "DATETIME",
+        "timezone": "Asia/Dhaka",
+        "note": "20 October 2026, 16:00 BST; closed before research cut-off. National nominators may have earlier internal deadlines.",
+        "deadlineAt": "2026-10-20T10:00:00Z"
+      },
+      "applicantNotes": "Bangladesh's nomination route is listed by the CSC. Nomination is not a guarantee of selection.",
+      "sourceStatus": "CLOSED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "2027/28 call status checked 31 December 2026",
+      "officialUrl": "https://cscuk.fcdo.gov.uk/apply/",
+      "sourceUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+      "image": "discussionCircle",
+      "featured": false,
+      "sortPriority": 214
+    },
+    {
+      "id": "sch-cal-015",
+      "slug": "chevening-scholarship-bangladesh-2027-28",
+      "title": "Chevening Scholarship – Bangladesh 2027/28",
+      "summary": "UK Government scholarship for emerging leaders to pursue a one-year master's degree and build a global professional network.",
+      "organization": "Chevening Scholarship – Bangladesh 2027/28",
+      "organizationSlug": "chevening-scholarship-bangladesh-2027-28",
+      "country": {
+        "iso2": "GB",
+        "name": "United Kingdom"
+      },
+      "destination": "United Kingdom",
+      "levels": ["Master's"],
+      "degrees": ["Master's"],
+      "levelNote": "Master's",
+      "subjects": [],
+      "subjectsNote": "Applicants choose eligible UK master's courses consistent with Chevening's current rules and leadership/development objectives.",
+      "fundingType": "Unknown",
+      "coverage": "Typically covers approved tuition, living stipend, travel and other allowances as set out in the award conditions.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "YES — Chevening maintains a Bangladesh country award page; the 2027/28 cycle is listed as closed.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "English proficiency requirements are determined by the universities; Chevening's current programme rules apply.",
+      "eligibility": "Country-specific eligibility, leadership potential, qualifying work experience and eligible course offers; consult the current applicant guidance.",
+      "overview": [
+        "UK Government scholarship for emerging leaders to pursue a one-year master's degree and build a global professional network."
+      ],
+      "documents": [
+        "Online application",
+        "education/work history",
+        "leadership and networking examples",
+        "course choices",
+        "references",
+        "later university offers and supporting documents"
+      ],
+      "process": [
+        "Review Bangladesh award eligibility.",
+        "Select eligible UK courses.",
+        "Complete Chevening application.",
+        "Provide references and attend interview if shortlisted.",
+        "Meet university offer conditions."
+      ],
+      "openingNote": "2026",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Closed for 2027/28 by 31 December 2026; exact closing date not reproduced on the current country page."
+      },
+      "applicantNotes": "This is a useful closed-cycle planning reference, not an opportunity to apply for in January–March 2027.",
+      "sourceStatus": "CLOSED",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Country page checked 31 December 2026",
+      "officialUrl": "https://www.chevening.org/apply/",
+      "sourceUrl": "https://www.chevening.org/scholarship/bangladesh/",
+      "image": "studentsCollaborating",
+      "featured": false,
+      "sortPriority": 215
+    },
+    {
+      "id": "sch-cal-016",
+      "slug": "fulbright-foreign-language-teaching-assistant-flta-bangladesh",
+      "title": "Fulbright Foreign Language Teaching Assistant (FLTA) – Bangladesh",
+      "summary": "Exchange opportunity for early-career English language teachers to develop teaching skills and cultural knowledge while supporting language instruction at U.S.",
+      "organization": "Fulbright Foreign Language Teaching Assistant (FLTA) – Bangladesh",
+      "organizationSlug": "fulbright-foreign-language-teaching-assistant-flta-bangladesh",
+      "country": {
+        "iso2": "US",
+        "name": "United States"
+      },
+      "destination": "United States",
+      "levels": ["Other"],
+      "degrees": [],
+      "levelNote": "Short-term teaching exchange / non-degree",
+      "subjects": [],
+      "subjectsNote": "English language teaching, language pedagogy and cultural exchange.",
+      "fundingType": "Unknown",
+      "coverage": "Grant and programme support are determined by the FLTA programme call; the Embassy's overview does not specify the current-year financial package.",
+      "nationalities": ["BD"],
+      "bangladeshEligibility": "CONDITIONAL — the U.S. Embassy lists the FLTA programme among opportunities for young Bangladeshi teachers of English; current cycle-specific nationality and employment rules must be checked.",
+      "ielts": {
+        "requirement": "UNKNOWN"
+      },
+      "languageRequirements": "Strong English; exact test requirements are set in the cycle announcement.",
+      "eligibility": "Young Bangladeshi English teachers meeting the current programme's teaching experience, education, English and return requirements.",
+      "overview": [
+        "Exchange opportunity for early-career English language teachers to develop teaching skills and cultural knowledge while supporting language instruction at U.S. institutions."
+      ],
+      "documents": [
+        "CV",
+        "academic records",
+        "teaching experience",
+        "references",
+        "English-language evidence",
+        "essays and application forms as specified by the current call"
+      ],
+      "process": [
+        "Monitor U.S. Embassy Bangladesh scholarship announcements.",
+        "Read the current FLTA call.",
+        "Confirm employment/teaching eligibility.",
+        "Submit the designated application and references.",
+        "Complete interview and screening if shortlisted."
+      ],
+      "openingNote": "Embassy's programme overview lists a typical application window of March–July.",
+      "deadline": {
+        "mode": "UNKNOWN",
+        "datePrecision": "DATE",
+        "timezone": "",
+        "note": "Not officially announced for the 2027 cycle."
+      },
+      "applicantNotes": "Historical window only. Do not treat March–July as a confirmed 2027 application period.",
+      "sourceStatus": "UPCOMING — EXPECTED (HISTORICAL WINDOW; NO 2027 CALL CONFIRMED)",
+      "sourceLabel": "The Scholar Global Scholarship Calendar 2027",
+      "sourceUpdated": "Embassy programme overview checked 31 December 2026",
+      "officialUrl": "https://foreign.fulbrightonline.org/about/foreign-student-program",
+      "sourceUrl": "https://bd.usembassy.gov/programs-for-academics-educators-and-researchers/",
+      "image": "libraryDome",
+      "featured": false,
+      "sortPriority": 216
+    }
+  ]
+}

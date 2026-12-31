@@ -233,6 +233,57 @@ export function Steps({ items }: { items: string[] }) {
   );
 }
 
+export function SourceAndVerification({
+  status,
+  verifiedAt,
+  sourceUrl,
+  officialUrl,
+  sourceLabel,
+  sourceUpdated,
+  fromSourceNotes,
+}: {
+  status: "VERIFIED" | "NEEDS_REVIEW" | "UNVERIFIED";
+  verifiedAt?: string | undefined;
+  sourceUrl: string;
+  officialUrl?: string | undefined;
+  sourceLabel?: string | undefined;
+  sourceUpdated?: string | undefined;
+  fromSourceNotes: boolean;
+}) {
+  const labels = { VERIFIED: "Verified", NEEDS_REVIEW: "Needs review", UNVERIFIED: "Unverified" };
+  return (
+    <>
+      <p>
+        {labels[status]}. Last verified: {formatDate(verifiedAt) ?? "Unknown"}.
+      </p>
+      {fromSourceNotes && status !== "VERIFIED" ? (
+        <p>
+          This listing repeats the source notes supplied to The Scholar. It has not yet been checked
+          against the official source
+          {sourceUrl ? "." : ", and the notes do not include links."}
+        </p>
+      ) : null}
+      {sourceLabel ? <p>Sources named in the notes: {sourceLabel}</p> : null}
+      {sourceUpdated ? <p>Source publication or update: {sourceUpdated}</p> : null}
+      {sourceUrl ? (
+        <p>
+          Official information: <SourceLink href={sourceUrl} label="Official information" />
+        </p>
+      ) : null}
+      {officialUrl ? (
+        <p>
+          Official application route:{" "}
+          <SourceLink href={officialUrl} label="Official application route" />
+        </p>
+      ) : null}
+      <p>
+        Always confirm eligibility, funding and dates with{" "}
+        {sourceUrl ? <SourceLink href={sourceUrl} /> : "the official source"} before you apply.
+      </p>
+    </>
+  );
+}
+
 /** Label and value pairs inside the reading column. */
 export function Requirements({ items }: { items: { label: string; value: ReactNode }[] }) {
   return (
@@ -260,8 +311,12 @@ export function SourceLink({ href, label }: { href: string; label?: string }) {
       rel="noopener noreferrer"
       className="font-semibold text-primary underline underline-offset-4"
     >
-      Official source
-      <span className="sr-only"> (opens in a new tab, demonstration address)</span>
+      {label || "Official source"}
+      <span className="sr-only">
+        {" "}
+        (opens in a new tab
+        {href.includes("example.com") ? ", demonstration address" : ""})
+      </span>
     </a>
   );
 }
@@ -388,9 +443,16 @@ export function ExternalAction({
         <ArrowUpRight aria-hidden="true" className="size-4" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <p className="mt-3 text-sm text-foreground-muted">
-        This preview opens a demonstration address, not a real application.
-      </p>
+      {href.includes("example.com") ? (
+        <p className="mt-3 text-sm text-foreground-muted">
+          This preview opens a demonstration address, not a real application.
+        </p>
+      ) : (
+        <p className="mt-3 text-sm text-foreground-muted">
+          This opens the official application route named in the source notes. Confirm the current
+          call before you apply.
+        </p>
+      )}
     </div>
   );
 }
@@ -405,7 +467,8 @@ export function formatDate(value: string | undefined, timeZone = "UTC") {
   }).format(new Date(value));
 }
 
-export function formatDateTime(value: string, timeZone: string) {
+export function formatDateTime(value: string | undefined, timeZone: string | undefined) {
+  if (!value || !timeZone) return "Not listed";
   return new Intl.DateTimeFormat("en-GB", {
     weekday: "short",
     day: "numeric",

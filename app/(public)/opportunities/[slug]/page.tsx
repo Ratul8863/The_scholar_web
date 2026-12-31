@@ -18,7 +18,7 @@ import {
   RelatedContent,
   Requirements,
   selectRelated,
-  SourceLink,
+  SourceAndVerification,
   Steps,
 } from "@/modules/catalog/presentation/detail-parts";
 import { getPublicContentQueries } from "@/server/public-content";
@@ -28,12 +28,6 @@ import { Container } from "@/shared/ui/layout";
 import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
 import { advertisementScenario, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
-
-const verificationLabels = {
-  VERIFIED: "Verified",
-  NEEDS_REVIEW: "Needs review",
-  UNVERIFIED: "Unverified",
-} as const;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -65,11 +59,17 @@ async function OpportunityDetail({ params, searchParams }: Props) {
   const categorySlug = slugForLabel(record.category);
   const status = applicationStatus(record.deadline, new Date());
   const location =
-    record.locationType === "COUNTRY"
-      ? (record.country?.name ?? "Unknown")
+    record.host ||
+    (record.locationType === "COUNTRY"
+      ? (record.location ?? record.country?.name ?? "Unknown")
       : record.locationType === "ONLINE"
         ? "Online"
-        : "Global";
+        : (record.location ?? "Global"));
+  const nationality =
+    record.nationalityNote ||
+    (record.nationalities && record.nationalities.length > 0
+      ? record.nationalities.join(", ")
+      : "See eligibility");
   const scenario = mock ? advertisementScenario(query) : "inactive";
   const [related, moreOpportunities, advertisement, sidebarAdvertisement] = await Promise.all([
     queries.listOpportunities({ category: categorySlug, limit: 6 }),
@@ -108,6 +108,7 @@ async function OpportunityDetail({ params, searchParams }: Props) {
                     { label: "Status", value: statusLabels[status] },
                     { label: "Funding", value: fundingLabel(record.fundingType) },
                     { label: "Location", value: location },
+                    ...(record.duration ? [{ label: "Duration", value: record.duration }] : []),
                     { label: "Organization", value: record.organization.name },
                     { label: "Category", value: category },
                     { label: "Academic level", value: record.levels.join(", ") || "Unknown" },
@@ -140,10 +141,17 @@ async function OpportunityDetail({ params, searchParams }: Props) {
         <DetailSection id="benefits" title="What you receive">
           <p>{record.benefits ?? "Benefits are unknown."}</p>
         </DetailSection>
+        <DetailSection id="funding-details" title="Funding details">
+          <p>
+            {record.fundingDetails ??
+              "Funding details are not listed separately from the benefits."}
+          </p>
+        </DetailSection>
         <DetailSection id="eligibility" title="Who can take part">
           <p>{record.eligibility}</p>
           <Requirements
             items={[
+              { label: "Nationality", value: nationality },
               { label: "Academic level", value: record.levels.join(", ") || "Unknown" },
               {
                 label: "Subjects",
@@ -174,18 +182,14 @@ async function OpportunityDetail({ params, searchParams }: Props) {
           />
         </DetailSection>
         <DetailSection id="source" title="Source and verification">
-          <p>
-            {verificationLabels[record.verification.status]}. Last verified:{" "}
-            {formatDate(record.verification.verifiedAt) ?? "Unknown"}.
-          </p>
-          <p>
-            Always confirm eligibility, funding and dates with the{" "}
-            <SourceLink
-              href={record.sourceUrl}
-              {...(record.sourceLabel ? { label: record.sourceLabel } : {})}
-            />{" "}
-            before you apply.
-          </p>
+          <SourceAndVerification
+            status={record.verification.status}
+            verifiedAt={record.verification.verifiedAt}
+            sourceUrl={record.sourceUrl}
+            officialUrl={record.officialUrl}
+            sourceLabel={record.sourceLabel}
+            fromSourceNotes={!record.synthetic}
+          />
         </DetailSection>
         <DetailAdvertisement advertisement={advertisement} />
       </DetailLayout>

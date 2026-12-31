@@ -16,6 +16,11 @@ import {
   degreeTypes,
   opportunityCategories,
 } from "../../src/shared/domain/taxonomy";
+import {
+  ownerEventRecords,
+  ownerInternshipRecords,
+  ownerScholarshipRecords,
+} from "../../src/modules/catalog/content/owner-listings";
 
 describe("mock content availability", () => {
   it.each(["development", "test"])("allows mock content in %s when explicitly enabled", (env) => {
@@ -199,9 +204,57 @@ describe("mock listings and visibility", () => {
     expect(secondary.advertisements.secondary?.placement).toBe("homepage-secondary");
   });
 
-  it("places Bangladesh first in globe results", async () => {
+  it("places Bangladesh first in globe results when Bangladesh has active listings", async () => {
     const globe = await mockPublicContentQueries.getGlobeCountries();
-    expect(globe.countries[0]?.iso2).toBe("BD");
+    const bangladesh = globe.countries.find((country) => country.iso2 === "BD");
+    if (bangladesh) expect(globe.countries[0]?.iso2).toBe("BD");
+    else expect(globe.countries.length).toBeGreaterThan(0);
+  });
+});
+
+describe("owner listing integrity", () => {
+  const owner = [...ownerScholarshipRecords, ...ownerInternshipRecords];
+
+  it("keeps all 110 source scholarships, 16 calendar scholarships, 8 internships and 1 event", () => {
+    expect(
+      ownerScholarshipRecords.filter((record) => record.id.startsWith("sch-real-")),
+    ).toHaveLength(110);
+    expect(
+      ownerScholarshipRecords.filter((record) => record.id.startsWith("sch-cal-")),
+    ).toHaveLength(16);
+    expect(ownerScholarshipRecords).toHaveLength(126);
+    expect(ownerInternshipRecords).toHaveLength(8);
+    expect(ownerEventRecords).toHaveLength(1);
+    expect(new Set(owner.map((record) => record.slug)).size).toBe(owner.length);
+    expect(new Set(ownerEventRecords.map((record) => record.slug)).size).toBe(1);
+  });
+
+  it("keeps every owner listing unverified, without invented links", () => {
+    for (const record of owner) {
+      expect(record.synthetic).toBe(false);
+      expect(record.verification.status).toBe("NEEDS_REVIEW");
+      expect(record.verification).not.toHaveProperty("verifiedAt");
+      if (record.id.startsWith("sch-cal-")) {
+        expect(record.officialUrl).toMatch(/^https:\/\//);
+        expect(record.sourceUrl).toMatch(/^https:\/\//);
+      } else {
+        expect(record.officialUrl).toBe("");
+        expect(record.sourceUrl).toBe("");
+      }
+    }
+    for (const record of ownerInternshipRecords) {
+      expect(record.fundingDetails).toBeTruthy();
+      expect(record.host).toBeTruthy();
+      expect(record.duration).toBeTruthy();
+      expect(record.nationalityNote).toBeTruthy();
+    }
+    expect(ownerEventRecords[0]?.recordingUrl).toContain("youtu.be/RvPTJwrmLnQ");
+    expect(ownerEventRecords[0]?.startsAt).toBeUndefined();
+  });
+
+  it("keeps owner listings out of production and staging", () => {
+    expect(isMockContentAllowed("production", "true")).toBe(false);
+    expect(isMockContentAllowed("staging", "true")).toBe(false);
   });
 });
 

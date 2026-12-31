@@ -21,6 +21,8 @@ import {
 } from "@/modules/catalog/application/visibility";
 import {
   byFeaturedOrder,
+  eventHasEnded,
+  eventStartTime,
   toArticleCard,
   toEventCard,
   toLearningCard,
@@ -239,7 +241,7 @@ function globeCountries(type: string, now: Date): GlobeResponse {
   }
   for (const record of publicEvents(now)) {
     if (record.status === "cancelled" || record.status === "completed") continue;
-    if (Date.parse(record.endsAt) < now.getTime()) continue;
+    if (eventHasEnded(record, now)) continue;
     add(record.country?.iso2, `event:${record.id}`, "Events");
   }
 
@@ -282,9 +284,9 @@ function upcomingEvents(now: Date) {
       (record) =>
         record.status !== "completed" &&
         record.status !== "cancelled" &&
-        Date.parse(record.endsAt) >= now.getTime(),
+        !eventHasEnded(record, now),
     )
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id));
+    .sort((a, b) => eventStartTime(a) - eventStartTime(b) || a.id.localeCompare(b.id));
 }
 
 const searchTypePaths: Record<SearchContentType, string> = {
@@ -308,7 +310,14 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       summary: record.summary,
       slug: record.slug,
       ...(record.country.iso2 ? { countryName: record.country.name } : {}),
-      text: [record.title, record.summary, record.organization.name, record.country.name].join(" "),
+      text: [
+        record.title,
+        record.summary,
+        record.organization.name,
+        record.country.name,
+        record.destination,
+        record.sourceStatus,
+      ].join(" "),
     })),
     opportunity: publicOpportunities(now).map((record) => ({
       id: record.id,
@@ -322,6 +331,8 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
         record.summary,
         record.organization.name,
         record.country?.name,
+        record.host,
+        record.fundingDetails,
         opportunityCategoryDisplayLabel(record.category),
       ].join(" "),
     })),
@@ -332,7 +343,14 @@ function searchCandidates(now: Date): Record<SearchContentType, SearchResult[]> 
       summary: record.summary,
       slug: record.slug,
       ...(record.country ? { countryName: record.country.name } : {}),
-      text: [record.title, record.summary, record.category, record.country?.name].join(" "),
+      text: [
+        record.title,
+        record.summary,
+        record.category,
+        record.country?.name,
+        record.organizer,
+        ...record.speakers.map((speaker) => speaker.name),
+      ].join(" "),
     })),
     learning: publicLearning(now).map((record) => ({
       id: record.id,
@@ -381,9 +399,9 @@ export const mockPublicContentQueries: PublicContentQueries = {
       .map((record) => toScholarshipCard(record, now));
 
     const events = upcomingEvents(now)
-      .sort((a, b) => byFeaturedOrder(a, b) || Date.parse(a.startsAt) - Date.parse(b.startsAt))
+      .sort((a, b) => byFeaturedOrder(a, b) || eventStartTime(a) - eventStartTime(b))
       .slice(0, homepageLimits.events)
-      .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
+      .sort((a, b) => eventStartTime(a) - eventStartTime(b))
       .map(toEventCard);
 
     const learning = publicLearning(now)
@@ -452,6 +470,9 @@ export const mockPublicContentQueries: PublicContentQueries = {
           record.summary,
           record.organization.name,
           record.country.name,
+          record.destination,
+          record.sourceStatus,
+          record.subjectsNote,
           ...record.subjects.map((item) => item.name),
         ]) &&
         (country.length === 0 || country.includes(record.country.iso2)) &&
@@ -529,6 +550,10 @@ export const mockPublicContentQueries: PublicContentQueries = {
           record.summary,
           record.organization.name,
           record.country?.name,
+          record.host,
+          record.duration,
+          record.fundingDetails,
+          record.nationalityNote,
           opportunityCategoryDisplayLabel(record.category),
         ]) &&
         (category.length === 0 ||
@@ -575,7 +600,7 @@ export const mockPublicContentQueries: PublicContentQueries = {
     if (issues.length > 0) return { state: "invalid-filter", issues };
 
     let records = publicEvents(now).filter((record) => {
-      const ended = Date.parse(record.endsAt) < now.getTime() || record.status === "completed";
+      const ended = eventHasEnded(record, now);
       if (tab === "past" && !ended) return false;
       if (tab === "upcoming" && ended) return false;
       if (tab === "featured" && !record.featured) return false;
@@ -587,8 +612,8 @@ export const mockPublicContentQueries: PublicContentQueries = {
     });
     records = [...records].sort((a, b) =>
       tab === "past"
-        ? Date.parse(b.startsAt) - Date.parse(a.startsAt)
-        : Date.parse(a.startsAt) - Date.parse(b.startsAt),
+        ? eventStartTime(b) - eventStartTime(a)
+        : eventStartTime(a) - eventStartTime(b),
     );
     const items: EventCardDto[] = records.map(toEventCard);
     return paginateResult(
