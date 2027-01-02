@@ -180,7 +180,7 @@ describe("mock listings and visibility", () => {
     expect(
       (
         await mockPublicContentQueries.getScholarshipBySlug(
-          "japanese-government-mext-scholarship-monbukagakusho-scholarship",
+          "japanese-government-mext-scholarship-2027-embassy-recommendation",
         )
       ).state,
     ).toBe("found");
@@ -201,7 +201,13 @@ describe("mock listings and visibility", () => {
         (event) => event.slug === "career-readiness-and-linkedin-mastery-webinar-2026",
       ),
     ).toBe(true);
+    expect(homepage.scholarships.length).toBeGreaterThan(0);
     expect(homepage.scholarships.length).toBeLessThanOrEqual(6);
+    expect(
+      homepage.scholarships.every((item) =>
+        ownerScholarshipRecords.some((record) => record.slug === item.slug),
+      ),
+    ).toBe(true);
     expect(homepage.learning.length).toBeLessThanOrEqual(4);
     expect(homepage.articles.length).toBeLessThanOrEqual(4);
     expect(homepage.advertisements.banner?.placement).toBe("homepage-banner");
@@ -299,14 +305,14 @@ describe("news and resources", () => {
 describe("owner listing integrity", () => {
   const owner = [...ownerScholarshipRecords, ...ownerInternshipRecords, ...ownerOpportunityRecords];
 
-  it("keeps all 110 source scholarships, 16 calendar scholarships, 8 internships, 15 opportunities and 1 event", () => {
+  it("keeps the 16 calendar scholarships, 8 internships, 15 opportunities and 1 event", () => {
     expect(
       ownerScholarshipRecords.filter((record) => record.id.startsWith("sch-real-")),
-    ).toHaveLength(110);
+    ).toHaveLength(0);
     expect(
       ownerScholarshipRecords.filter((record) => record.id.startsWith("sch-cal-")),
     ).toHaveLength(16);
-    expect(ownerScholarshipRecords).toHaveLength(126);
+    expect(ownerScholarshipRecords).toHaveLength(16);
     expect(ownerInternshipRecords).toHaveLength(8);
     expect(ownerOpportunityRecords).toHaveLength(15);
     expect(ownerEventRecords).toHaveLength(1);
@@ -396,7 +402,7 @@ describe("owner listing integrity", () => {
       "Shraboni Das Shormi",
     ]);
     expect(ownerEventRecords[0]?.image?.src).toBe(
-      "/media/events/career-readiness-and-linkedin-mastery-webinar-2026.png",
+      "/media/events/career-readiness-and-linkedin-mastery-webinar-2026.jpg",
     );
   });
 

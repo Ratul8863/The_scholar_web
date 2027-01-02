@@ -148,7 +148,7 @@ async function LearningDetail({ params, searchParams }: Props) {
                 <h2 id="access-heading" className="font-display text-2xl text-primary">
                   Access
                 </h2>
-                {record.accessType === "Public" ? (
+                {record.accessType === "Public" && !record.officialUrl ? (
                   <form action={downloadPreview} className="mt-4">
                     <input type="hidden" name="slug" value={record.slug} />
                     <p className="text-sm text-foreground-muted">
@@ -162,20 +162,28 @@ async function LearningDetail({ params, searchParams }: Props) {
                     </SubmitButton>
                   </form>
                 ) : null}
-                {record.accessType === "External Resource" ? (
+                {record.officialUrl ? (
                   <div className="mt-4">
                     <p className="text-sm text-foreground-muted">
-                      External course. Availability and pricing are determined by the provider.
+                      This resource is published by {record.platform ?? "the provider"}.
+                      Availability and any cost are determined there. The Scholar does not host the
+                      file.
                     </p>
                     <a
-                      href="https://example.com/synthetic-learning-resource"
+                      href={record.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-4 inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-[0.9375rem] font-semibold text-primary-foreground hover:bg-primary-hover"
                     >
-                      Open external resource
-                      <span className="sr-only"> (opens in a new tab, demonstration address)</span>
+                      Open official resource
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
+                  </div>
+                ) : record.accessType === "External Resource" ? (
+                  <div className="mt-4">
+                    <p className="text-sm text-foreground-muted">
+                      External resource. Availability and pricing are determined by the provider.
+                    </p>
                   </div>
                 ) : null}
                 {record.accessType === "Webinar Exclusive" ? (

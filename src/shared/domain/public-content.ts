@@ -186,6 +186,8 @@ export type LearningRecord = PublicRecordBase & {
   eventSlug?: string;
   overview?: string[];
   contents?: string[];
+  /** Official provider page. The Scholar does not host the resource. */
+  officialUrl?: string;
 };
 
 export type ArticleRecord = PublicRecordBase & {

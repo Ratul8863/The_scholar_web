@@ -16,6 +16,17 @@ const namedPlaceImages: { key: PreviewImageKey; match: RegExp }[] = [
   { key: "campusCourtyardLawn", match: /\bglasgow\b/i },
   { key: "libraryReadingRoom", match: /\badelaide\b/i },
   { key: "libraryDarkHall", match: /suzzallo|university of washington/i },
+  { key: "tsinghuaCampus", match: /\btsinghua\b/i },
+  { key: "osakaUniversityCampus", match: /university of osaka|\bosaka university\b/i },
+  { key: "aaltoCampus", match: /\baalto\b/i },
+  { key: "usdWarrenHall", match: /university of san diego/i },
+  { key: "oistCampus", match: /\boist\b|okinawa institute of science and technology/i },
+  { key: "kaustCampus", match: /\bkaust\b|king abdullah university of science and technology/i },
+  {
+    key: "nusUniversityHall",
+    match: /national university of singapore|\bnus\b|iris@nus/i,
+  },
+  { key: "harvardCampus", match: /\bharvard\b/i },
 ];
 
 const namedPlaceKeys = new Set(namedPlaceImages.map((item) => item.key));
@@ -83,55 +94,38 @@ const eventPool: PreviewImageKey[] = [
 const destinationPools: { match: RegExp; keys: PreviewImageKey[] }[] = [
   {
     match: /\bjapan\b/i,
-    keys: [
-      "tokyoUniversity",
-      "japanCampusHouse",
-      "lectureHall",
-      "lectureRoom",
-      "lectureTheatre",
-      "studentCampusSteps",
-      "studentsCollaborating",
-      "scholarWithNotebook",
-    ],
+    keys: ["tokyoUniversity", "japanCampusHouse"],
   },
-  { match: /\bchina\b/i, keys: ["chinaUniversity", "redBrickBuilding", "studentsWithBooks"] },
+  { match: /\bchina\b/i, keys: ["chinaUniversity"] },
   {
     match: /south korea|\bkorea\b/i,
     keys: ["seoulCampus", "modernColonnade", "campusGlassModern"],
   },
-  { match: /\bmalaysia\b/i, keys: ["tropicalCampus", "buildingByWater", "campusRedModern"] },
-  { match: /\bsingapore\b/i, keys: ["tropicalCampus", "campusGlassModern", "modernColonnade"] },
+  { match: /\bmalaysia\b/i, keys: ["tropicalCampus"] },
+  { match: /\bsingapore\b/i, keys: ["tropicalCampus"] },
   { match: /hong kong/i, keys: ["hongKongCollege", "libraryLongAisle", "campusGlassModern"] },
   {
     match: /t[uü]rkiye|\bturkey\b/i,
-    keys: ["istanbulCampus", "campusRedModern", "redBrickBuilding"],
+    keys: ["istanbulCampus"],
   },
-  { match: /\btaiwan\b/i, keys: ["buildingByWater", "campusGlassModern", "libraryReadingTable"] },
-  { match: /\bthailand\b/i, keys: ["tropicalCampus", "campusRedModern", "modernColonnade"] },
+  { match: /\btaiwan\b/i, keys: ["tropicalCampus", "libraryReadingTable"] },
+  { match: /\bthailand\b/i, keys: ["tropicalCampus"] },
   {
     match: /united states|\busa\b|\bu\.s\./i,
-    keys: [
-      "libraryStudyTogether",
-      "libraryReadingTable",
-      "libraryLongAisle",
-      "libraryGalleries",
-      "campusGlassModern",
-      "campusRedModern",
-      "buildingByWater",
-    ],
+    keys: ["stanfordCampus", "uncCampus", "floridaCampus", "lectureRoom"],
   },
   {
     match: /united kingdom|\bengland\b|\bbritain\b/i,
-    keys: ["historicQuadrangle", "redBrickBuilding", "libraryGalleries"],
+    keys: ["uclCruciform", "imperialCollegeLondon"],
   },
-  { match: /\bcanada\b/i, keys: ["campusGlassModern", "libraryGalleries", "modernColonnade"] },
-  { match: /\bbrunei\b/i, keys: ["tropicalCampus", "buildingByWater", "campusRedModern"] },
-  { match: /\baustralia\b/i, keys: ["campusGlassModern", "modernColonnade", "libraryGalleries"] },
-  { match: /\bhungary\b/i, keys: ["historicQuadrangle", "redBrickBuilding", "libraryLongAisle"] },
+  { match: /\bcanada\b/i, keys: ["libraryGalleries", "modernColonnade"] },
+  { match: /\bbrunei\b/i, keys: ["tropicalCampus"] },
+  { match: /\baustralia\b/i, keys: ["melbourneCampus"] },
+  { match: /\bhungary\b/i, keys: ["hungaryDebrecenUniversity"] },
   {
     match:
       /\bgermany\b|\bfrance\b|\bswitzerland\b|\bsweden\b|\bbelgium\b|\bitaly\b|\bromania\b|europe/i,
-    keys: ["historicQuadrangle", "modernColonnade", "campusRedModern"],
+    keys: ["sorbonneParis"],
   },
 ];
 
@@ -188,6 +182,14 @@ export function listingImage(input: {
 }): PublicImage {
   const place = namedPlaceKey(input.text);
   if (place) return previewImages[place];
+
+  if (
+    (input.kind === "internship" || input.kind === "opportunity") &&
+    input.preferred &&
+    !namedPlaceKeys.has(input.preferred)
+  ) {
+    return previewImages[input.preferred];
+  }
 
   if (input.kind === "scholarship") {
     const pool = destinationPool(input.text);

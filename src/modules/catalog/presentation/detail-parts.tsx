@@ -469,10 +469,12 @@ export function ExternalAction({
   href,
   label,
   disabledMessage,
+  officialNote = "This opens the official application route named in the source notes. Confirm the current call before you apply.",
 }: {
   href?: string | undefined;
   label: string;
   disabledMessage?: string | undefined;
+  officialNote?: string;
 }) {
   if (!href || disabledMessage) {
     return (
@@ -498,10 +500,7 @@ export function ExternalAction({
           This preview opens a demonstration address, not a real application.
         </p>
       ) : (
-        <p className="mt-3 text-sm text-foreground-muted">
-          This opens the official application route named in the source notes. Confirm the current
-          call before you apply.
-        </p>
+        <p className="mt-3 text-sm text-foreground-muted">{officialNote}</p>
       )}
     </div>
   );

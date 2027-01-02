@@ -139,6 +139,31 @@ Same Pexels License and pending owner approval as the preview set. These files a
 | `students-bench-laptop.jpg` | 5538591 | <https://www.pexels.com/photo/diverse-students-using-laptop-for-teamwork-on-bench-5538591/> | 1400 × 933 | Student project work |
 | `lecture-room.jpg` | 10498796 | <https://www.pexels.com/photo/instructor-giving-a-lecture-in-a-lecture-room-10498796/> | 1400 × 933 | Lecture or class |
 
+### Added on 2 January 2027 for destination and institution photographs
+
+These files are stored in `public/media/listings/`. Owner approval is pending. Alt text describes the visible scene. A named university photograph is used as an illustration of the destination or host. It does not mean the scholarship or programme is offered only at that university. Wikimedia files keep the license named on the Commons file page.
+
+| Local file | Source | License | Dimensions | Used for |
+|---|---|---|---|---|
+| `tsinghua-campus.jpg` | Wikimedia `File:10 Tsinghua.jpg`, Liping Yang, <https://commons.wikimedia.org/wiki/File:10_Tsinghua.jpg> | CC BY 2.0 | 1200 × 800 | Tsinghua University programme |
+| `osaka-university-campus.jpg` | Wikimedia `File:Osaka University Minoh Campus 2021-08 ac (2).jpg`, Asturio Cantabrio | CC BY-SA 4.0 | 1920 × 1277 | University of Osaka programme |
+| `aalto-university-campus.jpg` | Wikimedia `File:Aalto University undergraduate centre on a sunny afternoon in June 2023.jpg`, JIP | CC BY-SA 4.0 | 1920 × 1440 | Aalto University programme |
+| `usd-warren-hall.jpg` | Wikimedia `File:Warren Hall, USD.JPG`, Ckbee | CC BY-SA 3.0 | 1905 × 1402 | Hansen Leadership Institute at the University of San Diego |
+| `oist-campus.jpg` | Wikimedia `File:Campus Main Entrance (41640608241).jpg`, OIST | CC BY 2.0 | 1920 × 1280 | OIST internship |
+| `kaust-campus.jpg` | Wikimedia `File:KAUST campus 2013.jpg`, Arbitrarily0 | CC BY-SA 3.0 | 1920 × 1148 | KAUST internship |
+| `nus-university-hall.jpg` | Wikimedia `File:University Hall, National University of Singapore, February 2020.jpg`, Joshua Rommel Hayag Vargas | CC BY-SA 4.0 | 1920 × 2560 | IRIS@NUS |
+| `hungary-debrecen-university.jpg` | Pexels 27089281, <https://www.pexels.com/photo/facade-of-the-university-of-debrecen-in-debrecen-hungary-27089281/> | Pexels License | 1400 × 1011 | Hungary scholarship, illustrative |
+| `melbourne-campus.jpg` | Pexels 35069077 | Pexels License | 1400 × 1867 | Australia scholarship, illustrative |
+| `unc-campus.jpg` | Pexels 32907649 | Pexels License | 1400 × 2100 | United States scholarship, illustrative |
+| `florida-campus.jpg` | Pexels 31039023 | Pexels License | 1400 × 2100 | United States scholarship, illustrative |
+| `stanford-campus.jpg` | Pexels 26600254 | Pexels License | 1400 × 933 | United States scholarship, illustrative |
+| `harvard-campus.jpg` | Pexels 37906689 | Pexels License | 1400 × 1867 | United States scholarship and Harvard-named conferences, illustrative |
+| `ucl-cruciform.jpg` | Pexels 19751105 | Pexels License | 1400 × 1959 | United Kingdom scholarship, illustrative |
+| `imperial-college-london.jpg` | Pexels 41557841 | Pexels License | 1400 × 934 | United Kingdom scholarship, illustrative |
+| `sorbonne-paris.jpg` | Pexels 35285461 | Pexels License | 1400 × 933 | Europe scholarship, illustrative |
+| `library-reading-partner.jpg` | Pexels 8342411 | Pexels License | 1400 × 935 | Reading support |
+| `health-volunteer.jpg` | Pexels 7551646 | Pexels License | 1400 × 933 | Health volunteer work |
+
 ## Other assets
 
 | Asset | Source and license | Approval |

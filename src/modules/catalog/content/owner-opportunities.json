@@ -39,7 +39,7 @@
       "nationalityNote": "International university students",
       "host": "University of San Diego, USA",
       "duration": "29 June – 20 July 2027",
-      "image": "leadershipWorkshop",
+      "image": "usdWarrenHall",
       "featured": false,
       "sortPriority": 9
     },
@@ -263,7 +263,7 @@
       "nationalityNote": "International students worldwide",
       "host": "Aalto University, Finland",
       "duration": "12 weeks",
-      "image": "engineeringStudentsLab",
+      "image": "aaltoCampus",
       "featured": false,
       "sortPriority": 14
     },
@@ -364,7 +364,7 @@
       "nationalityNote": "International students outside Mainland China",
       "host": "Tsinghua University, China",
       "duration": "Minimum 6 weeks, June–September 2027",
-      "image": "researcherMicroscope",
+      "image": "tsinghuaCampus",
       "featured": false,
       "sortPriority": 16
     },
@@ -414,7 +414,7 @@
       "nationalityNote": "International students, including Bangladeshis",
       "host": "The University of Osaka, Japan",
       "duration": "13 July – 24 August 2027",
-      "image": "japanCampusHouse",
+      "image": "osakaUniversityCampus",
       "featured": false,
       "sortPriority": 17
     },

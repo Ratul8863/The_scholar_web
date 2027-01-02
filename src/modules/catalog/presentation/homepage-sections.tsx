@@ -108,7 +108,7 @@ const railCategories: {
   {
     category: "Competitions",
     description: "Academic and creative challenges",
-    image: "engineeringTeamPortrait",
+    image: "studentsCollaborating",
     className: "bg-surface-sand text-primary lg:translate-y-8",
     position: "object-[50%_12%]",
   },

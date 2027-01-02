@@ -120,12 +120,19 @@ async function OpportunityDetail({ params, searchParams }: Props) {
                 <ExternalAction
                   href={record.officialUrl || undefined}
                   label="Apply Through Official Website"
+                  officialNote={
+                    record.id.startsWith("opp-real-")
+                      ? "This opens the official application route named in the source notes. Confirm the current call before you apply."
+                      : "This opens the official programme page. Confirm the current call before you apply."
+                  }
                   disabledMessage={
                     status === "closed"
                       ? "Applications are closed"
                       : record.officialUrl
                         ? undefined
-                        : "The source notes name the official route, but they do not include an application link."
+                        : record.id.startsWith("opp-real-")
+                          ? "The source notes name the official route, but they do not include an application link."
+                          : "No official application link is listed yet."
                   }
                 />
               </div>
@@ -189,7 +196,7 @@ async function OpportunityDetail({ params, searchParams }: Props) {
             sourceUrl={record.sourceUrl}
             officialUrl={record.officialUrl}
             sourceLabel={record.sourceLabel}
-            fromSourceNotes={!record.synthetic}
+            fromSourceNotes={record.id.startsWith("opp-real-")}
           />
         </DetailSection>
         <DetailAdvertisement advertisement={advertisement} />

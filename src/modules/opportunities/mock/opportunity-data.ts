@@ -13,6 +13,7 @@ import {
   ownerInternshipRecords,
   ownerOpportunityRecords,
 } from "@/modules/catalog/content/owner-listings";
+import { researchedOpportunityRecords } from "@/modules/catalog/content/researched-listings";
 import { opportunityDetail } from "@/modules/catalog/mock/detail-content";
 import { countryByIso2, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 
@@ -500,17 +501,19 @@ const syntheticOpportunityRecords: OpportunityRecord[] = seeds.map((seed, index)
   };
 });
 
-const ownerOpportunityCategories = new Set(
-  ownerOpportunityRecords.map((record) => record.category),
-);
+const publishedOpportunityCategories = new Set([
+  ...ownerOpportunityRecords.map((record) => record.category),
+  ...researchedOpportunityRecords.map((record) => record.category),
+]);
 
-/** Owner notes replace fictional published internships, and fictional published listings in categories that now have owner opportunities. Other opportunity categories stay as preview fixtures. */
+/** Owner notes and researched listings replace fictional published opportunities in every category that now has a real listing. */
 export const opportunityRecords: OpportunityRecord[] = [
   ...ownerInternshipRecords,
   ...ownerOpportunityRecords,
+  ...researchedOpportunityRecords,
   ...syntheticOpportunityRecords.filter(
     (record) =>
       record.visibility !== "PUBLISHED" ||
-      (record.category !== "Internships" && !ownerOpportunityCategories.has(record.category)),
+      (record.category !== "Internships" && !publishedOpportunityCategories.has(record.category)),
   ),
 ];

@@ -68,8 +68,8 @@ export default function AboutPage() {
           </div>
           <div className="relative hidden aspect-square overflow-hidden rounded-t-lg md:block">
             <Image
-              src={previewImages.libraryReadingRoom.src}
-              alt={previewImages.libraryReadingRoom.alt}
+              src={previewImages.libraryReadingTable.src}
+              alt={previewImages.libraryReadingTable.alt}
               fill
               sizes="24vw"
               className="object-cover"

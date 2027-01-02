@@ -18,21 +18,17 @@ const namedPlaceSrc = [
   previewImages.campusCourtyardLawn.src,
   previewImages.libraryReadingRoom.src,
   previewImages.libraryDarkHall.src,
+  previewImages.tsinghuaCampus.src,
+  previewImages.osakaUniversityCampus.src,
+  previewImages.aaltoCampus.src,
+  previewImages.usdWarrenHall.src,
+  previewImages.oistCampus.src,
+  previewImages.kaustCampus.src,
+  previewImages.nusUniversityHall.src,
+  previewImages.harvardCampus.src,
 ];
 
 describe("listing photographs", () => {
-  it("uses an Oxford photograph only for the Oxford scholarship", () => {
-    const rhodes = ownerScholarshipRecords.find(
-      (record) => record.slug === "rhodes-scholarship-university-of-oxford",
-    );
-    const gates = ownerScholarshipRecords.find(
-      (record) => record.slug === "gates-cambridge-scholarship",
-    );
-    expect(rhodes?.image?.src).toBe(previewImages.campusStoneFacade.src);
-    expect(gates?.image?.src).not.toBe(previewImages.campusStoneFacade.src);
-    expect(gates?.image?.src).not.toBe(previewImages.libraryDome.src);
-  });
-
   it("does not put a named university photograph on an unrelated owner listing", () => {
     for (const record of [
       ...ownerScholarshipRecords,
@@ -40,8 +36,20 @@ describe("listing photographs", () => {
       ...ownerOpportunityRecords,
       ...ownerEventRecords,
     ]) {
-      const identity = `${record.title} ${"organization" in record ? record.organization.name : record.organizer}`;
-      if (/\boxford\b/i.test(identity)) continue;
+      const identity = [
+        record.title,
+        "organization" in record ? record.organization.name : record.organizer,
+        "host" in record ? (record.host ?? "") : "",
+        "destination" in record ? record.destination : "",
+        "location" in record ? (record.location ?? "") : "",
+      ].join(" ");
+      if (
+        /\boxford\b|tsinghua|university of osaka|osaka university|\baalto\b|university of san diego|\boist\b|okinawa institute|\bkaust\b|king abdullah university|national university of singapore|\bnus\b|iris@nus|\bharvard\b/i.test(
+          identity,
+        )
+      ) {
+        continue;
+      }
       expect(namedPlaceSrc).not.toContain(record.image?.src);
     }
   });
@@ -69,7 +77,7 @@ describe("listing photographs", () => {
     );
     expect(unicef?.image?.src).toBe(previewImages.unicefTentClassroom.src);
     expect(cern?.image?.src).toBe(previewImages.physicsLabStudents.src);
-    expect(openClassroom?.image?.src).toBe(previewImages.leadershipWorkshop.src);
+    expect(openClassroom?.image?.src).toBe(previewImages.usdWarrenHall.src);
     expect(cern?.image?.src).not.toBe(unicef?.image?.src);
   });
 
@@ -77,16 +85,26 @@ describe("listing photographs", () => {
     const mext = ownerScholarshipRecords.find((record) =>
       record.slug.startsWith("japanese-government-mext-scholarship"),
     );
-    expect([
-      previewImages.tokyoUniversity.src,
-      previewImages.japanCampusHouse.src,
-      previewImages.lectureHall.src,
-      previewImages.lectureRoom.src,
-      previewImages.lectureTheatre.src,
-      previewImages.studentCampusSteps.src,
-      previewImages.studentsCollaborating.src,
-      previewImages.scholarWithNotebook.src,
-    ]).toContain(mext?.image?.src);
+    expect([previewImages.tokyoUniversity.src, previewImages.japanCampusHouse.src]).toContain(
+      mext?.image?.src,
+    );
+    const chevening = ownerScholarshipRecords.find((record) =>
+      record.slug.startsWith("chevening-scholarship"),
+    );
+    const hungary = ownerScholarshipRecords.find((record) =>
+      record.slug.startsWith("stipendium-hungaricum"),
+    );
+    const turkiye = ownerScholarshipRecords.find((record) =>
+      record.slug.startsWith("turkiye-scholarships"),
+    );
+    const cgs = ownerScholarshipRecords.find((record) =>
+      record.slug.startsWith("chinese-government-scholarship"),
+    );
+    expect(chevening?.image?.src).toBe(previewImages.uclCruciform.src);
+    expect(hungary?.image?.src).toBe(previewImages.hungaryDebrecenUniversity.src);
+    expect(turkiye?.image?.src).toBe(previewImages.istanbulCampus.src);
+    expect(cgs?.image?.src).toBe(previewImages.chinaUniversity.src);
+    expect(chevening?.image?.src).not.toBe(previewImages.redBrickBuilding.src);
   });
 
   it("keeps Japan and United States scholarship photographs unique within each country", () => {

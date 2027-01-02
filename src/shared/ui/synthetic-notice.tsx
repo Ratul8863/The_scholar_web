@@ -1,7 +1,7 @@
 import { Container } from "@/shared/ui/layout";
 
 export const syntheticNoticeText =
-  "Private preview. Scholarship, internship and event listings await verification. Other content and photographs are examples.";
+  "Private preview. Listings and learning resources await verification. Photographs are review assets. Advertisements are examples.";
 
 /**
  * Centralized notice shown on mock frontend pages.

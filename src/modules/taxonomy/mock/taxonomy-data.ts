@@ -39,6 +39,7 @@ export const countries: CountryRecord[] = [
   { iso2: "SA", name: "Saudi Arabia", lat: 23.89, lng: 45.08, active: true },
   { iso2: "IL", name: "Israel", lat: 31.05, lng: 34.85, active: true },
   { iso2: "FI", name: "Finland", lat: 61.92, lng: 25.75, active: true },
+  { iso2: "LV", name: "Latvia", lat: 56.88, lng: 24.6, active: true },
 ];
 
 export function countryByIso2(iso2: string): CountryRecord | undefined {

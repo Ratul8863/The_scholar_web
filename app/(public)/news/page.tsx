@@ -67,7 +67,7 @@ async function NewsListing({ searchParams }: { searchParams: Promise<SearchParam
         title="News"
         description={description}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "News" }]}
-        image={previewImages.campusStoneFacade}
+        image={previewImages.libraryReadingTable}
       >
         <ListingSearch
           id="news-search"

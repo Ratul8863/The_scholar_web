@@ -231,6 +231,7 @@ const seeds: Seed[] = [
   },
   {
     slug: "how-we-label-example-content",
+    visibility: "DRAFT_ONLY",
     title: "How we label example content in this preview",
     summary:
       "Some of what you see here is example material. This note explains what is real, what is not and what comes next.",
@@ -418,28 +419,28 @@ const seeds: Seed[] = [
       "## News and Resources",
       "Resources holds guides and articles that stay useful for a long time, such as how to ask for a reference. News holds dated updates that matter now. Each item appears in one section only and has one address, so a shared link always opens the same page.",
       "## During the preview",
-      "This site is still a preview. The news items here describe changes to the preview itself, or show how future announcements will look. None of them adds information to a scholarship or opportunity listing.",
+      "This site is still a preview. News items describe changes to the site and to the listings. Confirm any deadline or eligibility rule on the official programme page before you apply.",
     ],
   },
   {
     slug: "scholarship-listings-added-for-review",
-    title: "110 scholarship listings added for review",
+    title: "16 scholarship listings from the 2027 calendar",
     summary:
-      "The scholarship section now shows the listings supplied by The Scholar team. Each one is marked as awaiting verification.",
+      "The scholarship section now shows the 16 listings from the Global Scholarship Calendar 2027 supplied by The Scholar team.",
     category: "News",
     tags: ["Listings"],
     author: "The Scholar editors",
     publishedAt: "2026-12-24T06:00:00Z",
     featured: true,
-    image: "campusCourtyardLawn",
+    image: "libraryReadingTable",
     body: [
-      "The scholarship section of the preview now shows 110 listings from the source lists supplied by The Scholar team. They replace the invented examples that were there before.",
+      "The scholarship section now shows 16 listings from The Scholar Global Scholarship Calendar 2027. Earlier invented examples are no longer published.",
       "## What each listing shows",
-      "Each listing repeats what the source list says about the program: the country, the host, the level of study, the funding and, where the list gives one, the deadline. When the list does not give a detail, the listing says so instead of guessing.",
-      "## What is still missing",
-      "The source lists do not include links to the official program pages, so the listings do not have them yet. Many deadlines are also marked as unknown for the same reason.",
+      "Each listing repeats what the calendar says about the program: the destination, the host, the level of study, the funding and, where the calendar gives one, the deadline. When the calendar does not give a detail, the listing says so instead of guessing.",
+      "## Official links",
+      "Where the calendar includes an official program page, the listing links to it. Confirm the current rules on that page before you apply.",
       "## Before you rely on a listing",
-      "Every listing is marked as awaiting verification. Before launch, each one will be checked against its official source. Until then, confirm the details with the program itself before you apply.",
+      "Every listing is marked as awaiting verification. Confirm the details with the program itself before you apply.",
     ],
   },
   {
@@ -457,7 +458,7 @@ const seeds: Seed[] = [
       "## The same rules as scholarships",
       "Like the scholarship listings, the internships repeat what the source list says and mark anything it leaves out as unknown. They have no official links yet, and each one is marked as awaiting verification.",
       "## The other opportunities",
-      "Fellowships, competitions, exchange programs and the other opportunity categories still show invented examples. They will be replaced with reviewed listings before launch.",
+      "Fellowships, exchange programs, research opportunities and leadership programs now show listings from the notes supplied by The Scholar team. Competitions, conferences, training, volunteer work and other international opportunities now show listings researched from official pages. Each of those listings still awaits verification.",
     ],
   },
   {
@@ -512,11 +513,12 @@ const seeds: Seed[] = [
       "## কী বদলাচ্ছে না",
       "সাইটের মেনু, বোতাম ও ফিল্টার ইংরেজিতেই থাকবে। আলাদা করে ভাষা বদলানোর কোনো বোতাম এখন নেই।",
       "## প্রিভিউ সম্পর্কে",
-      "এটি সাইটের একটি প্রিভিউ। এখানে দেখানো বাংলা লেখাগুলো উদাহরণ হিসেবে রাখা হয়েছে।",
+      "এটি সাইটের একটি প্রিভিউ। বাংলা লেখাগুলো এখনো যাচাইয়ের অপেক্ষায় আছে।",
     ],
   },
   {
     slug: "example-deadline-change-notice",
+    visibility: "DRAFT_ONLY",
     title: "Example: how a deadline change will be announced",
     summary:
       "An example notice. It shows the format The Scholar will use when a program changes a published date.",
@@ -533,6 +535,69 @@ const seeds: Seed[] = [
     ],
   },
   {
+    slug: "open-textbooks-from-openstax",
+    title: "Open textbooks from OpenStax",
+    summary:
+      "OpenStax publishes free college textbooks from Rice University. Read or download them from the official book pages.",
+    category: "Educational Resources",
+    tags: ["learning", "resources"],
+    author: "The Scholar editors",
+    publishedAt: "2027-01-02T06:00:00Z",
+    featured: true,
+    image: "booksOnTable",
+    body: [
+      "OpenStax, at Rice University, publishes free textbooks for college courses. The Scholar learning section links to the official OpenStax pages. It does not host the books.",
+      "## Books now listed",
+      "The learning section includes College Algebra 2e, Writing Guide with Handbook, Biology 2e, Psychology 2e, Introduction to Sociology 3e and Principles of Economics 3e.",
+      "## License",
+      "Except where a book says otherwise, OpenStax textbooks are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0. Check the official page for the current file and license note.",
+      "## Where to read them",
+      "Open the learning listing, then use the official resource link. Confirm the latest edition on OpenStax before you rely on a chapter.",
+    ],
+  },
+  {
+    slug: "writing-help-from-purdue-owl",
+    title: "Writing help from the Purdue OWL",
+    summary:
+      "The Purdue Online Writing Lab publishes free guides on citation, résumés and academic writing.",
+    category: "Guides",
+    tags: ["writing", "learning"],
+    author: "The Scholar editors",
+    publishedAt: "2027-01-02T06:00:00Z",
+    featured: true,
+    image: "studentDrafting",
+    body: [
+      "The Purdue Online Writing Lab is a writing resource from Purdue University. Its public pages include citation guides, cover-letter and résumé advice, and general writing guidance.",
+      "## What to use it for",
+      "Use the APA and MLA guides when a scholarship or university asks for a named citation style. Use the plagiarism page when you need to check how to acknowledge another writer's work.",
+      "## What it is not",
+      "The OWL is not a substitute for the rules of the program you are applying to. If a scholarship names its own format, follow that format.",
+      "## Official page",
+      "The learning listing links to https://owl.purdue.edu/. Purdue also offers tutoring to its own students and faculty.",
+    ],
+  },
+  {
+    slug: "free-course-materials-from-mit-opencourseware",
+    title: "Free course materials from MIT OpenCourseWare",
+    summary:
+      "MIT OpenCourseWare publishes free materials from MIT courses. MIT does not offer credit or a certificate for using them.",
+    category: "Educational Resources",
+    tags: ["learning", "resources"],
+    author: "The Scholar editors",
+    publishedAt: "2027-01-02T06:00:00Z",
+    featured: true,
+    image: "lectureTheatre",
+    body: [
+      "MIT OpenCourseWare is a free collection of materials from MIT courses. There is no enrolment requirement and no need to create an account.",
+      "## Classical Mechanics",
+      "The learning section links to 8.01SC Classical Mechanics, which introduces force, momentum and conservation laws.",
+      "## Credit and certificates",
+      "MIT says it does not offer credit or certification to users of OpenCourseWare. Use the materials for study, and cite MIT OpenCourseWare if you reuse them.",
+      "## Official site",
+      "Browse courses at https://ocw.mit.edu/.",
+    ],
+  },
+  {
     slug: "sample-draft-news",
     title: "Draft news record",
     summary: "A draft news item that must not appear publicly.",
@@ -545,31 +610,42 @@ const seeds: Seed[] = [
   },
 ];
 
-export const articleRecords: ArticleRecord[] = seeds.map((seed, index) => ({
-  id: `art-${String(index + 1).padStart(3, "0")}`,
-  slug: seed.slug,
-  title: seed.title,
-  summary: seed.summary,
-  visibility: seed.visibility ?? "PUBLISHED",
-  deleted: false,
-  featured: seed.featured ?? false,
-  sortPriority: 100 + index,
-  publishedAt: seed.publishedAt,
-  ...(seed.image
-    ? {
-        image: listingImage({
-          kind: "article",
-          index,
-          text: [seed.title, seed.summary, seed.slug].join(" "),
-          preferred: seed.image,
-        }),
-      }
-    : {}),
-  synthetic: true,
-  category: seed.category,
-  tags: seed.tags,
-  authorName: seed.author,
-  language: seed.language ?? "en",
-  ...(seed.oldSlugs ? { oldSlugs: seed.oldSlugs } : {}),
-  body: seed.body,
-}));
+const researchedResourceSlugs = new Set([
+  "open-textbooks-from-openstax",
+  "writing-help-from-purdue-owl",
+  "free-course-materials-from-mit-opencourseware",
+]);
+
+export const articleRecords: ArticleRecord[] = seeds.map((seed, index) => {
+  const researched = researchedResourceSlugs.has(seed.slug);
+  const unpublishedExample =
+    seed.category !== "News" && !researched && (seed.visibility ?? "PUBLISHED") === "PUBLISHED";
+  return {
+    id: `art-${String(index + 1).padStart(3, "0")}`,
+    slug: seed.slug,
+    title: seed.title,
+    summary: seed.summary,
+    visibility: unpublishedExample ? "DRAFT_ONLY" : (seed.visibility ?? "PUBLISHED"),
+    deleted: false,
+    featured: seed.featured ?? false,
+    sortPriority: 100 + index,
+    publishedAt: seed.publishedAt,
+    ...(seed.image
+      ? {
+          image: listingImage({
+            kind: "article",
+            index,
+            text: [seed.title, seed.summary, seed.slug].join(" "),
+            preferred: seed.image,
+          }),
+        }
+      : {}),
+    synthetic: !researched && seed.category !== "News",
+    category: seed.category,
+    tags: seed.tags,
+    authorName: seed.author,
+    language: seed.language ?? "en",
+    ...(seed.oldSlugs ? { oldSlugs: seed.oldSlugs } : {}),
+    body: seed.body,
+  };
+});

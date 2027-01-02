@@ -384,10 +384,13 @@ export const mockPublicContentQueries: PublicContentQueries = {
       .slice(0, homepageLimits.opportunities)
       .map((record) => toOpportunityCard(record, now));
 
-    const scholarships = publicScholarships(now)
-      .filter(
-        (record) => record.featured && isActiveForHomepage(applicationStatus(record.deadline, now)),
-      )
+    const activeScholarships = publicScholarships(now).filter((record) =>
+      isActiveForHomepage(applicationStatus(record.deadline, now)),
+    );
+    const featuredScholarships = activeScholarships.filter((record) => record.featured);
+    const scholarships = (
+      featuredScholarships.length > 0 ? featuredScholarships : activeScholarships
+    )
       .sort(byFeaturedOrder)
       .slice(0, homepageLimits.scholarships)
       .map((record) => toScholarshipCard(record, now));

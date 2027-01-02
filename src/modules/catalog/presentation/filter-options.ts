@@ -2,7 +2,8 @@ import "server-only";
 import listings from "@/modules/catalog/content/owner-listings.json";
 import calendar from "@/modules/catalog/content/owner-calendar-2027.json";
 import ownerOpportunities from "@/modules/catalog/content/owner-opportunities.json";
-import { countries, organizations, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
+import researchedOpportunities from "@/modules/catalog/content/researched-opportunities.json";
+import { countries, subjects } from "@/modules/taxonomy/mock/taxonomy-data";
 import {
   academicLevelSlugs,
   applicationStatusQuerySlugs,
@@ -27,10 +28,12 @@ function fromMap(
 
 const countryOptions = countries.map((country) => ({ value: country.iso2, label: country.name }));
 const ownerOrganizations = [
-  ...listings.scholarships.map((item) => ({
-    slug: item.organizationSlug,
-    name: item.organization,
-  })),
+  ...(listings.scholarships as { organizationSlug: string; organization: string }[]).map(
+    (item) => ({
+      slug: item.organizationSlug,
+      name: item.organization,
+    }),
+  ),
   ...calendar.scholarships.map((item) => ({
     slug: item.organizationSlug,
     name: item.organization,
@@ -43,19 +46,17 @@ const ownerOrganizations = [
     slug: item.organizationSlug,
     name: item.organization,
   })),
+  ...researchedOpportunities.opportunities.map((item) => ({
+    slug: item.organizationSlug,
+    name: item.organization,
+  })),
 ].filter(
   (organization, index, all) => all.findIndex((item) => item.slug === organization.slug) === index,
 );
-const organizationOptions = [
-  ...organizations.map((organization) => ({
-    value: organization.slug,
-    label: organization.name,
-  })),
-  ...ownerOrganizations.map((organization) => ({
-    value: organization.slug,
-    label: organization.name,
-  })),
-];
+const organizationOptions = ownerOrganizations.map((organization) => ({
+  value: organization.slug,
+  label: organization.name,
+}));
 const subjectOptions = subjects.map((subject) => ({ value: subject.slug, label: subject.name }));
 
 export const scholarshipFilters: FilterDefinition[] = [
