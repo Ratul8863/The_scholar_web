@@ -123,11 +123,6 @@ async function EventDetail({ params, searchParams }: Props) {
               },
             }
           : {})}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Events", href: "/events" },
-          { label: record.title },
-        ]}
         label={`${record.category}, ${(record.format ? formatLabels[record.format] : "format not listed").toLowerCase()}`}
         title={record.title}
         summary={record.summary}

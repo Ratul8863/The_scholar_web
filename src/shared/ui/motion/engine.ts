@@ -2,7 +2,10 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
-export type MotionEngine = { routeChanged: () => void; destroy: () => void };
+export type MotionEngine = {
+  routeChanged: (options?: { resetScroll?: boolean }) => void;
+  destroy: () => void;
+};
 
 const EASE = "power3.out";
 
@@ -209,10 +212,16 @@ export function createMotionEngine(): MotionEngine {
   scan();
 
   return {
-    routeChanged() {
-      // Ends any remaining glide so the new page starts where the router places it.
-      lenis?.stop();
-      lenis?.start();
+    routeChanged(options) {
+      if (options?.resetScroll) {
+        // Lenis keeps its own scroll position, so a route change has to move it with the page.
+        if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+        else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } else {
+        // Ends any remaining glide so the new page starts where the router places it.
+        lenis?.stop();
+        lenis?.start();
+      }
       queueScan();
     },
     destroy() {

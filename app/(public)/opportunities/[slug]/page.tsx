@@ -84,12 +84,6 @@ async function OpportunityDetail({ params, searchParams }: Props) {
     <>
       <DetailIntro
         variant="wide"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Opportunities", href: "/opportunities" },
-          { label: category, href: `/opportunities?category=${categorySlug}` },
-          { label: record.title },
-        ]}
         label={`${category}, ${location}`}
         title={record.title}
         summary={record.summary}

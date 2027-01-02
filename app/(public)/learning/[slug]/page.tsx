@@ -21,7 +21,6 @@ import {
 import { learningAccessLabel } from "@/modules/catalog/mock/mapping";
 import { getPublicContentQueries } from "@/server/public-content";
 import { BookCover, usesBookCover } from "@/shared/ui/book-cover";
-import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Field, Input } from "@/shared/ui/form-controls";
 import { Container } from "@/shared/ui/layout";
 import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
@@ -98,15 +97,8 @@ async function LearningDetail({ params, searchParams }: Props) {
   return (
     <>
       <header className="bg-surface-muted">
-        <Container className="py-5 pb-12 md:py-10 md:pb-16">
-          <Breadcrumb
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Free Learning", href: "/learning" },
-              { label: record.title },
-            ]}
-          />
-          <div className="mt-3 grid gap-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-start md:gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
+        <Container className="py-6 pb-12 md:py-10 md:pb-16">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-start md:gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
             {usesBookCover(record.type) || !record.image ? (
               <BookCover
                 id={record.id}

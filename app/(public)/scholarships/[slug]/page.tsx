@@ -81,11 +81,6 @@ async function ScholarshipDetail({ params, searchParams }: Props) {
     <>
       <DetailIntro
         variant="split"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Scholarships", href: "/scholarships" },
-          { label: record.title },
-        ]}
         label={organizationWithPlace(
           record.organization.name,
           record.country.name || "Multiple countries",

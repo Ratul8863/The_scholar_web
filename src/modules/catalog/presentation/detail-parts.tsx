@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { showsFullEventPoster } from "@/shared/content/owner-event-images";
 import type { PublicImage } from "@/shared/domain/public-content";
-import { Breadcrumb, type BreadcrumbItem } from "@/shared/ui/breadcrumb";
 import { BookCover } from "@/shared/ui/book-cover";
 import { Container } from "@/shared/ui/layout";
 import { cn } from "@/shared/ui/lib/cn";
@@ -34,7 +33,6 @@ function focusFor(src: string) {
  */
 export function DetailIntro({
   variant,
-  breadcrumbs,
   label,
   title,
   summary,
@@ -43,7 +41,6 @@ export function DetailIntro({
   children,
 }: {
   variant: "split" | "wide" | "date";
-  breadcrumbs: BreadcrumbItem[];
   label: string;
   title: string;
   summary: string;
@@ -53,10 +50,9 @@ export function DetailIntro({
 }) {
   if (variant === "wide") {
     return (
-      <header className="pt-5 md:pt-8">
+      <header className="pt-6 md:pt-10">
         <Container>
-          <Breadcrumb items={breadcrumbs} />
-          <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16">
             <h1 className={cn(titleClass, "max-w-[16ch] text-primary")}>{title}</h1>
             <div className="lg:pb-2">
               <p className="text-[0.9375rem] text-foreground-muted">{label}</p>
@@ -96,15 +92,14 @@ export function DetailIntro({
       <Container className="relative z-10">
         <div
           className={cn(
-            "flex flex-col justify-center py-5 pb-10 md:py-10 lg:min-h-[32rem]",
+            "flex flex-col justify-center py-6 pb-10 md:py-10 lg:min-h-[32rem]",
             image && !showsFullEventPoster(image.src) && "lg:w-[56%] lg:pr-14",
           )}
         >
-          <Breadcrumb items={breadcrumbs} inverse={dark} />
           {date ? (
             <time
               dateTime={date.iso}
-              className="mt-4 font-display text-[clamp(3rem,2rem+4vw,6rem)] leading-none text-accent"
+              className="font-display text-[clamp(3rem,2rem+4vw,6rem)] leading-none text-accent"
             >
               {date.day} {date.month}
             </time>
@@ -112,7 +107,8 @@ export function DetailIntro({
           <h1
             className={cn(
               titleClass,
-              "mt-4 max-w-[18ch]",
+              "max-w-[18ch]",
+              date && "mt-4",
               dark ? "text-[clamp(2rem,1.4rem+2vw,3.5rem)] leading-[1.05]" : "text-primary",
             )}
           >

@@ -13,7 +13,6 @@ import { getPublicContentQueries } from "@/server/public-content";
 import { slugForLabel } from "@/shared/domain/query-slugs";
 import { articlePath, articleSection, type ArticleSection } from "@/shared/domain/taxonomy";
 import { DetailAdvertisement, RailAdvertisement } from "@/shared/ui/ad-creative";
-import { Breadcrumb } from "@/shared/ui/breadcrumb";
 import { Container } from "@/shared/ui/layout";
 import { advertisementScenario, type SearchParams } from "@/shared/ui/query-params";
 import { CardSkeleton } from "@/shared/ui/states";
@@ -99,18 +98,9 @@ async function ArticleDetail({
   return (
     <>
       <article lang={record.language}>
-        <header className="bg-surface-muted pt-5 md:pt-8">
+        <header className="bg-surface-muted pt-6 md:pt-10">
           <Container>
-            <div lang="en">
-              <Breadcrumb
-                items={[
-                  { label: "Home", href: "/" },
-                  { label: info.label, href: info.href },
-                  { label: record.title },
-                ]}
-              />
-            </div>
-            <div className="mt-4 grid gap-6 pb-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16 lg:pb-14">
+            <div className="grid gap-6 pb-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16 lg:pb-14">
               <h1 className="max-w-[18ch] font-display text-[clamp(2.25rem,1.5rem+3vw,4.5rem)] leading-[1.04] tracking-[-0.015em] text-primary">
                 {record.title}
               </h1>

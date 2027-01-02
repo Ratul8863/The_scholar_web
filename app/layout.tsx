@@ -59,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${adlamDisplay.variable} ${inter.variable} ${notoSansBengali.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
