@@ -37,7 +37,7 @@ const seeds: Seed[] = [
     slug: "openstax-college-algebra-2e",
     title: "College Algebra 2e",
     summary:
-      "A free OpenStax textbook for a typical introductory college algebra course, available to read online or download from OpenStax.",
+      "An OpenStax textbook for a typical introductory college algebra course. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -51,7 +51,7 @@ const seeds: Seed[] = [
     overview: [
       "College Algebra 2e is published by OpenStax at Rice University.",
       "The official page describes it as covering the scope and sequence of a typical introductory algebra course, with examples and practice problems.",
-      "The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where the book notes otherwise. Read or download it from the OpenStax page.",
+      "OpenStax says the online book and PDF are free. A printed copy is optional and sold separately by the print partner. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where the book notes otherwise.",
     ],
     contents: [
       "Introductory algebra topics for a first college course",
@@ -63,7 +63,7 @@ const seeds: Seed[] = [
     slug: "openstax-writing-guide-with-handbook",
     title: "Writing Guide with Handbook",
     summary:
-      "A free OpenStax textbook for first-year writing, covering the writing process, genres and a handbook of grammar and citation.",
+      "An OpenStax textbook for first-year writing. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -77,7 +77,7 @@ const seeds: Seed[] = [
     overview: [
       "Writing Guide with Handbook is published by OpenStax at Rice University.",
       "The official page says the book is organised by genre and focuses on the writing process, writing strategies, and conventions of usage and style.",
-      "It includes a handbook on grammar, mechanics, common usage errors and citation styles. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
+      "It includes a handbook on grammar, mechanics, common usage errors and citation styles. OpenStax says the online book and PDF are free. A printed copy is optional and sold separately. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
     ],
     contents: [
       "Writing process and common academic genres",
@@ -89,7 +89,7 @@ const seeds: Seed[] = [
     slug: "openstax-biology-2e",
     title: "Biology 2e",
     summary:
-      "A free OpenStax textbook for a two-semester introductory biology course for science majors.",
+      "An OpenStax textbook for a two-semester introductory biology course. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -103,7 +103,7 @@ const seeds: Seed[] = [
     overview: [
       "Biology 2e is published by OpenStax at Rice University.",
       "The official page says it covers the scope and sequence of a typical two-semester biology course for science majors.",
-      "The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted. Read or download it from the OpenStax page.",
+      "OpenStax says the online book and PDF are free. A printed copy is optional and sold separately. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
     ],
     contents: [
       "Foundational biology concepts",
@@ -114,7 +114,8 @@ const seeds: Seed[] = [
   {
     slug: "openstax-psychology-2e",
     title: "Psychology 2e",
-    summary: "A free OpenStax textbook for a single-semester introduction to psychology.",
+    summary:
+      "An OpenStax textbook for a single-semester introduction to psychology. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -127,7 +128,7 @@ const seeds: Seed[] = [
     overview: [
       "Psychology 2e is published by OpenStax at Rice University.",
       "The official page says it meets the scope and sequence of a single-semester introduction to psychology and includes classic studies and current research.",
-      "The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
+      "OpenStax says the online book and PDF are free. A printed copy is optional and sold separately. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
     ],
     contents: [
       "Core concepts in introductory psychology",
@@ -138,7 +139,8 @@ const seeds: Seed[] = [
   {
     slug: "openstax-introduction-to-sociology-3e",
     title: "Introduction to Sociology 3e",
-    summary: "A free OpenStax textbook for an introductory sociology course.",
+    summary:
+      "An OpenStax textbook for an introductory sociology course. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -151,7 +153,7 @@ const seeds: Seed[] = [
     overview: [
       "Introduction to Sociology 3e is published by OpenStax at Rice University.",
       "The official page says the book introduces foundational sociological theories and then examines social institutions and interactions.",
-      "The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
+      "OpenStax says the online book and PDF are free. A printed copy is optional and sold separately. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
     ],
     contents: [
       "Foundational sociological theories",
@@ -162,7 +164,8 @@ const seeds: Seed[] = [
   {
     slug: "openstax-principles-of-economics-3e",
     title: "Principles of Economics 3e",
-    summary: "A free OpenStax textbook covering the scope of most introductory economics courses.",
+    summary:
+      "An OpenStax textbook covering most introductory economics courses. The online book and PDF are free. A printed copy is sold separately.",
     type: "E-book",
     category: "E-books",
     access: "External Resource",
@@ -175,7 +178,7 @@ const seeds: Seed[] = [
     overview: [
       "Principles of Economics 3e is published by OpenStax at Rice University.",
       "The official page says the book covers the scope and sequence of most introductory economics courses.",
-      "The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
+      "OpenStax says the online book and PDF are free. A printed copy is optional and sold separately. The book is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0, except where noted.",
     ],
     contents: [
       "Introductory microeconomics and macroeconomics",
@@ -254,7 +257,7 @@ const seeds: Seed[] = [
     overview: [
       "Khan Academy is a nonprofit learning platform.",
       "The official site says it is free for students, teachers and families, and includes lessons and practice across subjects.",
-      "Learners can study on their own. Teachers can also assign practice and track progress.",
+      "Learners can study on their own. Teachers can also assign practice and track progress. District partnerships are a separate paid service for schools.",
     ],
     contents: [
       "Lessons and practice by subject",
@@ -264,23 +267,23 @@ const seeds: Seed[] = [
   },
   {
     slug: "british-council-learnenglish-learning",
-    title: "British Council LearnEnglish",
+    title: "British Council LearnEnglish free resources",
     summary:
-      "Free online English lessons for adult learners, including grammar, vocabulary and skills practice.",
+      "The British Council free resource library for adult learners, with grammar, vocabulary and skills practice. Online courses and classes on the same site are paid.",
     type: "Platform",
     category: "External Learning Platforms",
     access: "External Resource",
     author: "British Council",
     platform: "LearnEnglish",
-    officialUrl: "https://learnenglish.britishcouncil.org/",
+    officialUrl: "https://learnenglish.britishcouncil.org/free-resources",
     priority: 10,
     image: "studentHeadphones",
     cost: "FREE",
     certificate: "UNKNOWN",
     overview: [
-      "LearnEnglish is the British Council site for adult learners who want to improve their English online.",
+      "The LearnEnglish free resources page is the British Council library of English learning materials for adult learners.",
       "The official getting-started page says the learning materials, including audio, video and interactive exercises, are free and do not require an account.",
-      "A free account is optional and is used for the level test, saved pages and community features.",
+      "The same British Council site also sells online courses, live classes and tutoring. Those paid services are separate from the free resource library.",
     ],
     contents: [
       "Skills, grammar and vocabulary",
@@ -290,28 +293,28 @@ const seeds: Seed[] = [
   },
   {
     slug: "un-cc-learn-introductory-climate-course-learning",
-    title: "Introductory e-Course on Climate Change",
+    title: "Climate Change: From Learning to Action",
     summary:
-      "A self-paced UN CC:Learn course on climate science, policy, adaptation, mitigation, finance and planning.",
+      "A self-paced UN CC:Learn course on climate change. The course content is free. The digital certificate costs USD 20.",
     type: "Course",
     category: "Online Courses",
     access: "External Resource",
     author: "UN CC:Learn",
     platform: "UN CC:Learn",
-    officialUrl: "https://www.uncclearn.org/courses/introductory-e-course-on-climate-change/",
+    officialUrl: "https://unccelearn.org/course/view.php?id=48&page=overview",
     priority: 11,
     image: "lectureTheatre",
-    cost: "UNKNOWN",
+    cost: "FREE",
     certificate: "YES",
     overview: [
-      "The Introductory e-Course on Climate Change is published by UN CC:Learn.",
-      "The course page estimates about 12 hours and lists six modules, each with a short quiz.",
-      "A certificate of completion is issued after all six modules are completed with scores above 70 percent. The course page checked for this listing does not state a fee.",
+      "Climate Change: From Learning to Action is the current introductory climate course published by UN CC:Learn. The earlier Introductory e-Course on Climate Change points learners to this newer course.",
+      "The official course page lists 8 hours and six modules. The UN CC:Learn help page says course content can be studied free of charge.",
+      "The course page says the digital certificate is available after the quizzes are passed, and that the certificate costs USD 20. An account is required to enrol.",
     ],
     contents: [
-      "Climate change science",
-      "International legal and policy framework",
-      "Adaptation, mitigation, finance and planning",
+      "What climate change is and how it affects people",
+      "Adaptation, mitigation, planning and finance",
+      "Climate negotiations and practical climate action",
     ],
   },
   {

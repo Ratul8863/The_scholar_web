@@ -312,8 +312,8 @@
     {
       "id": "opp-research-008",
       "slug": "un-cc-learn-introductory-climate-course",
-      "title": "Introductory e-Course on Climate Change",
-      "summary": "A self-paced UN climate course covering science, policy, adaptation, mitigation, finance and planning.",
+      "title": "Climate Change: From Learning to Action",
+      "summary": "A self-paced UN climate course. The course content is free. The digital certificate costs USD 20.",
       "category": "Training Programs",
       "country": null,
       "locationType": "ONLINE",
@@ -323,28 +323,28 @@
       "levels": ["Other"],
       "subjects": [],
       "fundingType": "Unknown",
-      "benefits": "A certificate of completion is issued after all six modules are completed with scores above 70 percent.",
-      "fundingDetails": "The course page describes a self-paced course and a completion certificate. It does not state a course fee on the page checked for this listing.",
+      "benefits": "A digital certificate is offered after the quizzes are passed. The course page says that certificate costs USD 20.",
+      "fundingDetails": "The UN CC:Learn help page says course content can be studied free of charge. The course page says the digital certificate costs USD 20. An account is required to enrol.",
       "eligibility": "The course page presents the material as introductory climate learning. No separate nationality restriction is stated on that page.",
       "overview": [
-        "The Introductory e-Course on Climate Change is published by UN CC:Learn.",
-        "It has six modules: climate science, the international legal and policy framework, adaptation, mitigation, finance, and planning.",
-        "The course page estimates about 12 hours and lists Arabic, Chinese, English, French, Portuguese and Spanish."
+        "Climate Change: From Learning to Action is the current introductory climate course published by UN CC:Learn.",
+        "The earlier Introductory e-Course on Climate Change now points learners to this newer course.",
+        "The course page lists 8 hours and six modules, and says the digital certificate costs USD 20."
       ],
       "documents": ["Course registration on the official platform"],
-      "process": ["Open the official course page and follow the enrolment link provided there."],
+      "process": ["Open the official course page, register if needed, and enrol."],
       "deadline": {
         "mode": "ROLLING",
         "datePrecision": "DATE",
         "timezone": "",
         "note": "The course is listed as self-paced. Check the official page for current enrolment."
       },
-      "officialUrl": "https://www.uncclearn.org/courses/introductory-e-course-on-climate-change/",
-      "sourceUrl": "https://www.uncclearn.org/courses/introductory-e-course-on-climate-change/",
+      "officialUrl": "https://unccelearn.org/course/view.php?id=48&page=overview",
+      "sourceUrl": "https://unccelearn.org/course/view.php?id=48&page=overview",
       "sourceLabel": "UN CC:Learn course page",
       "nationalityNote": "No nationality restriction is stated on the course page",
       "host": "Online",
-      "duration": "About 12 hours",
+      "duration": "About 8 hours",
       "image": "lectureRoom",
       "featured": false,
       "sortPriority": 37
@@ -352,8 +352,8 @@
     {
       "id": "opp-research-009",
       "slug": "british-council-learnenglish",
-      "title": "British Council LearnEnglish",
-      "summary": "Free online English lessons, grammar, vocabulary and skills practice from the British Council.",
+      "title": "British Council LearnEnglish free resources",
+      "summary": "The British Council free English resource library. Online courses and classes on the same site are paid.",
       "category": "Training Programs",
       "country": null,
       "locationType": "ONLINE",
@@ -363,13 +363,13 @@
       "levels": ["Other"],
       "subjects": [],
       "fundingType": "Unknown",
-      "benefits": "LearnEnglish materials are free. A free account is optional and is used for the level test, saved pages and community features.",
-      "fundingDetails": "The official getting-started page says the learning materials, including audio, video and interactive exercises, are free.",
+      "benefits": "The free resource library includes grammar, vocabulary and skills practice. A free account is optional.",
+      "fundingDetails": "The official getting-started page says the learning materials are free. The same site also sells online courses, live classes and tutoring.",
       "eligibility": "LearnEnglish is for adult learners who want to improve their English online.",
       "overview": [
-        "LearnEnglish is the British Council's free English-learning site.",
+        "This listing covers the British Council LearnEnglish free resource library.",
         "Materials cover skills, grammar, vocabulary, business English and general English, organised by level.",
-        "No account is needed to use the learning materials."
+        "Online courses, live classes and tutoring on the same site are paid and are not part of this listing."
       ],
       "documents": [],
       "process": ["Open the official LearnEnglish site and choose materials for your level."],
@@ -379,7 +379,7 @@
         "timezone": "",
         "note": "The materials stay available online. There is no single application deadline."
       },
-      "officialUrl": "https://learnenglish.britishcouncil.org/",
+      "officialUrl": "https://learnenglish.britishcouncil.org/free-resources",
       "sourceUrl": "https://learnenglish.britishcouncil.org/getting-started",
       "sourceLabel": "British Council LearnEnglish official pages",
       "nationalityNote": "Available online",

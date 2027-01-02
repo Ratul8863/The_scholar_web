@@ -538,7 +538,7 @@ const seeds: Seed[] = [
     slug: "open-textbooks-from-openstax",
     title: "Open textbooks from OpenStax",
     summary:
-      "OpenStax publishes free college textbooks from Rice University. Read or download them from the official book pages.",
+      "OpenStax publishes college textbooks that are free to read online or download. Printed copies are sold separately.",
     category: "Educational Resources",
     tags: ["learning", "resources"],
     author: "The Scholar editors",
@@ -546,7 +546,7 @@ const seeds: Seed[] = [
     featured: true,
     image: "booksOnTable",
     body: [
-      "OpenStax, at Rice University, publishes free textbooks for college courses. The Scholar learning section links to the official OpenStax pages. It does not host the books.",
+      "OpenStax, at Rice University, publishes college textbooks that are free to read online or download as a PDF. A printed copy is optional and sold separately. The Scholar learning section links to the official OpenStax pages. It does not host the books.",
       "## Books now listed",
       "The learning section includes College Algebra 2e, Writing Guide with Handbook, Biology 2e, Psychology 2e, Introduction to Sociology 3e and Principles of Economics 3e.",
       "## License",
